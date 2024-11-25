@@ -11,6 +11,7 @@
 ### Added in 0.12.3
 
 * Renamed levels
+* Changed material on holo cube
 * Other minor adjustments
 
 ## 0.12.2 - 2024-11-08
