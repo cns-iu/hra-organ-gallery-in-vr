@@ -113,7 +113,7 @@ public class Visualizer3D : VisualizerBase
                 0,
                 _maxVectorOriginal.y * _scalingFactor);
 
-        // result.z = 0f;
+        result.z =
             originalPosition
                 .z
                 .Remap(0,
@@ -121,6 +121,7 @@ public class Visualizer3D : VisualizerBase
                 0,
                 _maxVectorOriginal.z * _scalingFactor);
 
+        // Debug.Log($"Got for z: {}");
         return result;
     }
 
