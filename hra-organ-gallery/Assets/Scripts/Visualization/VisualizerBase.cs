@@ -17,7 +17,7 @@ public abstract class VisualizerBase : MonoBehaviour
     protected float _maxDesiredWidth = 1f; //set this yourself
 
     [SerializeField]
-    protected float _scalingFactor = 1f; //set this yourself
+    protected float _scalingFactor = 1f; //gets set in derived classes
 
     [SerializeField]
     protected Transform _adjustedParentPosition; //set this yourself
