@@ -6,30 +6,19 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## 0.12.3 - 2024-12-16
+## 0.12.1 - YYYY-MM-DD
 
-### Added in 0.12.3
-
-* Renamed levels
-* Added 3D Reference Objects from HRA v2.2
-* Changed material on holo cube
-* Other minor adjustments
-
-## 0.12.2 - 2024-11-08
-
-### Added in 0.12.2
+### Added in 0.12.1
 
 * Changes to language in Large FTUs level
 * Added initial ability to disentangle tissue blocks
 * Adjusted font size on keyboard
 * Added language on store entry
 * Added lymph node level
-
-## 0.12.1 - 2024-10-21
-
-### Added in 0.12.1
-
-* Updated language in level 10<sup>-3</sup> based on input from data providers
+* Renamed levels
+* Added 3D Reference Objects from HRA v2.2
+* Changed material on holo cube
+* Other minor adjustments
 
 ## 0.12.0 - 2024-10-20
 
@@ -39,6 +28,7 @@
 * Added 2D plots (scatter graphs) from a Jupyter Notebook as auxiliary visualizations
 * Cleaned legend displays in all open levels
 * Added XYZ gizmo using axes with same colors as [RUI](https://apps.humanatlas.io/rui/)
+* Updated language in level 10<sup>-3</sup> based on input from data providers
 * <b>Summary</b>:
 On the surface, v0.12.0 brings a whole new level to the application, literally! The 10^-3 level introduces a 3D stepped relief map plus auxiliary 2D plots made with seaborn that show 4,992 spots with 8 senescence hallmarks for a 6.5mm x 6.5mm Visium slide in the male brain, courtesy of Hemali Phatnani’s lab. Additionally, we performed aesthetic clean-ups across all 3 open levels and added new scaling cubes as well as scaling gizmos to each scene to hammer home the increasingly important multiscale aspect of the HRA. Under the hood, we applied object-oriented programming principles to make future addition of levels and rooms within levels easier and more scalable. 
 
