@@ -6,11 +6,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## 0.12.3 - TBD
+## 0.12.3 - 2024-12-16
 
 ### Added in 0.12.3
 
 * Renamed levels
+* Added 3D Reference Objects from HRA v2.2
 * Changed material on holo cube
 * Other minor adjustments
 
