@@ -29,7 +29,6 @@ namespace HRAOrganGallery
 
                 //set currently selected organ active in low res version
                 organ.SetActive(data.ReferenceOrgan == organ.GetComponent<OrganData>().ReferenceOrgan);
-                
 
                 if (organ.activeSelf)
                 {
