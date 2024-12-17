@@ -11,6 +11,7 @@
 ### Added in 0.12.3
 
 * Renamed levels
+* Added 3D Reference Objects from HRA v2.2
 * Changed material on holo cube
 * Other minor adjustments
 
