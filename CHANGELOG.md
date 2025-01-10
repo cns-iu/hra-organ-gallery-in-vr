@@ -6,19 +6,26 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## 0.12.1 - YYYY-MM-DD
+## 0.12.2 - 2025-01-10
 
 ### Added in 0.12.1
 
-* Changes to language in Large FTUs level
+* Added new level with STORM microscopy data
 * Added initial ability to disentangle tissue blocks
 * Adjusted font size on keyboard
-* Added language on store entry
 * Added lymph node level
 * Renamed levels
 * Added 3D Reference Objects from HRA v2.2
 * Changed material on holo cube
 * Other minor adjustments
+
+
+## 0.12.1 - 2024-10-21
+
+### Added in 0.12.1
+
+* Changes to language in Large FTUs level
+* Added language on store entry
 
 ## 0.12.0 - 2024-10-20
 
