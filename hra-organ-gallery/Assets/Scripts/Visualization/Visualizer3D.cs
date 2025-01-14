@@ -121,7 +121,6 @@ public class Visualizer3D : VisualizerBase
                 0,
                 _maxVectorOriginal.z * _scalingFactor);
 
-        // Debug.Log($"Got for z: {}");
         return result;
     }
 
