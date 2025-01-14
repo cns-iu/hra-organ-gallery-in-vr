@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -10,8 +11,14 @@ namespace HRAOrganGallery
     /// </summary
     public class LayerProbeDrawer : MonoBehaviour
     {
+        public static LayerProbeDrawer Instance;
+
+
+
         [Header("Probing Cylinder")]
         [SerializeField] private GameObject prefabProbingCylinder;
+        
+
         private XRRayInteractor interactor;
         private GameObject instanceProbingCylinder;
 
@@ -21,7 +28,16 @@ namespace HRAOrganGallery
             interactor = GetComponentInParent<XRRayInteractor>();
 
             //instantiate ProbingCylinder
-            instanceProbingCylinder = GameObject.Instantiate(prefabProbingCylinder);
+            instanceProbingCylinder = GameObject.Instantiate(prefabProbingCylinder, this.transform);
+
+            //singleton instance
+            if (Instance != null && Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
+
+            Instance = this;
         }
 
         void Update()
