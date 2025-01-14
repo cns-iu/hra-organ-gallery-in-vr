@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
@@ -13,14 +14,28 @@ namespace HRAOrganGallery
     {
         public static LayerProbeDrawer Instance;
 
-
+        [Header("Controls")]
+        [SerializeField] private InputActionReference adjustSize;
+        [SerializeField] private float rate;
 
         [Header("Probing Cylinder")]
         [SerializeField] private GameObject prefabProbingCylinder;
-        
+        [SerializeField] private float minSize;
+        [SerializeField] private float maxSize;
+        [SerializeField] private float defaultRadius;
 
         private XRRayInteractor interactor;
         private GameObject instanceProbingCylinder;
+
+        private void OnEnable()
+        {
+            adjustSize.action.performed += HandleAdjustRadius;
+        }
+
+        private void OnDestroy()
+        {
+            adjustSize.action.performed -= HandleAdjustRadius;
+        }
 
         private void Awake()
         {
@@ -30,6 +45,9 @@ namespace HRAOrganGallery
             //instantiate ProbingCylinder
             instanceProbingCylinder = GameObject.Instantiate(prefabProbingCylinder, this.transform);
 
+            //set default size
+            defaultRadius = instanceProbingCylinder.transform.localScale.x;
+
             //singleton instance
             if (Instance != null && Instance != this)
             {
@@ -38,6 +56,45 @@ namespace HRAOrganGallery
             }
 
             Instance = this;
+        }
+
+        void HandleAdjustRadius(InputAction.CallbackContext ctx)
+        {
+            float inputValue = rate * ctx.action.ReadValue<Vector2>().y;
+            Transform transform = instanceProbingCylinder.transform;
+
+            transform.localScale += new Vector3(inputValue, 0, inputValue);
+            if (transform.localScale.x > maxSize)
+            {
+                transform.localScale = new Vector3(maxSize, transform.localScale.y, maxSize);
+            }
+            else if (transform.localScale.x < minSize)
+            {
+                transform.localScale = new Vector3(minSize, transform.localScale.y, minSize);
+            }
+
+            // Vector3 localScale = instanceProbingCylinder.transform.localScale;
+
+
+            // localScale += new Vector3(inputValue, inputValue, inputValue);
+
+
+            // localScale.x = Mathf.Clamp(transform.localScale.x, minSize, maxSize);
+            // localScale.z = Mathf.Clamp(transform.localScale.z, minSize, maxSize);
+
+
+            // instanceProbingCylinder.transform.localScale = localScale;
+            // transform.localScale += new Vector3(inputValue, transform.localScale.y, inputValue);
+
+
+            // if (transform.localScale.x > maxSize)
+            // {
+            //     transform.localScale = new Vector3(maxSize, transform.localScale.y, maxSize);
+            // }
+            // else if (transform.localScale.y < minSize)
+            // {
+            //     transform.localScale = new Vector3(_min, _min, _min);
+            // }
         }
 
         void Update()
