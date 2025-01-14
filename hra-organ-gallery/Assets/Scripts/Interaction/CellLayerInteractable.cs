@@ -6,23 +6,38 @@ using System.Linq;
 
 namespace HRAOrganGallery
 {
-    public class CellLayerInteractable : MonoBehaviour
+    public class CellLayerInteractable : MonoBehaviour, ISizeChanger
     {
-        private bool isSelected = false;
         private Vector3 _defaultScale;
 
+        public void Decrease()
+        {
+            transform.localScale = _defaultScale;
+        }
 
-        private void OnTriggerEnter(Collider other) {
+        public void Increase()
+        {
             transform.localScale = _defaultScale * 3f;
         }
 
-        private void OnTriggerExit(Collider other) {
-            transform.localScale = _defaultScale;
+        public void SetDefault()
+        {
+            _defaultScale = transform.localScale;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            Increase();
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            Decrease();
         }
 
         private void Start()
         {
-            _defaultScale = transform.localScale;
+            SetDefault();
         }
     }
 }

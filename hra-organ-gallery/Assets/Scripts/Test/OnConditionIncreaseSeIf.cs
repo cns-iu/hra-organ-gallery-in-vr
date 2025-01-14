@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace HRAOrganGallery
 {
-    public class OnConditionIncreaseSeIf : MonoBehaviour
+    public class OnConditionIncreaseSeIf : MonoBehaviour, ISizeChanger
     {
         [SerializeField] private string _cellType;
         private Vector3 _defaultScale;
@@ -31,24 +31,32 @@ namespace HRAOrganGallery
         private void HandleIPointerExitHandler(string unHoveredCellType)
         {
             if (unHoveredCellType.Contains(GetComponent<CellData>().CellType))
-                Decrease();
+            Decrease();
         }
 
         private void Start()
         {
-            _defaultScale = transform.localScale;
+            SetDefault();
             if (GetComponent<CellData>().CellType.Contains("Endothelial")) _defaultScale = transform.localScale * 2f; transform.localScale = _defaultScale;
         }
 
         public void Init(string type) => (_cellType) = (type);
 
-        private void Increase()
+        public void Increase()
         {
             if (!GetComponent<CellData>().CellType.Contains("Endothelial")) transform.localScale = _defaultScale * 3f;
             else transform.localScale = _defaultScale * 1.5f;
         }
 
-        private void Decrease() { transform.localScale = _defaultScale; }
+        public void Decrease() { transform.localScale = _defaultScale; }
+
+
+        public void SetDefault()
+        {
+            _defaultScale = transform.localScale;
+        }
+
+       
     }
 
 
