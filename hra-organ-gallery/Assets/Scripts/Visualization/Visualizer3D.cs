@@ -14,9 +14,6 @@ public class Visualizer3D : VisualizerBase
 {
     [Header("Cells and Data")]
     [SerializeField]
-    protected float _maxNumberOfCells = 4000;
-
-    [SerializeField]
     protected SOCellPositionList _fullCellList; //SO with list of all cells
 
     [SerializeField]
