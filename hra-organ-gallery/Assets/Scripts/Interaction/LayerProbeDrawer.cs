@@ -13,19 +13,21 @@ namespace HRAOrganGallery
     public class LayerProbeDrawer : MonoBehaviour
     {
         public static LayerProbeDrawer Instance;
+        [field: SerializeField] public bool IsCylinderActive { get; set; } = false;
+        [field: SerializeField] public List<Transform> cylinderList { get; set; } = new List<Transform>();
 
         [Header("Controls")]
         [SerializeField] private InputActionReference adjustSize;
         [SerializeField] private float rate;
 
         [Header("Probing Cylinder")]
+        public GameObject currentProbingCylinder;
         [SerializeField] private GameObject prefabProbingCylinder;
         [SerializeField] private float minSize;
         [SerializeField] private float maxSize;
         [SerializeField] private float defaultRadius;
 
         private XRRayInteractor interactor;
-        private GameObject instanceProbingCylinder;
 
         private void OnEnable()
         {
@@ -37,16 +39,21 @@ namespace HRAOrganGallery
             adjustSize.action.performed -= HandleAdjustRadius;
         }
 
+        private void CreateNewCylinder()
+        {
+            //instantiate ProbingCylinder
+            currentProbingCylinder = GameObject.Instantiate(prefabProbingCylinder, this.transform);
+
+            //set default size
+            defaultRadius = currentProbingCylinder.transform.localScale.x;
+        }
+
         private void Awake()
         {
             // get reference to interactor
             interactor = GetComponentInParent<XRRayInteractor>();
 
-            //instantiate ProbingCylinder
-            instanceProbingCylinder = GameObject.Instantiate(prefabProbingCylinder, this.transform);
-
-            //set default size
-            defaultRadius = instanceProbingCylinder.transform.localScale.x;
+            CreateNewCylinder();
 
             //singleton instance
             if (Instance != null && Instance != this)
@@ -61,7 +68,7 @@ namespace HRAOrganGallery
         void HandleAdjustRadius(InputAction.CallbackContext ctx)
         {
             float inputValue = rate * ctx.action.ReadValue<Vector2>().y;
-            Transform transform = instanceProbingCylinder.transform;
+            Transform transform = currentProbingCylinder.transform;
 
             transform.localScale += new Vector3(inputValue, 0, inputValue);
             if (transform.localScale.x > maxSize)
@@ -80,17 +87,30 @@ namespace HRAOrganGallery
             {
                 //guard clause to check if right tag
                 if (hit.collider.gameObject.tag != "CellLayer") return;
+
+                //make new cylinder if none exist
+                if (currentProbingCylinder == null)
+                {
+                    CreateNewCylinder();
+                }
+
+                IsCylinderActive = true;
                 Transform plane = hit.collider.gameObject.transform;
 
                 // Get the plane's up direction (normal)
                 Vector3 planeNormal = plane.transform.up;
 
                 // Align the instanceProbingCylinder's up (Y-axis) with the plane's normal
-                instanceProbingCylinder.transform.rotation = Quaternion.FromToRotation(Vector3.up, planeNormal);
+                currentProbingCylinder.transform.rotation = Quaternion.FromToRotation(Vector3.up, planeNormal);
 
                 // Position the instanceProbingCylinder on the plane
-                float cylinderHeight = instanceProbingCylinder.transform.localScale.y; // Assuming the height is along the Y-axis
-                instanceProbingCylinder.transform.position = hit.point - planeNormal * (cylinderHeight);
+                float cylinderHeight = currentProbingCylinder.transform.localScale.y; // Assuming the height is along the Y-axis
+                currentProbingCylinder.transform.position = hit.point - planeNormal * (cylinderHeight);
+            }
+            else
+            {
+                Destroy(currentProbingCylinder);
+                IsCylinderActive = false;
             }
         }
     }

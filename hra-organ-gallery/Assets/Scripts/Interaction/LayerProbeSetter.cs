@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,16 +8,26 @@ namespace HRAOrganGallery
 {
     public class LayerProbeSetter : MonoBehaviour
     {
+        public static event Action OnCylinderSet;
+
         [SerializeField] private XRRayInteractor interactor;
 
         private void Awake()
         {
             //get interactor
+            interactor = GetComponentInParent<XRRayInteractor>();
 
             //subscribe to select event
             interactor.selectEntered.AddListener((SelectEnterEventArgs args) =>
             {
-
+                LayerProbeDrawer drawer = LayerProbeDrawer.Instance;
+                if (drawer.IsCylinderActive)
+                {
+                    drawer.cylinderList.Add(drawer.currentProbingCylinder.transform);
+                    drawer.currentProbingCylinder.transform.parent = null;
+                    drawer.currentProbingCylinder = null;
+                    OnCylinderSet?.Invoke();
+                }
             });
         }
     }

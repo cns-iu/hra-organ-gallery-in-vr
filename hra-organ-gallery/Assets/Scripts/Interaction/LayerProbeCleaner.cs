@@ -1,0 +1,26 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+
+namespace HRAOrganGallery
+{
+    public class LayerProbeCleaner : MonoBehaviour
+    {
+        public static event Action OnCylinderCleaned;
+        [SerializeField] private XRGrabInteractable interactable;
+
+        private void Awake()
+        {
+            interactable.selectEntered.AddListener((SelectEnterEventArgs args) =>
+            {
+                LayerProbeDrawer.Instance.cylinderList.ForEach(
+                    c => { Destroy(c.gameObject); });
+
+                LayerProbeDrawer.Instance.cylinderList.Clear();
+                OnCylinderCleaned?.Invoke();
+            });
+        }
+    }
+}
