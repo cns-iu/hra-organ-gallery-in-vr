@@ -120,9 +120,16 @@ namespace Assets.Scripts.Shared
         /// <param name="from2">min of range 2</param>
         /// <param name="to2">max of range 2</param>
         /// <returns>a remapped float</returns>
-        public static float Remap(this float value, float from1, float to1, float from2, float to2)
+        public static float Remap(this float value, float from1, float to1, float from2, float to2, float defaultValue = 0f)
         {
-            return (value - from1) / (to1 - from1) * (to2 - from2) + from2;
+            float range1 = to1 - from1;
+
+            // handle division by zero
+            if (Mathf.Abs(range1) < float.Epsilon)
+            {
+                return defaultValue; // return default value 
+            }
+            return (value - from1) / range1 * (to2 - from2) + from2;
         }
 
         /// <summary>
@@ -216,7 +223,7 @@ namespace Assets.Scripts.Shared
 
             // Define a custom GUIStyle for word wrapping
             GUIStyle descriptionStyle = new GUIStyle(
-                 //EditorStyles.label
+                //EditorStyles.label
                 );
             descriptionStyle.wordWrap = true;
             return descriptionStyle;
