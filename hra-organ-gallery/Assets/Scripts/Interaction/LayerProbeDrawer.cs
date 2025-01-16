@@ -72,37 +72,14 @@ namespace HRAOrganGallery
             {
                 transform.localScale = new Vector3(minSize, transform.localScale.y, minSize);
             }
-
-            // Vector3 localScale = instanceProbingCylinder.transform.localScale;
-
-
-            // localScale += new Vector3(inputValue, inputValue, inputValue);
-
-
-            // localScale.x = Mathf.Clamp(transform.localScale.x, minSize, maxSize);
-            // localScale.z = Mathf.Clamp(transform.localScale.z, minSize, maxSize);
-
-
-            // instanceProbingCylinder.transform.localScale = localScale;
-            // transform.localScale += new Vector3(inputValue, transform.localScale.y, inputValue);
-
-
-            // if (transform.localScale.x > maxSize)
-            // {
-            //     transform.localScale = new Vector3(maxSize, transform.localScale.y, maxSize);
-            // }
-            // else if (transform.localScale.y < minSize)
-            // {
-            //     transform.localScale = new Vector3(_min, _min, _min);
-            // }
         }
 
         void Update()
         {
             if (interactor.TryGetCurrent3DRaycastHit(out RaycastHit hit))
             {
-                // instanceProbingCylinder.transform.position = hit.point;
-
+                //guard clause to check if right tag
+                if (hit.collider.gameObject.tag != "CellLayer") return;
                 Transform plane = hit.collider.gameObject.transform;
 
                 // Get the plane's up direction (normal)

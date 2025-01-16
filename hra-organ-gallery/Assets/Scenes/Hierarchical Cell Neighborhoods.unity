@@ -7708,6 +7708,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1248725706}
     m_Modifications:
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_text
+      value: Community
+      objectReference: {fileID: 0}
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 5.91
+      objectReference: {fileID: 0}
     - target: {fileID: 1546873165011966376, guid: bf6f56c1237d349ceb7da37cd4030384,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -16260,6 +16270,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 2095531434}
+    - targetCorrespondingSourceObject: {fileID: 335939795087268610, guid: 551188cc271ea45249dcf4745e479453,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1743143107}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 551188cc271ea45249dcf4745e479453, type: 3}
 --- !u!4 &1451611569 stripped
@@ -18077,6 +18091,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1248725706}
     m_Modifications:
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_text
+      value: Cell Type
+      objectReference: {fileID: 0}
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 6.3
+      objectReference: {fileID: 0}
     - target: {fileID: 1546873165011966376, guid: bf6f56c1237d349ceb7da37cd4030384,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -18626,6 +18650,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d2152c95b0f41efafd02532727e961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1743143106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1743143107}
+  - component: {fileID: 1743143108}
+  m_Layer: 5
+  m_Name: LayerProbeSetter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1743143107
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743143106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1425063194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1743143108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743143106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5131967c0a544719e7229a5c690cb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactor: {fileID: 0}
 --- !u!4 &1746987948 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1193928951713918311, guid: 020b3411132c547e5a812403367891e5,
@@ -20397,6 +20466,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1248725706}
     m_Modifications:
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_text
+      value: Neighborhood
+      objectReference: {fileID: 0}
+    - target: {fileID: 691379769549131837, guid: bf6f56c1237d349ceb7da37cd4030384,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 5.91
+      objectReference: {fileID: 0}
     - target: {fileID: 1546873165011966376, guid: bf6f56c1237d349ceb7da37cd4030384,
         type: 3}
       propertyPath: m_LocalScale.x
