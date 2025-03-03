@@ -6,6 +6,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## 0.12.7 - 2025-03-04
+
+### Added in 0.12.7
+
+* Fixed bugs in Cell Groups level
+
 ## 0.12.6 - 2025-03-03
 
 ### Added in 0.12.6
