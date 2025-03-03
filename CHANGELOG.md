@@ -6,6 +6,30 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## 0.12.6 - 2025-03-03
+
+### Added in 0.12.6
+
+* New skyboxes in all levels
+
+## 0.12.5 
+
+### Added in 0.12.5
+
+* Added new scenes to build (inaccessible for now)
+
+## 0.12.4
+
+### Added in 0.12.4
+
+* Minor bug fixes
+
+## 0.12.3
+
+### Added in 0.12.3
+ 
+** Minor graphical improvements
+
 ## 0.12.2 - 2025-01-10
 
 ### Added in 0.12.1
