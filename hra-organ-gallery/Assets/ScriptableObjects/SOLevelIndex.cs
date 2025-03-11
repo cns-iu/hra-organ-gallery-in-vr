@@ -21,5 +21,7 @@ namespace HRAOrganGallery
 
         public string scaleLocalMeasure;
 
+        public string objectInSky;
+
     }
 }
