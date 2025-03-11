@@ -11,6 +11,9 @@
 ### Added in 0.12.7
 
 * Fixed bugs in Cell Groups level
+* Added labels to skyboxes
+* Adjusted material of speeder reader panel
+* Updated speeder reader prefab
 
 ## 0.12.6 - 2025-03-03
 
