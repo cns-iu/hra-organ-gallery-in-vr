@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace HRAOrganGallery
 {
-    public class ParticleSystemKeyboard : MonoBehaviour, IKeyboardHover
+    public class ParticleSystemKeyboard : MonoBehaviour, IHover
     {
         private ParticleSystem _particleSystem;
 
