@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5468035984868868770}
   - component: {fileID: 6541017177053080522}
   - component: {fileID: 1468875604427247403}
+  - component: {fileID: 374758085868745183}
   m_Layer: 0
   m_Name: pre_SimpleButton
   m_TagString: Untagged
@@ -333,7 +334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04cedac929a0a423ea0da8528cf21c4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  state: 0
+  state: 1
   locked: {fileID: 2100000, guid: ff607cab7139db94b88491871dcc9e4e, type: 2}
   ready: {fileID: 2100000, guid: bb2349beb796aad448affe936049327a, type: 2}
   pressed: {fileID: 2100000, guid: 9de968ffd9d55324fbc2b2887799ffcf, type: 2}
@@ -357,7 +358,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ff607cab7139db94b88491871dcc9e4e, type: 2}
+  - {fileID: 2100000, guid: bb2349beb796aad448affe936049327a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -579,3 +580,15 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &374758085868745183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441658903661181443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3d16a13e5a23465e880a206528c0f2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
