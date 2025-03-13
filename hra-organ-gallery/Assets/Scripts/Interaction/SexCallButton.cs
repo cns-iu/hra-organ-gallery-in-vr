@@ -26,7 +26,7 @@ namespace HRAOrganGallery
         [SerializeField] private bool _locked = true;
         [SerializeField] private XRBaseInteractable _interactable;
 
-        private IKeyboardHover _keyboardHoverResponse;
+        private IHover _keyboardHoverResponse;
         [SerializeField] private ParticleSystem _player;
 
         private void Awake()
@@ -35,7 +35,7 @@ namespace HRAOrganGallery
             Collider = GetComponent<BoxCollider>();
             _interactable.colliders.Add(Collider);
             Renderer = GetComponent<Renderer>();
-            _keyboardHoverResponse = GetComponentInChildren<IKeyboardHover>();
+            _keyboardHoverResponse = GetComponentInChildren<IHover>();
 
             OrganCaller.OnOrganPicked += SetVisibility;
             OrganCaller.OnOrganPicked += AutoSwitch;

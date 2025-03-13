@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -10,10 +11,32 @@ public enum ButtonState
 
 namespace HRAOrganGallery
 {
-    public class SetButtonColor : MonoBehaviour
+    public class SetButtonState : MonoBehaviour
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+        public ButtonState State
+        {
+            get
+            {
+                return state;
+            }
+            set
+            {
+                if (state != value)
+                {
+                    state = value;
+                    OnPropertyChanged(nameof(state));
+                }
+            }
+        }
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
         [Header("State")]
-        public ButtonState state = ButtonState.Locked;
+        [SerializeField] private ButtonState state = ButtonState.Locked;
 
         [Header("Materials")]
         [SerializeField] private Material locked;
@@ -22,6 +45,18 @@ namespace HRAOrganGallery
 
         private MeshRenderer meshRenderer;
 
+        private void Awake()
+        {
+            PropertyChanged += (sender, args) =>
+                   {
+                       UpdateState();
+                   };
+        }
+
+        private void UpdateState()
+        {
+            SetButtonMaterial(state);
+        }
 
         private void OnValidate()
         {

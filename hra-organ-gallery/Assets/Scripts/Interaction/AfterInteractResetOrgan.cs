@@ -17,7 +17,7 @@ namespace HRAOrganGallery
         [field: SerializeField] public Material ReadyMaterial { get; set; }
 
         private float lightTime = 2f;
-        private IKeyboardHover _keyboardHoverResponse;
+        private IHover _keyboardHoverResponse;
 
         private bool canBeUsed = true;
 
@@ -25,7 +25,7 @@ namespace HRAOrganGallery
         {
             UserInputStateManager.OnStateChanged += (newState) => { canBeUsed = newState == UserInputState.Movement; };
             //get keyboard hover response
-            _keyboardHoverResponse = GetComponentInChildren<IKeyboardHover>();
+            _keyboardHoverResponse = GetComponentInChildren<IHover>();
 
             GetComponent<XRBaseInteractable>().selectEntered.AddListener(
                 (SelectEnterEventArgs args) =>
