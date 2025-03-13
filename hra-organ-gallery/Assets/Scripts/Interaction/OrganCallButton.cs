@@ -29,7 +29,7 @@ namespace HRAOrganGallery
         
         [SerializeField] private List<OrganCallButton> others;
         [SerializeField] private XRBaseInteractable _interactable;
-        private IKeyboardHover _keyboardHoverResponse;
+        private IHover _keyboardHoverResponse;
 
 
         private void Awake()
@@ -37,7 +37,7 @@ namespace HRAOrganGallery
             OrganCallButton.OnClick += (iris) => { TurnOff(iris); };
             ReadyMaterial = GetComponent<Renderer>().material;
             Renderer = GetComponent<Renderer>();
-            _keyboardHoverResponse = GetComponentInChildren<IKeyboardHover>();
+            _keyboardHoverResponse = GetComponentInChildren<IHover>();
         }
 
         private void Start()

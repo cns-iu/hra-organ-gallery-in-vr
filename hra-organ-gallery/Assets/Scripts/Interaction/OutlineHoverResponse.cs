@@ -4,10 +4,11 @@ using UnityEngine;
 
 namespace HRAOrganGallery
 {
-    public class OutlineHoverResponse : MonoBehaviour, IKeyboardHover
+    public class OutlineHoverResponse : MonoBehaviour, IHover
     {
         public void OnHoverEnter()
         {
+            Debug.Log(gameObject.name);
             GetComponent<Outline>().enabled = true;
         }
 

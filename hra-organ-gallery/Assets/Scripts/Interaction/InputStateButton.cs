@@ -21,7 +21,7 @@ namespace HRAOrganGallery
 
         [Header("Interaction")]
         [SerializeField] private XRBaseInteractable _interactable;
-        [SerializeField] private IKeyboardHover _keyboardHoverResponse;
+        [SerializeField] private IHover _keyboardHoverResponse;
 
         private void Awake()
         {
@@ -29,7 +29,7 @@ namespace HRAOrganGallery
             _renderer = GetComponent<Renderer>();
 
             // get keyboard hover response
-            _keyboardHoverResponse = GetComponent<IKeyboardHover>();
+            _keyboardHoverResponse = GetComponent<IHover>();
 
             //get interactable
             _interactable = GetComponent<XRBaseInteractable>();
