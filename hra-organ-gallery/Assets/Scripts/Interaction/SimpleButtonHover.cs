@@ -13,7 +13,6 @@ namespace HRAOrganGallery
         [SerializeField] private XRBaseInteractable _interactable;
         private IKeyboardHover _keyboardHoverResponse;
 
-
         private void Awake()
         {
             SetUpXRInteraction();
@@ -24,18 +23,23 @@ namespace HRAOrganGallery
         private void SetUpXRInteraction()
         {
             _interactable = GetComponent<XRBaseInteractable>();
-            _interactable.colliders[0] = GetComponent<Collider>();
 
             //subscribe to hover enter event
             _interactable.hoverEntered.AddListener(
-                (HoverEnterEventArgs args) => { _keyboardHoverResponse.OnHoverEnter();
-                    OnCollideWithPriorityLayer?.Invoke(true); 
-                    }
+                (HoverEnterEventArgs args) =>
+                {
+                    _keyboardHoverResponse.OnHoverEnter();
+                    OnCollideWithPriorityLayer?.Invoke(true);
+                }
                 );
 
             //subscribe to hover exit event
             _interactable.hoverExited.AddListener(
-                (HoverExitEventArgs args) => { _keyboardHoverResponse.OnHoverExit(); OnCollideWithPriorityLayer?.Invoke(false); }
+                (HoverExitEventArgs args) =>
+                {
+                    _keyboardHoverResponse.OnHoverExit();
+                    OnCollideWithPriorityLayer?.Invoke(false);
+                }
                 );
         }
     }
