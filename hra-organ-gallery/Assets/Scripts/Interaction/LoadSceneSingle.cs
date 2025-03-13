@@ -11,17 +11,17 @@ namespace HRAOrganGallery
     public class LoadSceneSingle : SceneManagementUtils
     {
 
-        [SerializeField]
-        private SOLevelIndex _levelIndex;
+        // [SerializeField]
+        // private SOLevelIndex _levelIndex;
 
-        private void Awake()
-        {
-            GetComponent<XRGrabInteractable>()
-                .selectEntered
-                .AddListener((SelectEnterEventArgs args) =>
-                {
-                    StartCoroutine(LoadScene(_levelIndex.levelName));
-                });
-        }
+        // private void Awake()
+        // {
+        //     GetComponent<XRGrabInteractable>()
+        //         .selectEntered
+        //         .AddListener((SelectEnterEventArgs args) =>
+        //         {
+        //             StartCoroutine(LoadScene(_levelIndex.levelName));
+        //         });
+        // }
     }
 }

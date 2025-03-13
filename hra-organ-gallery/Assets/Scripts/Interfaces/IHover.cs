@@ -7,7 +7,7 @@ namespace HRAOrganGallery
     /// <summary>
     /// An interface describing a hover response for an XR interactable
     /// </summary>
-    public interface IKeyboardHover
+    public interface IHover
     {
         void OnHoverEnter();
         void OnHoverExit();
