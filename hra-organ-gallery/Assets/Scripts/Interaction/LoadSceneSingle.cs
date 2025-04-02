@@ -16,7 +16,7 @@ namespace HRAOrganGallery
 
         private void Awake()
         {
-            GetComponent<XRGrabInteractable>()
+            GetComponentInChildren<XRGrabInteractable>()
                 .selectEntered
                 .AddListener((SelectEnterEventArgs args) =>
                 {
