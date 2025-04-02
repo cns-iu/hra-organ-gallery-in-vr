@@ -8,7 +8,6 @@ namespace HRAOrganGallery
     {
         public void OnHoverEnter()
         {
-            Debug.Log(gameObject.name);
             GetComponent<Outline>().enabled = true;
         }
 
