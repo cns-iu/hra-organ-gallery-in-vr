@@ -11411,7 +11411,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 7114
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 2.213675e-10, y: 7.185382e+22, z: 7.671115e+34, w: 3.990634e+24}
+  m_BoundingSphereOverride: {x: 6.977986e+22, y: 1.3107355e+25, z: 4.876047e+30, w: 1.1631521e+33}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
@@ -18098,7 +18098,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 3.9e-44, y: 6e-44, z: 3.4e-44, w: 2.6736e-40}
+  m_BoundingSphereOverride: {x: 4e-45, y: 1.7e-44, z: 8.944e-42, w: -2.016362e-15}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 1
@@ -24233,7 +24233,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 7114
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 3.67702e-40, y: 6e-44, z: 2.4e-44, w: 2.0493e-40}
+  m_BoundingSphereOverride: {x: 0, y: 1.4763833e+13, z: 1e-45, w: 4.6464e-41}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
@@ -25917,7 +25917,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 8.35622e-40, y: 6e-44, z: 1.5e-44, w: 1.8657e-40}
+  m_BoundingSphereOverride: {x: 0, y: -1.9432291e-16, z: 4e-45, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 1
@@ -40917,7 +40917,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 4e-45, y: -2.0108483e-14, z: 1.02e-43, w: 2.5e-44}
+  m_BoundingSphereOverride: {x: 1e-45, y: 9.90963e+12, z: 1e-45, w: 9.909228e+12}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 1
@@ -53128,6 +53128,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1662609717}
     m_Modifications:
+    - target: {fileID: 358431481833277148, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9de968ffd9d55324fbc2b2887799ffcf, type: 2}
     - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -53178,40 +53183,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2187007364159115809, guid: d7216b41c9fa4354283ed8672986f66a,
-        type: 3}
-      propertyPath: _levelIndex
-      value: 
-      objectReference: {fileID: 11400000, guid: 9b4c5ea646a664ee6a77c3de6705e1c8,
-        type: 2}
-    - target: {fileID: 5372288655488842597, guid: d7216b41c9fa4354283ed8672986f66a,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6809956356329054158, guid: d7216b41c9fa4354283ed8672986f66a,
         type: 3}
       propertyPath: m_Name
       value: SpeederReaderPanel
       objectReference: {fileID: 0}
-    - target: {fileID: 7112814333651840955, guid: d7216b41c9fa4354283ed8672986f66a,
+    - target: {fileID: 8038677037242655050, guid: d7216b41c9fa4354283ed8672986f66a,
         type: 3}
-      propertyPath: m_Camera
+      propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 22861895}
+      objectReference: {fileID: 2100000, guid: 9de968ffd9d55324fbc2b2887799ffcf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
-    - {fileID: 2466166668528384335, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 6986053964269623760, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 926752795720385838, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 8574406457769234716, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 4965861191920760438, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 6985999636601937065, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 2823664025242897189, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 4520511159530531958, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 4255636431876437921, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 3700238386017482107, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
-    - {fileID: 7291264883410806945, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
+    - {fileID: 9079931653841400675, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
