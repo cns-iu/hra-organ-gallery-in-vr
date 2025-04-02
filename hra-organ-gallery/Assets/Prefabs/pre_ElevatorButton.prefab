@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 1449267418795695482}
   - component: {fileID: 252826293053841958}
   - component: {fileID: 1385689152121194378}
-  - component: {fileID: 6339715625207033362}
   - component: {fileID: 555813788881475280}
   - component: {fileID: 7222094540610577674}
   m_Layer: 0
@@ -68,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb2349beb796aad448affe936049327a, type: 2}
+  - {fileID: 2100000, guid: ff607cab7139db94b88491871dcc9e4e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -134,7 +133,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -398,19 +397,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19fe10f31fa70594cbbc68cdc432cab8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6339715625207033362
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6366491874218561124}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dbd4207380323e41b680decacfb21d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactable: {fileID: 0}
 --- !u!114 &555813788881475280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -575,4 +561,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc7f44f42f921478da81e29b82e22d23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _levelIndex: {fileID: 11400000, guid: 9a91fe3e6ce29034b95f108f0c89b39e, type: 2}
+  _levelIndex: {fileID: 0}
