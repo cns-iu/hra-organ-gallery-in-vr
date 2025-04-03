@@ -4,7 +4,7 @@
 
 Source: [https://www.doi.org/10.3389/fbinf.2023.1162723](https://www.doi.org/10.3389/fbinf.2023.1162723)
 
-Welcome to this repo! The Human Reference Atlas (HRA) Organ Gallery ([https://humanatlas.io/vr-organ-gallery](https://humanatlas.io/vr-organ-gallery)) lets the user explore 65 human organs and 800+ of tissue blocks (as of the HRA v2.1), presented in real-world size and 3D. The organ models were developed to map trillions of cells for the [Human BioMolecular Atlas Program (HuBMAP)](https://commonfund.nih.gov/hubmap), the [Cellular Senescence Network (SenNet)](https://sennetconsortium.org/), and similar efforts. 
+Welcome to this repo! The Human Reference Atlas (HRA) Organ Gallery ([https://humanatlas.io/vr-organ-gallery](https://humanatlas.io/vr-organ-gallery)) lets the user explore 71 human organs and 1,100+ of tissue blocks (as of the HRA v2.2), presented in real-world size and 3D. The organ models were developed to map trillions of cells for the [Human BioMolecular Atlas Program (HuBMAP)](https://commonfund.nih.gov/hubmap), the [Cellular Senescence Network (SenNet)](https://sennetconsortium.org/), and similar efforts. This research is based on work supported by a [CIFAR](https://cifar.ca/research-programs/cifar-macmillan-multiscale-human/) catalyst award. 
 
 ## Organs
 To download the most up to date GLB files for the organs of the HRA, please visit the [HRA 3D Reference Object Library](https://humanatlas.io/3d-reference-library).
