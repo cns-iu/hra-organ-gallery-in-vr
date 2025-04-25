@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
@@ -29,15 +27,13 @@ namespace HRAOrganGallery
         
         [SerializeField] private List<OrganCallButton> others;
         [SerializeField] private XRBaseInteractable _interactable;
-        private IHover _keyboardHoverResponse;
 
 
         private void Awake()
         {
             OrganCallButton.OnClick += (iris) => { TurnOff(iris); };
-            ReadyMaterial = GetComponent<Renderer>().material;
-            Renderer = GetComponent<Renderer>();
-            _keyboardHoverResponse = GetComponentInChildren<IHover>();
+            Renderer = GetComponentInChildren<Renderer>();
+            ReadyMaterial = Renderer.material;
         }
 
         private void Start()
@@ -48,10 +44,10 @@ namespace HRAOrganGallery
         public void SetUpXRInteraction()
         {
             //get ref to simple interactable
-            _interactable = GetComponent<XRBaseInteractable>();
+            _interactable = GetComponentInChildren<XRBaseInteractable>();
 
             //get collider
-            _interactable.colliders.Add(GetComponent<BoxCollider>());
+            _interactable.colliders.Add(GetComponentInChildren<BoxCollider>());
 
             //subscribe to select event
             _interactable.selectEntered.AddListener(
@@ -64,12 +60,12 @@ namespace HRAOrganGallery
 
             //subscribe to hover enter event
             _interactable.hoverEntered.AddListener(
-                (HoverEnterEventArgs args) => { _keyboardHoverResponse.OnHoverEnter(); OnCollideWithPriorityLayer?.Invoke(true); }
+                (HoverEnterEventArgs args) => { OnCollideWithPriorityLayer?.Invoke(true); }
                 );
 
             //subscribe to hover exit event
             _interactable.hoverExited.AddListener(
-                (HoverExitEventArgs args) => { _keyboardHoverResponse.OnHoverExit(); OnCollideWithPriorityLayer?.Invoke(false); }
+                (HoverExitEventArgs args) => { OnCollideWithPriorityLayer?.Invoke(false); }
                 );
         }
 

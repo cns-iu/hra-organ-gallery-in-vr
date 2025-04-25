@@ -23,16 +23,14 @@ namespace HRAOrganGallery
         [SerializeField] private LaterialityCallButton other;
         [SerializeField] private bool _locked = true;
         [SerializeField] private XRBaseInteractable _interactable;
-        private IHover _keyboardHoverResponse;
 
 
         private void Awake()
         {
-            _interactable.GetComponent<XRBaseInteractable>();
-            Collider = GetComponent<BoxCollider>();
+            _interactable = GetComponentInChildren<XRBaseInteractable>();
+            Collider = GetComponentInChildren<BoxCollider>();
             _interactable.colliders.Add(Collider);
-            Renderer = GetComponent<Renderer>();
-            _keyboardHoverResponse = GetComponentInChildren<IHover>();
+            Renderer = GetComponentInChildren<Renderer>();
 
             OrganCaller.OnOrganPicked += SetVisibility;
             OrganCaller.OnOrganPicked += AutoSwitch;
@@ -63,12 +61,12 @@ namespace HRAOrganGallery
 
             //subscribe to hover enter event
             _interactable.hoverEntered.AddListener(
-                (HoverEnterEventArgs args) => { _keyboardHoverResponse.OnHoverEnter(); OnCollideWithPriorityLayer?.Invoke(true); }
+                (HoverEnterEventArgs args) => {  OnCollideWithPriorityLayer?.Invoke(true); }
                 );
 
             //subscribe to hover exit event
             _interactable.hoverExited.AddListener(
-                (HoverExitEventArgs args) => { _keyboardHoverResponse.OnHoverExit(); OnCollideWithPriorityLayer?.Invoke(false); }
+                (HoverExitEventArgs args) => { OnCollideWithPriorityLayer?.Invoke(false); }
                 );
         }
 
