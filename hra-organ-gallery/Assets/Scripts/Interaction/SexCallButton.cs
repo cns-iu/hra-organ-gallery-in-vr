@@ -8,7 +8,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
-    public class SexCallButton : KeyboardButtonBase, IKeyboardButton<Sex, Sex>
+    /// <summary>
+    /// A class describing a button to set the donor sex
+    /// </summary>
+    public class SexCallButton : KeyboardButtonBase
     {
         public static event Action<Sex> OnClick;
         [field: SerializeField] public BoxCollider Collider { get; set; }
@@ -18,7 +21,6 @@ namespace HRAOrganGallery
         [field: SerializeField] public Material DisabledMaterial { get; set; }
         [field: SerializeField] public Material ReadyMaterial { get; set; }
 
-        [field: SerializeField] public Renderer Renderer { get; set; }
 
         [SerializeField] private SexCallButton other;
 
@@ -29,7 +31,6 @@ namespace HRAOrganGallery
         protected override void Awake()
         {
             base.Awake();
-            Renderer = GetComponentInChildren<Renderer>();
 
             OrganCaller.OnOrganPicked += SetVisibility;
             OrganCaller.OnOrganPicked += AutoSwitch;

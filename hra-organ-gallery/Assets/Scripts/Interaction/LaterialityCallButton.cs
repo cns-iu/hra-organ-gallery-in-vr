@@ -8,7 +8,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
-    public class LaterialityCallButton : KeyboardButtonBase, IKeyboardButton<Laterality, Laterality>
+    /// <summary>
+    /// A class to choose lateriality on the keyboard
+    /// </summary>
+    public class LaterialityCallButton : KeyboardButtonBase
     {
         public static event Action<Laterality> OnClick;
         [field: SerializeField] public BoxCollider Collider { get; set; }
@@ -17,8 +20,6 @@ namespace HRAOrganGallery
         [field: SerializeField] public Material DisabledMaterial { get; set; }
         [field: SerializeField] public Material ReadyMaterial { get; set; }
 
-        [field: SerializeField] public Renderer Renderer { get; set; }
-
         [SerializeField] private LaterialityCallButton other;
         [SerializeField] private bool _locked = true;
 
@@ -26,7 +27,6 @@ namespace HRAOrganGallery
         protected override void Awake()
         {
             base.Awake();
-            Renderer = GetComponentInChildren<Renderer>();
 
             OrganCaller.OnOrganPicked += SetVisibility;
             OrganCaller.OnOrganPicked += AutoSwitch;

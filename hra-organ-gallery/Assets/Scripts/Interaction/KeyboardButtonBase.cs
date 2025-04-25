@@ -6,13 +6,18 @@ using System;
 
 namespace HRAOrganGallery
 {
+    /// <summary>
+    /// A base class for a button on the organ keyboard
+    /// </summary>
     public class KeyboardButtonBase : MonoBehaviour
     {
         public static event Action<bool> OnCollideWithPriorityLayer;
+        [field: SerializeField] protected Renderer Renderer { get; set; }
         [SerializeField] protected XRBaseInteractable interactable;
 
         protected virtual void Awake()
         {
+            Renderer = GetComponentInChildren<Renderer>();
             SetUpXRInteraction();
         }
 

@@ -7,10 +7,13 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
+    /// <summary>
+    /// A class to reset the grab cylinder
+    /// </summary>
     public class AfterInteractResetOrgan : KeyboardButtonBase
     {
         public static event Action OnOrganResetClicked;
-        [field: SerializeField] public Renderer Renderer { get; set; }
+
 
         [field: SerializeField] public Material PressedMaterial { get; set; }
         [field: SerializeField] public Material ReadyMaterial { get; set; }
