@@ -6,6 +6,13 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v0.12.11 - 2025-05-05
+
+### Added in v0.12.11
+
+* Added new data from Gary Bader and team
+* Refactored keyboard and eleveator buttons
+
 ## 0.12.10 - 2025-04-24
 
 ### Added in 0.12.10
