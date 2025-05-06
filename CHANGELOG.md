@@ -6,6 +6,25 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## 0.12.10 - 2025-04-24
+
+### Added in 0.12.10
+
+* Removed Easter surprise
+
+## 0.12.9 - 2025-04-10
+
+### Added in 0.12.9
+
+* Added an Easter surprise
+
+## 0.12.8 - 2025-03-29
+
+### Added in 0.12.8
+
+* Removed buggy outlines
+* Remade elevator buttons
+
 ## 0.12.7 - 2025-03-04
 
 ### Added in 0.12.7

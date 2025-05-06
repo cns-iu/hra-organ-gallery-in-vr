@@ -8,10 +8,12 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
-    public class SexCallButton : MonoBehaviour, IKeyboardButton<Sex, Sex>, IPauseCollision
+    /// <summary>
+    /// A class describing a button to set the donor sex
+    /// </summary>
+    public class SexCallButton : KeyboardButtonBase
     {
         public static event Action<Sex> OnClick;
-        public static event Action<bool> OnCollideWithPriorityLayer;
         [field: SerializeField] public BoxCollider Collider { get; set; }
         [field: SerializeField] public Sex Feature { get; set; }
 
@@ -19,23 +21,16 @@ namespace HRAOrganGallery
         [field: SerializeField] public Material DisabledMaterial { get; set; }
         [field: SerializeField] public Material ReadyMaterial { get; set; }
 
-        [field: SerializeField] public Renderer Renderer { get; set; }
 
         [SerializeField] private SexCallButton other;
 
         [SerializeField] private bool _locked = true;
-        [SerializeField] private XRBaseInteractable _interactable;
 
-        private IHover _keyboardHoverResponse;
         [SerializeField] private ParticleSystem _player;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _interactable = GetComponent<XRBaseInteractable>();
-            Collider = GetComponent<BoxCollider>();
-            _interactable.colliders.Add(Collider);
-            Renderer = GetComponent<Renderer>();
-            _keyboardHoverResponse = GetComponentInChildren<IHover>();
+            base.Awake();
 
             OrganCaller.OnOrganPicked += SetVisibility;
             OrganCaller.OnOrganPicked += AutoSwitch;
@@ -49,13 +44,13 @@ namespace HRAOrganGallery
 
         private void Start()
         {
-            SetUpXRInteraction();
+            HandleXrInteraction();
         }
 
-        public void SetUpXRInteraction()
+        public void HandleXrInteraction()
         {
             //subscribe to select event
-            _interactable.selectEntered.AddListener(
+            interactable.selectEntered.AddListener(
                 (SelectEnterEventArgs args) =>
                 {
                     ChangeColor(PressedMaterial);
@@ -63,15 +58,6 @@ namespace HRAOrganGallery
                 }
                 );
 
-            //subscribe to hover enter event
-            _interactable.hoverEntered.AddListener(
-                (HoverEnterEventArgs args) => { _keyboardHoverResponse.OnHoverEnter(); OnCollideWithPriorityLayer?.Invoke(true); }
-                );
-
-            //subscribe to hover exit event
-            _interactable.hoverExited.AddListener(
-                (HoverExitEventArgs args) => { _keyboardHoverResponse.OnHoverExit(); OnCollideWithPriorityLayer?.Invoke(false); }
-                );
         }
 
         private void SetVisibility(OrganData data)
@@ -80,7 +66,7 @@ namespace HRAOrganGallery
             _locked = OrganCaller.Instance.FemaleOnlyOrgans.Contains(OrganCaller.Instance.RequestedOrgan) | OrganCaller.Instance.MaleOnlyOrgans.Contains(OrganCaller.Instance.RequestedOrgan) | OrganCaller.Instance.RequestedOrgan == "";
 
             //set interactable
-            _interactable.enabled = !_locked;
+            interactable.enabled = !_locked;
 
             //set color
             if (_locked) ChangeColor(DisabledMaterial);
