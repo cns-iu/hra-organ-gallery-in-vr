@@ -47,6 +47,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfff7ecef1b3a974fa3bde6f24d7dc69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Renderer>k__BackingField: {fileID: 0}
+  interactable: {fileID: 0}
   <Feature>k__BackingField:
   - http://purl.obolibrary.org/obo/UBERON_0002370
   <PressedMaterial>k__BackingField: {fileID: 2100000, guid: 9de968ffd9d55324fbc2b2887799ffcf,
@@ -55,9 +57,7 @@ MonoBehaviour:
     type: 2}
   <DisabledMaterial>k__BackingField: {fileID: 2100000, guid: 8d1c08cd29d661f4db5e4215269b1b17,
     type: 2}
-  <Renderer>k__BackingField: {fileID: 0}
   others: []
-  _interactable: {fileID: 0}
 --- !u!1001 &484712190737025904
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69,12 +69,12 @@ PrefabInstance:
     - target: {fileID: 358949957540552262, guid: 12598c9bc7cbb4048bfbe65857d7ccff,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 358949957540552262, guid: 12598c9bc7cbb4048bfbe65857d7ccff,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 358949957540552262, guid: 12598c9bc7cbb4048bfbe65857d7ccff,
         type: 3}
@@ -85,6 +85,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358949957540552262, guid: 12598c9bc7cbb4048bfbe65857d7ccff,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 2379620028938701165, guid: 12598c9bc7cbb4048bfbe65857d7ccff,
         type: 3}
