@@ -21,10 +21,10 @@ public class TissueBlockExplodeManager : MonoBehaviour
 
         AfterInteractResetOrgan.OnOrganResetClicked += () =>
         {
-            ResetPosition();
+            // ResetPosition(); //uncomment turn back on but resolve issue first! 
         };
 
-        //get default position once tissue blocke explode mode is on
+        //get default position once tissue block explode mode is on
         UserInputStateManager.OnStateChanged += (newState) =>
         {
             switch (newState)
@@ -55,8 +55,6 @@ public class TissueBlockExplodeManager : MonoBehaviour
             //get defaults
             GetDefault();
         }
-        // }
-
     }
 
     private void OnDestroy()
