@@ -2111,9 +2111,7 @@ MonoBehaviour:
   - http://purl.obolibrary.org/obo/UBERON_0013702
   - http://purl.obolibrary.org/obo/UBERON_0002113
   - http://purl.obolibrary.org/obo/UBERON_0004539
-  <HubmapId>k__BackingField: 
   ReferenceOrgan: 
-  _logger: {fileID: 0}
 --- !u!114 &119676437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6811,9 +6809,6 @@ GameObject:
   - component: {fileID: 463948136}
   - component: {fileID: 463948137}
   - component: {fileID: 463948139}
-  - component: {fileID: 463948140}
-  - component: {fileID: 463948141}
-  - component: {fileID: 463948142}
   - component: {fileID: 463948143}
   - component: {fileID: 463948144}
   m_Layer: 0
@@ -6860,8 +6855,6 @@ MonoBehaviour:
   _adjustedOrgansLowResOrigin: {fileID: 280468200}
   _preTissueBlock: {fileID: 903711217248147082, guid: c6652058aa66a5240945d30ad6c2b0cc,
     type: 3}
-  <OrganSexMapping>k__BackingField:
-    pairs: []
   <RuiLocationMapping>k__BackingField:
     mappings: []
   <NodeArray>k__BackingField:
@@ -6884,51 +6877,6 @@ MonoBehaviour:
   uberonIds: []
   _defaultOrgansToShow:
   - http://purl.obolibrary.org/obo/UBERON_0002097
---- !u!114 &463948140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463948135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66d4ecc722fc4ff41ac18335279a2994, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <T>k__BackingField:
-    nodes: []
-  <Url>k__BackingField: 
---- !u!114 &463948141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463948135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6ee529cdd9d4864baf22610c5d5deb3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <T>k__BackingField:
-    pairs: []
-  <Url>k__BackingField: grlc.io/api-git/hubmapconsortium/ccf-grlc/subdir/ccf//ref-organ-to-sex?endpoint=https%3A%2F%2Fccf-api.hubmapconsortium.org%2Fv1%2Fsparql?format=application/json
---- !u!114 &463948142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463948135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b33bf5e9a198943479c560f679dcd6ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <T>k__BackingField:
-    mappings: []
-  <Url>k__BackingField: grlc.io/api-git/hubmapconsortium/ccf-grlc/subdir/ccf//rui-location-to-ref-organ?endpoint=https%3A%2F%2Fccf-api.hubmapconsortium.org%2Fv1%2Fsparql?format=application/json
 --- !u!114 &463948143
 MonoBehaviour:
   m_ObjectHideFlags: 0

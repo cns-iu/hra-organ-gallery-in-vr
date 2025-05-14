@@ -27,8 +27,6 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
 
         [Header("Prefabs and Setup")]
         [SerializeField] private GameObject _preTissueBlock;
-
-        [field: SerializeField] public OrganSexMapping OrganSexMapping { get; private set; } //mapping to hold organ to sex mapping
         [field: SerializeField] public RuiLocationOrganMapping RuiLocationMapping { get; private set; }//mapping to hold rui location to ref organ mapping
         [field: SerializeField] public NodeArray NodeArray { get; private set; } //node array to hold CCF API response for /scene
 
@@ -64,7 +62,7 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
         /// <summary>
         /// Runs during first frame
         /// </summary>
-        private async void Start()
+        private void Start()
         {
             if (useLocalSceneAsset)
             {
@@ -76,10 +74,6 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
                 // NodeArray = await SceneLoader.Instance.ShareData();
                
             }
-            OrganSexMapping = await OrganSexLoader.Instance.ShareData();
-
-            //commented out for now to save time in editor
-            //RuiLocationMapping = await TissueBlockRefOrganLoader.Instance.ShareData();
 
             //loop through organs in scene and response, add data, and place organs already in scene (match by scenegraphNode)
             OrgansLowRes = EnrichOrgans(OrgansLowRes);
@@ -141,10 +135,8 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
                 }
                 catch (Exception)
                 {
-
                     Debug.Log($"could not find data for {current}");
                 }
-
                 //place organ by transform matrix from Node
                 PlaceOrgan(current, node);
             }
@@ -164,7 +156,6 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
             );
 
             organ.GetComponent<OrganData>().DefaultPosition = organ.transform.position;
-            //Debug.Log("done for :" + organ.name);
         }
 
         void CreateAndPlaceTissueBlocks()
@@ -192,8 +183,6 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
         /// <param name="organs">A List of GameObjects holding organs</param>
         private void ParentTissueBlocksToOrgans(List<GameObject> tissueBlocks, List<GameObject> organs)
         {
-
-
             for (int i = 0; i < TissueBlocks.Count; i++)
             {
                 for (int j = 0; j < OrgansLowRes.Count; j++)
@@ -203,31 +192,11 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
                     {
                         TissueBlocks[i].transform.parent = OrgansLowRes[j].transform;
                     }
-                    else //alt: match by UBERON ID; won't work, because it will parent the tissue block to an organ regardless of sex!
-                    {
-                        //if (TissueBlocks[i].GetComponent<TissueBlockData>().CcfAnnotations.Contains(Organs[j].GetComponent<OrganData>().RepresentationOf))
-                        //{
-                        //    TissueBlocks[i].transform.parent = Organs[j].transform;
-                        //}
-                    }
                 }
             }
             // trigger OnSceneBuilt event
             OnSceneBuilt?.Invoke();
         }
-
-
-        //public async Task<List<string>> GetEntityIdsBySex(string url)
-        //{
-        //    List<string> result = new List<string>();
-        //    DataFetcher httpClient = _dataFetcher;
-        //    NodeArray nodeArray = await httpClient.Get(url);
-        //    foreach (var node in nodeArray.nodes)
-        //    {
-        //        result.Add(node.jsonLdId);
-        //    }
-        //    return result;
-        //}
 
     }
 }

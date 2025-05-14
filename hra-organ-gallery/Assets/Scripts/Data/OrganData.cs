@@ -37,27 +37,8 @@ namespace Assets.Scripts.Data
             RepresentationOf = node.representation_of;
             SceneGraph = node.scenegraph;
             Tooltip = node.tooltip;
-            Sex = GetOrganSex(ReferenceOrgan, SceneSetup.Instance.OrganSexMapping);
+            Sex = node.sex;
             Opacity = node.opacity;
-        }
-
-        private string GetOrganSex(string referenceOrgan, OrganSexMapping mapping)
-        {
-            try
-            {
-                return mapping.pairs.First(o => o.reference_organ.Replace("\"", "") == referenceOrgan).sex.Replace("\"", "");
-            }
-            catch
-            {
-                if (referenceOrgan.Contains("female"))
-                {
-                    return "Female";
-                }
-                else
-                {
-                    return "Male";
-                }
-            }
         }
     }
 }
