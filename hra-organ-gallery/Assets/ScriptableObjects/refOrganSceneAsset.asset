@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: refOrganSceneAsset
   m_EditorClassIdentifier: 
   nodes:
-  - jsonLdId: https://purl.humanatlas.io/ref-organ/blood-vasculature-male/v1.3#primary
+  - jsonLdId: https://purl.humanatlas.io/ref-organ/placenta-full-term-female/v1.1#primary
     jsonLdType: SpatialSceneNode
     entityId: 
     ccf_annotations: []
-    representation_of: http://purl.obolibrary.org/obo/UBERON_0004537
-    reference_organ: https://purl.humanatlas.io/ref-organ/blood-vasculature-male/v1.3#primary
+    representation_of: http://purl.obolibrary.org/obo/UBERON_0001987
+    reference_organ: https://purl.humanatlas.io/ref-organ/placenta-full-term-female/v1.1#primary
     unpickable: 1
     wireframe: 0
     _lighting: 0
-    scenegraph: https://cdn.humanatlas.io/digital-objects/ref-organ/blood-vasculature-male/v1.3/assets/3d-vh-m-blood-vasculature.glb
-    scenegraphNode: VH_M_blood_vasculature
+    scenegraph: https://cdn.humanatlas.io/digital-objects/ref-organ/placenta-full-term-female/v1.1/assets/3d-vh-f-placenta-full-term.glb
+    scenegraphNode: VH_F_placenta
     zoomBasedOpacity: 0
     zoomToOnLoad: 0
     color: ff000000ff000000ff000000ff000000
@@ -41,58 +41,15 @@ MonoBehaviour:
     - 0
     - 1
     - 0
-    - 0.1118879
-    - 0.04305035
-    - 0.09051611
+    - 0.1383819
+    - -0.07961861
+    - -0.09888257
     - 1
     name: 
-    tooltip: blood vasculature
+    tooltip: placenta full term
     priority: 0
     rui_rank: 0
     glbObject:
       id: 
       file: 
-    sex: Male
-  - jsonLdId: http://purl.org/ccf/1.5/7e05a1f1-fc08-4add-bd72-ffc11267c048
-    jsonLdType: SpatialSceneNode
-    entityId: https://gtexportal.org/home/tissue/Artery_Coronary#MDonors_TissueBlock1
-    ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0001626
-    - http://purl.obolibrary.org/obo/UBERON_0004537
-    - http://purl.obolibrary.org/obo/UBERON_0013702
-    representation_of: 
-    reference_organ: 
-    unpickable: 0
-    wireframe: 0
-    _lighting: 0
-    scenegraph: 
-    scenegraphNode: 
-    zoomBasedOpacity: 0
-    zoomToOnLoad: 0
-    color: ff000000ff000000ff000000e5000000
-    opacity: 0
-    transformMatrix:
-    - 0.00089879404
-    - -0.00043837115
-    - 0
-    - 0
-    - 0.00043837115
-    - 0.00089879404
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0.001
-    - 0
-    - 0.13446
-    - 0.547743
-    - 0.113213
-    - 1
-    name: 
-    tooltip: 
-    priority: 0
-    rui_rank: 0
-    glbObject:
-      id: 
-      file: 
-    sex: 
+    sex: Female
