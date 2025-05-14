@@ -16,6 +16,8 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
         public static event Action OnSceneBuilt;
 
         [Header("Scene")]
+        public bool useLocalSceneAsset = true;
+        public SOSceneFromAPI sceneAsset;
         public List<GameObject> TissueBlocks;
         public List<GameObject> OrgansLowRes;
         public List<GameObject> OrgansHighRes;
@@ -64,8 +66,16 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
         /// </summary>
         private async void Start()
         {
-            //get scene from CCF API
-            NodeArray = await SceneLoader.Instance.ShareData();
+            if (useLocalSceneAsset)
+            {
+                NodeArray.nodes = sceneAsset.nodes;
+            }
+            else
+            {
+                //get scene from HRA API, uncomment to use live data
+                // NodeArray = await SceneLoader.Instance.ShareData();
+               
+            }
             OrganSexMapping = await OrganSexLoader.Instance.ShareData();
 
             //commented out for now to save time in editor
