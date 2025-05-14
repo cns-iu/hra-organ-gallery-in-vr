@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace HRAOrganGallery
 {
-    public class SOSceneFromAPI : ScriptableObject
+    public class SONodeArrayFromAPI : ScriptableObject
     {
         public Node[] nodes;
     }

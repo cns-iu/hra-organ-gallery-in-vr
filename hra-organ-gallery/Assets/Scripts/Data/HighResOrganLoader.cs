@@ -18,6 +18,20 @@ namespace HRAOrganGallery
         [SerializeField] private string organQuery = "&organ-iri=";
         [SerializeField] private string sexQuery = "&sex=";
 
+        public string BuildUrl(string organ_iri, string sex = "")
+        {
+            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
+            return Url;
+        }
+
+        //overload to set new URL depending on organ to load
+        public async Task<NodeArray> ShareData(string organ_iri, string sex = "")
+        {
+            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
+            await GetNodes();
+            return T;
+        }
+
         public void Deserialize(string rawWebResponse)
         {
             var result = rawWebResponse
@@ -45,13 +59,7 @@ namespace HRAOrganGallery
             return T;
         }
 
-        //overload to set new URL depending on organ to load
-        public async Task<NodeArray> ShareData(string organ_iri, string sex = "")
-        {
-            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
-            await GetNodes();
-            return T;
-        }
+
 
         private void Awake()
         {

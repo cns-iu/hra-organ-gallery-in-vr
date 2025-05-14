@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.Scene;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,32 +12,62 @@ namespace HRAOrganGallery
     /// </summary>
     public class IngestScene : EditorWindow
     {
-        //fill in the API endpoint
-        private static string endpoint = "";
+        [Header("General")]
         private static string saveLocation = "Assets/ScriptableObjects";
+
+        [Header("HRA API/scene")]
+        private static string endpointApiScene = "";
+        private static string fileNameScene = "sceneAsset";
+        private static SONodeArrayFromAPI sceneAsset;
+
+        [Header("HRA API/organIris")]
+
+        [Header("HRA API/refOrganScene")]
+        private static string endpointApiRefOrgan = "";
+        private static string fileNameRefOrgan = "refOrganSceneAsset";
+        private static SONodeArrayFromAPI refOrganAsset;
+
 
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/6. Update Scene/1. Call HRA API")]
+        [MenuItem("Tools/6. Update Scene/Call HRA API")]
         public static void ShowWindow()
         {
-            GetWindow
-            <IngestScene>("Ingest Scene from HRA API as Scriptable Object");
+            GetWindow<IngestScene>("Ingest Scene and RefOrgan Scene from HRA API as Scriptable Objects");
         }
 
         private void OnGUI()
         {
-            GUILayout.Label("Get Scene from HRA API", EditorStyles.boldLabel);
+            GUILayout.Label("General", EditorStyles.boldLabel);
+            saveLocation = EditorGUILayout.TextField("Save to", saveLocation);
 
-            // Display the description with word wrapping
-            // EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
+            GUILayout.Label("1. Get Scene from HRA API", EditorStyles.boldLabel);
 
             SceneConfiguration config = new SceneConfiguration();
-            endpoint = config.BuildUrl();
+            endpointApiScene = config.BuildUrl();
 
-            endpoint = EditorGUILayout.TextField("API Endpoint", endpoint);
-            saveLocation = EditorGUILayout.TextField("Save to", saveLocation);
+            endpointApiScene = EditorGUILayout.TextField("Scene API Endpoint", endpointApiScene);
+            
+            fileNameScene = EditorGUILayout.TextField("File name", fileNameScene);
+            sceneAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local scene asset", sceneAsset, typeof(ScriptableObject), false);
+
+            if (GUILayout.Button("Call API"))
+            {
+                CallAPI();
+            }
+
+            GUILayout.Label("2. Get updated listing of all organ IRIs from HRA API", EditorStyles.boldLabel);
+
+            if (GUILayout.Button("Call API"))
+            {
+                CallAPI();
+            }
+
+            GUILayout.Label("3. Get RefOrgan Scene from HRA API", EditorStyles.boldLabel);
+
+            fileNameRefOrgan = EditorGUILayout.TextField("File name ref organ", fileNameRefOrgan);
+            refOrganAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local refOrganScene asset", refOrganAsset, typeof(ScriptableObject), false);
 
             if (GUILayout.Button("Call API"))
             {
@@ -49,16 +78,14 @@ namespace HRAOrganGallery
         private async void CallAPI()
         {
             SceneLoader sceneLoader = new SceneLoader();
-            NodeArray nodeArray = await sceneLoader.ShareData(endpoint);
-            // Debug.Log($"called API and saved to {saveLocation}, length: {nodeArray.nodes.Length}");
-
+            NodeArray nodeArray = await sceneLoader.ShareData(endpointApiScene);
             SaveToScriptableObject(nodeArray);
         }
 
         private void SaveToScriptableObject(NodeArray nodeArrayFromWeb)
         {
-            //crate new ScriptableObject
-            SOSceneFromAPI asset = ScriptableObject.CreateInstance<SOSceneFromAPI>();
+            //create new ScriptableObject
+            sceneAsset = ScriptableObject.CreateInstance<SONodeArrayFromAPI>();
 
             //create List to hold nodes temporarily
             List<Node> nodesAsList = new List<Node>();
@@ -71,10 +98,10 @@ namespace HRAOrganGallery
             }
 
             //assign List to nodes array
-            asset.nodes = nodesAsList.ToArray();
+            sceneAsset.nodes = nodesAsList.ToArray();
 
             // create and save asset            
-            AssetDatabase.CreateAsset(asset, $"{saveLocation}/Scene.asset");
+            AssetDatabase.CreateAsset(sceneAsset, $"{saveLocation}/{fileNameScene}.asset");
             AssetDatabase.SaveAssets();
         }
     }

@@ -46,6 +46,7 @@ namespace HRAOrganGallery
 
         [Header("Data")]
         [SerializeField] private NodeArray _highResOrganNodeArray;
+        [SerializeField] private SONodeArrayFromAPI highResOrganAsset;
         [SerializeField] private string _requestedOrgan = null;
         [SerializeField] private Sex _requestedSex = Sex.Male;
         [SerializeField] private Laterality _requestedLaterality = Laterality.Left;
@@ -195,7 +196,10 @@ namespace HRAOrganGallery
             if (_maleOnly.Contains(_requestedOrgan)) { _requestedSex = Sex.Male; }
 
             //preparing the API call
-            _highResOrganNodeArray = await HighResOrganLoader.Instance.ShareData(_requestedOrgan, _requestedSex.ToString().ToLower());
+            // _highResOrganNodeArray = await HighResOrganLoader.Instance.ShareData(_requestedOrgan, _requestedSex.ToString().ToLower());
+
+            //use local asset instead
+            _highResOrganNodeArray.nodes = highResOrganAsset.nodes;
 
             //set flags
             bool isOrgan, isSex = false;

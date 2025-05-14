@@ -17,7 +17,7 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
 
         [Header("Scene")]
         public bool useLocalSceneAsset = true;
-        public SOSceneFromAPI sceneAsset;
+        public SONodeArrayFromAPI sceneAsset;
         public List<GameObject> TissueBlocks;
         public List<GameObject> OrgansLowRes;
         public List<GameObject> OrgansHighRes;
