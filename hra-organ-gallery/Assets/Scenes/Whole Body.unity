@@ -6809,7 +6809,6 @@ GameObject:
   - component: {fileID: 463948136}
   - component: {fileID: 463948137}
   - component: {fileID: 463948139}
-  - component: {fileID: 463948143}
   - component: {fileID: 463948144}
   m_Layer: 0
   m_Name: SceneSetup
@@ -6877,25 +6876,6 @@ MonoBehaviour:
   uberonIds: []
   _defaultOrgansToShow:
   - http://purl.obolibrary.org/obo/UBERON_0002097
---- !u!114 &463948143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 463948135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b32d2c21903bf6e4ba281f1e6fb18bed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <T>k__BackingField:
-    nodes: []
-  <Url>k__BackingField: 
-  _baseUrl: https://apps.humanatlas.io/api/v1/reference-organ-scene
-  ontologyTermQuery: ?ontology-terms=
-  organQuery: '&organ-iri='
-  sexQuery: '&sex='
 --- !u!114 &463948144
 MonoBehaviour:
   m_ObjectHideFlags: 0

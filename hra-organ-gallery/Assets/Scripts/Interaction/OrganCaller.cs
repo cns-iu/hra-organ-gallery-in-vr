@@ -204,6 +204,10 @@ namespace HRAOrganGallery
             //set flags
             bool isOrgan, isSex = false;
 
+            //REFACTOR THIS SO WE FIRST CHOOSE THE RIGHT ASSET
+            //MAYBE LOOP THROUGH ALL IN RESOURCES FIRST OR WILL THAT TAKE TOO LONG
+            //COULD ALSO have a list of SONodeARrayFromApi on this component and loop through that
+            //could populate that list from Ingest Scene editor window?
             foreach (var organ in SceneSetup.Instance.OrgansHighRes)
             {
                 foreach (var node in _highResOrganNodeArray.nodes)

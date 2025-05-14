@@ -1,11 +1,12 @@
 using Assets.Scripts.Data;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace HRAOrganGallery
 {
+    /// <summary>
+    /// Not needed as of 5/14/25
+    /// </summary>
     public class HighResOrganLoader : MonoBehaviour, IApiResponseHandler<NodeArray>
     {
         public static HighResOrganLoader Instance;
@@ -73,9 +74,9 @@ namespace HRAOrganGallery
             }
         }
 
-		public Task<NodeArray> ShareData(string url)
-		{
-			throw new System.NotImplementedException();
-		}
-	}
+        public Task<NodeArray> ShareData(string url)
+        {
+            throw new System.NotImplementedException();
+        }
+    }
 }
