@@ -1,9 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using Assets.Scripts.Scene;
+using JetBrains.Annotations;
+using log4net.Layout;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace HRAOrganGallery
 {
@@ -21,11 +25,15 @@ namespace HRAOrganGallery
         private static SONodeArrayFromAPI sceneAsset;
 
         [Header("HRA API/organIris")]
+        Dictionary<string, List<string>> sexOrganDict = new Dictionary<string, List<string>>();
 
         [Header("HRA API/refOrganScene")]
-        private static string endpointApiRefOrgan = "";
+        private static string endpointApiRefOrgan = "https://apps.humanatlas.io/api/v1/reference-organ-scene";
+        private static string organQuery = "?organ-iri=";
+        private static string sexQuery = "&sex=";
         private static string fileNameRefOrgan = "refOrganSceneAsset";
         private static SONodeArrayFromAPI refOrganAsset;
+        
 
 
         /// <summary>
@@ -52,37 +60,102 @@ namespace HRAOrganGallery
             fileNameScene = EditorGUILayout.TextField("File name", fileNameScene);
             sceneAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local scene asset", sceneAsset, typeof(ScriptableObject), false);
 
-            if (GUILayout.Button("Call API"))
+            if (GUILayout.Button("Fetch"))
             {
-                CallAPI();
+                SceneLoader sceneLoader = new SceneLoader();
+                CallAPI(sceneLoader, endpointApiScene, fileNameScene);
             }
 
-            GUILayout.Label("2. Get updated listing of all organ IRIs from HRA API", EditorStyles.boldLabel);
+            GUILayout.Label("2. Get updated listing of all organ IRIs with sex from HRA API", EditorStyles.boldLabel);
 
-            if (GUILayout.Button("Call API"))
+            if (GUILayout.Button("Compile listing"))
             {
-                CallAPI();
+                sexOrganDict = GetListing(sceneAsset);
             }
 
             GUILayout.Label("3. Get RefOrgan Scene from HRA API", EditorStyles.boldLabel);
 
+            endpointApiRefOrgan = EditorGUILayout.TextField("RefOrgan Scene API Endpoint (Base)", endpointApiRefOrgan);
+            organQuery = EditorGUILayout.TextField("Query string key (organ IRI)", organQuery);
+            sexQuery = EditorGUILayout.TextField("Query string key (sex)", sexQuery);
             fileNameRefOrgan = EditorGUILayout.TextField("File name ref organ", fileNameRefOrgan);
             refOrganAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local refOrganScene asset", refOrganAsset, typeof(ScriptableObject), false);
 
-            if (GUILayout.Button("Call API"))
+            if (GUILayout.Button("Fetch"))
             {
-                CallAPI();
+                foreach (var item in sexOrganDict)
+                {
+                    Debug.Log($"{item.Key}, {item.Value.Count}");
+                }
+
+                HighResOrganLoader loader = new HighResOrganLoader();
+
+                SceneLoader l = new SceneLoader();
+
+                string url = "";
+
+                foreach (var kvp in sexOrganDict)
+                {
+
+                    kvp.Value.ForEach(
+                        v =>
+                        {
+                            url = endpointApiRefOrgan + organQuery + v + sexQuery + kvp.Key.ToLower();
+                            Debug.Log($"Now calling URL: {url}");
+                            CallAPI(l, url, fileNameRefOrgan);
+                        }
+                    );
+                    
+                }
+                
             }
         }
 
-        private async void CallAPI()
+        /// <summary>
+        /// Get dict of all sex and organ IRI conbinations
+        /// </summary>
+        /// <param name="asset"></param>
+        private Dictionary<string, List<string>> GetListing(SONodeArrayFromAPI asset)
         {
-            SceneLoader sceneLoader = new SceneLoader();
-            NodeArray nodeArray = await sceneLoader.ShareData(endpointApiScene);
-            SaveToScriptableObject(nodeArray);
+            Dictionary<string, List<string>> result = new Dictionary<string, List<string>>();
+            for (int i = 0; i < asset.nodes.Length; i++)
+            {
+
+                Node current = asset.nodes[i];
+
+                //disregard tissue blocks
+                if (current.sex == "") continue;
+
+                if (result.TryGetValue(current.sex, out List<string> valueList))
+                {
+                    valueList.Add(current.representation_of);
+                }
+                else
+                {
+                    result[current.sex] = new List<string> { current.representation_of };
+                }
+            }
+
+            foreach (var item in result)
+            {
+                Debug.Log($"{item.Key}, {item.Value.Count}");
+            }
+
+            return result;
         }
 
-        private void SaveToScriptableObject(NodeArray nodeArrayFromWeb)
+        /// <summary>
+        /// Uses the provided IApiResponseHandler and calls the provided URL with it
+        /// </summary>
+        /// <param name="handler"></param>
+        /// <param name="endpoint"></param>
+        private async void CallAPI(IApiResponseHandler<NodeArray> handler, string endpoint, string name)
+        {
+            NodeArray nodeArray = await handler.ShareData(endpoint);
+            SaveToScriptableObject(nodeArray, name);
+        }
+
+        private void SaveToScriptableObject(NodeArray nodeArrayFromWeb, string name)
         {
             //create new ScriptableObject
             sceneAsset = ScriptableObject.CreateInstance<SONodeArrayFromAPI>();
@@ -101,7 +174,7 @@ namespace HRAOrganGallery
             sceneAsset.nodes = nodesAsList.ToArray();
 
             // create and save asset            
-            AssetDatabase.CreateAsset(sceneAsset, $"{saveLocation}/{fileNameScene}.asset");
+            AssetDatabase.CreateAsset(sceneAsset, $"{saveLocation}/{name}.asset");
             AssetDatabase.SaveAssets();
         }
     }

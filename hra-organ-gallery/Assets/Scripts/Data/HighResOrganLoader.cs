@@ -72,5 +72,10 @@ namespace HRAOrganGallery
                 Instance = this;
             }
         }
-    }
+
+		public Task<NodeArray> ShareData(string url)
+		{
+			throw new System.NotImplementedException();
+		}
+	}
 }
