@@ -9,7 +9,7 @@ using Assets.Scripts.Scene;
 namespace HRAOrganGallery
 {
     /// <summary>
-    /// A class to load a scene from the CCF API at https://ccf-api.hubmapconsortium.org/v1/scene
+    /// A class to load a scene from the HRA API
     /// </summary>
     public class SceneLoader : MonoBehaviour, IApiResponseHandler<NodeArray>
     {
@@ -21,6 +21,7 @@ namespace HRAOrganGallery
         private void Awake()
         {
             Url = SceneConfiguration.Instance.BuildUrl();
+
             if (Instance != null && Instance != this)
             {
                 Destroy(this);
@@ -31,16 +32,47 @@ namespace HRAOrganGallery
             }
         }
 
+        /// <summary>
+        /// Shares node array data received with singleton instance of SceneConfiguration (for live queries at start-up)
+        /// </summary>
+        /// <returns>NodeArray</returns>
         public async Task<NodeArray> ShareData()
         {
             await GetNodes();
             return T;
         }
 
+        /// <summary>
+        /// Shares node array data received with user-provided URL
+        /// </summary>
+        /// <returns>NodeArray</returns>
+        public async Task<NodeArray> ShareData(string url)
+        {
+            await GetNodes(url);
+            return T;
+        }
+
+        /// <summary>
+        /// Makes API call with URL from singleton instance of SceneConfiguration (for live queries at start-up)
+        /// </summary>
+        /// <returns>NodeArray</returns>
         public async Task GetNodes()
         {
             WebLoader httpClient = new WebLoader();
+
             string response = await httpClient.Get(Url);
+            Deserialize(response);
+        }
+
+        /// <summary>
+        /// Makes API call with user-provided URL
+        /// </summary>
+        /// <returns>NodeArray</returns>
+        public async Task GetNodes(string userProvidedUrl)
+        {
+            WebLoader httpClient = new WebLoader();
+
+            string response = await httpClient.Get(userProvidedUrl);
             Deserialize(response);
         }
 

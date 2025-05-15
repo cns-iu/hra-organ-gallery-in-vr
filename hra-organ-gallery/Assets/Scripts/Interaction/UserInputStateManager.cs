@@ -25,7 +25,7 @@ namespace HRAOrganGallery
         {
             inputStateButtons.ForEach(i =>
             {
-                i.GetComponent<XRBaseInteractable>().selectEntered.AddListener(
+                i.GetComponentInChildren<XRBaseInteractable>().selectEntered.AddListener(
                 (SelectEnterEventArgs args) =>
                 {
                     i.OnSelect();

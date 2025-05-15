@@ -7,64 +7,35 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
-    public class InputStateButton : MonoBehaviour, IStateSelect, IPauseCollision
+    public class InputStateButton : KeyboardButtonBase
     {
-        public static event Action<bool> OnCollideWithPriorityLayer;
+        public static event Action<List<string>> OnClick;
 
         [Header("State")]
         [SerializeField] private UserInputState _state;
 
-        [Header("Materials")]
-        [SerializeField] private Material _readyMaterial;
-        [SerializeField] private Material _pressedMaterial;
-        [SerializeField] private Renderer _renderer;
+        [field: SerializeField] public Material PressedMaterial { get; set; }
+        [field: SerializeField] public Material ReadyMaterial { get; set; }
+        [field: SerializeField] public Material DisabledMaterial { get; set; }
 
-        [Header("Interaction")]
-        [SerializeField] private XRBaseInteractable _interactable;
-        [SerializeField] private IHover _keyboardHoverResponse;
-
-        private void Awake()
+        protected override void Awake()
         {
-            //get materials
-            _renderer = GetComponent<Renderer>();
-
-            // get keyboard hover response
-            _keyboardHoverResponse = GetComponent<IHover>();
-
-            //get interactable
-            _interactable = GetComponent<XRBaseInteractable>();
+            base.Awake();
+            ReadyMaterial = Renderer.material;
 
             //subscribe to state change event for delecting
             UserInputStateManager.OnStateChanged += OnDeselect;
-
-            //subscribe to hover enter event
-            _interactable.hoverEntered.AddListener(
-                (HoverEnterEventArgs args) =>
-                {
-                    _keyboardHoverResponse.OnHoverEnter();
-                    OnCollideWithPriorityLayer?.Invoke(true);
-                }
-                );
-
-            //subscribe to hover exit event
-            _interactable.hoverExited.AddListener(
-                (HoverExitEventArgs args) =>
-                {
-                    _keyboardHoverResponse.OnHoverExit();
-                    OnCollideWithPriorityLayer?.Invoke(false);
-                }
-                );
-
         }
+
         public void OnSelect()
         {
-            _renderer.material = _pressedMaterial;
+            Renderer.material = PressedMaterial;
             UserInputStateManager.Instance.State = _state;
         }
 
         public void OnDeselect(UserInputState state)
         {
-            if (_state != state) { _renderer.material = _readyMaterial; }
+            if (_state != state) { Renderer.material = ReadyMaterial; }
         }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Scripts.Scene
         [Header("Filters")]
         public List<string> IdsOrgansToShow = new List<string>();
         public string Url;
-        [SerializeField] private string ccfApiEndPoint = "https://ccf-api.hubmapconsortium.org/v1/scene"; //staging: https://ccf-api--staging.herokuapp.com/v1/scene
+        [SerializeField] private string hraApiEndPoint = "https://apps.humanatlas.io/api/v1/scene"; //staging: https://ccf-api--staging.herokuapp.com/v1/scene
         [SerializeField]
         private List<string> uberonIds = new List<string>();
         [SerializeField] const string ontologyQueryString = "&ontology-terms=http://purl.obolibrary.org/obo/UBERON_";
@@ -33,7 +33,7 @@ namespace Assets.Scripts.Scene
         {
             if (uberonIds.Count > 0)
             {
-                Url = ccfApiEndPoint + ontologyQueryString + uberonIds[0];
+                Url = hraApiEndPoint + ontologyQueryString + uberonIds[0];
 
                 for (int i = 1; i < uberonIds.Count; i++)
                 {
@@ -42,7 +42,7 @@ namespace Assets.Scripts.Scene
             }
             else
             {
-                Url = ccfApiEndPoint;
+                Url = hraApiEndPoint;
             }
             return Url;
         }
