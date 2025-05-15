@@ -39,7 +39,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/6. Update Scene/Call HRA API")]
+        [MenuItem("Tools/6. Update Scene/Fetch Assets from HRA API")]
         public static void ShowWindow()
         {
             GetWindow<IngestScene>("Ingest Scene and RefOrgan Scene from HRA API as Scriptable Objects");
@@ -47,6 +47,11 @@ namespace HRAOrganGallery
 
         private void OnGUI()
         {
+            //instructions
+            GUIStyle wordWrapStyle = new GUIStyle(EditorStyles.label);
+            wordWrapStyle.wordWrap = true;
+            EditorGUILayout.LabelField("To get the most recent <b>scene</b> and <b>refOrganScene</b> assets from the HRA API, click the three buttons below in sequence. When done, put the scene asset in the corresponding spot on the SceneSetup and all refOrganScene assets into the List on the OrganCaller.", wordWrapStyle);
+
             GUILayout.Label("General", EditorStyles.boldLabel);
             saveLocation = EditorGUILayout.TextField("Save to", saveLocation);
 
@@ -101,8 +106,8 @@ namespace HRAOrganGallery
                         v =>
                         {
                             url = endpointApiRefOrgan + organQuery + v + sexQuery + kvp.Key.ToLower();
-                            Debug.Log($"Now calling URL: {url}");
-                            CallAPI(l, url, fileNameRefOrgan);
+                            string extension = v.Split("/").Last();
+                            CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
                         }
                     );
                     

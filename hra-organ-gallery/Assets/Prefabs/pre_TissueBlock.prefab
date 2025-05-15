@@ -12,11 +12,8 @@ GameObject:
   - component: {fileID: 903711217248147079}
   - component: {fileID: 903711217248147076}
   - component: {fileID: 903711217248147077}
-  - component: {fileID: 2985615586740839679}
-  - component: {fileID: 4480762098930172057}
   - component: {fileID: -5558407448840974127}
   - component: {fileID: -1230945338834849994}
-  - component: {fileID: 9179788795157516172}
   m_Layer: 7
   m_Name: pre_TissueBlock
   m_TagString: Untagged
@@ -114,32 +111,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2985615586740839679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 903711217248147082}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 1, g: 0, b: 0.9644861, a: 1}
-  outlineWidth: 2
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!222 &4480762098930172057
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 903711217248147082}
-  m_CullTransparentMesh: 1
 --- !u!54 &-5558407448840974127
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -320,19 +291,3 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
---- !u!114 &9179788795157516172
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 903711217248147082}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cae2e9b5cf407f43840036ed55b8ac3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <DefaultPosition>k__BackingField: {x: 0, y: 0, z: 0}
-  lineMaterial: {fileID: 2100000, guid: 7fed9a71e42d54274894ca8863777238, type: 2}
-  isTissueBlockModeActive: 0
-  isOrganPicked: 0

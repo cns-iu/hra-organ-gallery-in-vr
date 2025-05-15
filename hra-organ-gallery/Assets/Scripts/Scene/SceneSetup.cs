@@ -72,7 +72,7 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
             {
                 //get scene from HRA API, uncomment to use live data
                 // NodeArray = await SceneLoader.Instance.ShareData();
-               
+
             }
 
             //loop through organs in scene and response, add data, and place organs already in scene (match by scenegraphNode)
@@ -80,16 +80,19 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
             OrgansHighRes = EnrichOrgans(OrgansHighRes);
 
             //create and place tissue blocks, then parent them to organs
-            CreateAndPlaceTissueBlocks();
+            // CreateAndPlaceTissueBlocks();
 
             //ParentTissueBlocksToOrgans(TissueBlocks, Organs);
-            ParentTissueBlocksToOrgans(TissueBlocks, OrgansLowRes);
+            // ParentTissueBlocksToOrgans(TissueBlocks, OrgansLowRes);
 
             //move all organs to central platform
             _parentOrgansLowRes.SetPositionAndRotation(_adjustedOrgansLowResOrigin.position, _adjustedOrgansLowResOrigin.rotation);
 
             //only show default organs to save FPS
             HideUndesiredOrgansAndTissueBlocks(OrgansLowRes, TissueBlocks);
+
+            // trigger OnSceneBuilt event
+            OnSceneBuilt?.Invoke();
         }
 
         private void HideUndesiredOrgansAndTissueBlocks(List<GameObject> lowResOrgans, List<GameObject> tissueBlocks)
@@ -163,6 +166,7 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
             for (int i = 0; i < NodeArray.nodes.Length; i++)
             {
                 if (NodeArray.nodes[i].scenegraph != null) continue;
+                
                 Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(NodeArray.nodes[i].transformMatrix);
                 GameObject block = Instantiate(
                     _preTissueBlock,

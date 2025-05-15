@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Assets.Scripts.Data
 {
 
-    public class OrganData : MonoBehaviour, IApiSettable
+    public class OrganData : MonoBehaviour
     {
         [field: SerializeField]
         public string ReferenceOrgan { get; set; }

@@ -9,7 +9,7 @@ using HRAOrganGallery.Assets.Scripts;
 
 namespace Assets.Scripts.Data
 {
-    public class TissueBlockData : MonoBehaviour, IApiSettable
+    public class TissueBlockData : MonoBehaviour
     {
         [field: SerializeField]
         public string JsonLdId { get; set; }
@@ -23,38 +23,12 @@ namespace Assets.Scripts.Data
         [field: SerializeField]
         public string ReferenceOrgan;
 
-        public void Init(Node node)
+        public void Init(Node node, string refOrgan = "")
         {
             JsonLdId = node.jsonLdId.Replace("\"", "");
             EntityId = node.entityId;
             CcfAnnotations = node.ccf_annotations;
-            ReferenceOrgan = Utils.CleanReferenceOrganName(GetReferenceOrgan(JsonLdId, SceneSetup.Instance.RuiLocationMapping));
+            ReferenceOrgan = refOrgan;
         }
-
-        private string GetReferenceOrgan(string jsonId, RuiLocationOrganMapping mapping)
-        {
-            //use https://apps.humanatlas.io/api/#get-/v1/extraction-site to look up placement target, then use a look-up
-            try
-            {
-                //the colon was renamed to large intestine! Hence the missing matches?
-
-                var result = "";
-                return result.ToString();
-            }
-            catch
-            {
-                Debug.Log("NO MATCH FOUND");
-                return "NO MATCH FOUND";
-
-            }
-
-        }
-
-
-
-        //private string GetSex() { }
-
-    }
-
-
+	}
 }

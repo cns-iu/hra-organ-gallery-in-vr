@@ -1,17 +1,22 @@
 # Changelog for the HRA Organ Gallery
 
 ## Known issues
-* You need an internet connection to use the application. 
-* Some framerate drops occur while organs are loaded (~5-10 seconds after application starts)
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
+
+## v1.0 - 2025-05-15
+
+### Added in v01.0
+
+* Refactored data fetching
+* Major code cleaning effort
 
 ## v0.12.11 - 2025-05-05
 
 ### Added in v0.12.11
 
 * Added new data from Gary Bader and team
-* Refactored keyboard and eleveator buttons
+* Refactored keyboard and elevator buttons
 
 ## 0.12.10 - 2025-04-24
 
