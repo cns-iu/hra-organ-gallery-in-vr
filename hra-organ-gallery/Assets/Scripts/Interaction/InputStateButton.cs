@@ -21,7 +21,6 @@ namespace HRAOrganGallery
         protected override void Awake()
         {
             base.Awake();
-            ReadyMaterial = Renderer.material;
 
             //subscribe to state change event for delecting
             UserInputStateManager.OnStateChanged += OnDeselect;

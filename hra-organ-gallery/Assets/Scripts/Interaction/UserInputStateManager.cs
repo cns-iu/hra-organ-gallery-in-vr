@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using System;
+using System.Linq;
+using Unity.VisualScripting;
 
 namespace HRAOrganGallery
 {
@@ -16,12 +18,12 @@ namespace HRAOrganGallery
         public static UserInputStateManager Instance { get; private set; }
         public static event Action<UserInputState> OnStateChanged;
 
-        [field: SerializeField] public UserInputState State { get; set; }
+        [field: SerializeField] public UserInputState State { get; set; } = UserInputState.Movement;
 
         [Header("Input State Buttons")]
         [SerializeField] private List<InputStateButton> inputStateButtons = new List<InputStateButton>();
 
-        private void Awake()
+        private void Start()
         {
             inputStateButtons.ForEach(i =>
             {
