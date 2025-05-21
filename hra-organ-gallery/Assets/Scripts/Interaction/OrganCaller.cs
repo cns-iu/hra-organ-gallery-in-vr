@@ -143,31 +143,17 @@ namespace HRAOrganGallery
         {
             if (CurrentOrgan != null)
             {
+                CurrentOrgan.transform.parent = null;
+
+                //reset position, rotation, scale
                 CurrentOrgan.transform.position = CurrentOrgan.GetComponent<OrganData>().DefaultPosition;
+                CurrentOrgan.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+                CurrentOrgan.transform.localScale = new Vector3(-1f, 1f, -1f);
+
+                //re-parent
                 CurrentOrgan.transform.parent = _parentOrgansHighRes;
-                //enable the organ
+                //disable the organ
                 CurrentOrgan.gameObject.SetActive(false);
-            }
-        }
-
-
-        private IEnumerator SmoothResetGrabber()
-        {
-            Vector3 grabberStartPosition = _grabber.position;
-            Quaternion grabberStartRotation = _grabber.rotation;
-            Vector3 grabberStartScale = _grabber.localScale;
-
-            float elapsedTime = 0f;
-
-            while (elapsedTime < _grabberResetTime)
-            {
-                float t = elapsedTime / _grabberResetTime;
-                _grabber.position = Vector3.Slerp(grabberStartPosition, _grabberDefaultPosition, t);
-                _grabber.rotation = Quaternion.Slerp(grabberStartRotation, _grabberDefaultRotation, t);
-                _grabber.localScale = Vector3.Slerp(grabberStartScale, _grabberDefaultScale, t);
-
-                elapsedTime += Time.deltaTime;
-                yield return null;
             }
         }
 
