@@ -23,5 +23,7 @@ namespace HRAOrganGallery
 
         public string objectInSky;
 
+        public string objectInCube;
+
     }
 }
