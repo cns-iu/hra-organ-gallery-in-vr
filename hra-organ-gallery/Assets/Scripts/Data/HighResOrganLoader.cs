@@ -1,11 +1,12 @@
 using Assets.Scripts.Data;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace HRAOrganGallery
 {
+    /// <summary>
+    /// Not needed as of 5/14/25
+    /// </summary>
     public class HighResOrganLoader : MonoBehaviour, IApiResponseHandler<NodeArray>
     {
         public static HighResOrganLoader Instance;
@@ -17,6 +18,20 @@ namespace HRAOrganGallery
         [SerializeField] private string ontologyTermQuery = "?ontology-terms=";
         [SerializeField] private string organQuery = "&organ-iri=";
         [SerializeField] private string sexQuery = "&sex=";
+
+        public string BuildUrl(string organ_iri, string sex = "")
+        {
+            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
+            return Url;
+        }
+
+        //overload to set new URL depending on organ to load
+        public async Task<NodeArray> ShareData(string organ_iri, string sex = "")
+        {
+            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
+            await GetNodes();
+            return T;
+        }
 
         public void Deserialize(string rawWebResponse)
         {
@@ -45,13 +60,7 @@ namespace HRAOrganGallery
             return T;
         }
 
-        //overload to set new URL depending on organ to load
-        public async Task<NodeArray> ShareData(string organ_iri, string sex = "")
-        {
-            Url = sex == "" ? _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri : _baseUrl + ontologyTermQuery + organ_iri + organQuery + organ_iri + sexQuery + sex;
-            await GetNodes();
-            return T;
-        }
+
 
         private void Awake()
         {
@@ -63,6 +72,11 @@ namespace HRAOrganGallery
             {
                 Instance = this;
             }
+        }
+
+        public Task<NodeArray> ShareData(string url)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

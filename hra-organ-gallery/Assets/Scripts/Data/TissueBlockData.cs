@@ -9,7 +9,7 @@ using HRAOrganGallery.Assets.Scripts;
 
 namespace Assets.Scripts.Data
 {
-    public class TissueBlockData : MonoBehaviour, IApiSettable
+    public class TissueBlockData : MonoBehaviour
     {
         [field: SerializeField]
         public string JsonLdId { get; set; }
@@ -21,61 +21,14 @@ namespace Assets.Scripts.Data
         public string[] CcfAnnotations { get; set; }
 
         [field: SerializeField]
-        public string HubmapId { get; set; }
-
-        [field: SerializeField]
         public string ReferenceOrgan;
 
-        [SerializeField] private ConsoleLogger _logger;
-
-        public void Init(Node node)
+        public void Init(Node node, string refOrgan = "")
         {
             JsonLdId = node.jsonLdId.Replace("\"", "");
             EntityId = node.entityId;
             CcfAnnotations = node.ccf_annotations;
-            ReferenceOrgan = Utils.CleanReferenceOrganName(GetReferenceOrgan(JsonLdId, SceneSetup.Instance.RuiLocationMapping));
+            ReferenceOrgan = refOrgan;
         }
-
-
-        private void Awake()
-        {
-            try
-            {
-                _logger = FindObjectsOfType<ConsoleLogger>().Where(c => c.GetComponent<ConsoleLogger>().type == LoggerType.Data).First();
-            }
-            catch (System.Exception)
-            {
-
-            }
-
-        }
-
-        private string GetReferenceOrgan(string jsonId, RuiLocationOrganMapping mapping)
-        {
-            try
-            {
-                //the colon was renamed to large intestine! Hence the missing matches?
-
-                var result = mapping.mappings.First(m => m.rui_location.Replace("\"", "") == jsonId).reference_organ.Replace("\"", "");
-                string message = jsonId.Color("green");
-                _logger.Log(message, this);
-                return result.ToString();
-            }
-            catch
-            {
-                string message = jsonId.Color("red");
-                _logger.Log(message, this);
-                return "NO MATCH FOUND";
-
-            }
-
-        }
-
-
-
-        //private string GetSex() { }
-
-    }
-
-
+	}
 }

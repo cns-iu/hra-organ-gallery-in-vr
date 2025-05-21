@@ -23,6 +23,13 @@ namespace HRAOrganGallery
         /// </summary>
         /// <returns>A Task</returns>
         public Task<TReturn> ShareData();
+
+        /// <summary>
+        /// A method to expose the retrieved web data with a user-provided URL
+        /// </summary>
+        /// <param name="url"></param>
+        /// <returns></returns>
+        public Task<NodeArray> ShareData(string url);
     }
 
 }

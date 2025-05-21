@@ -1,8 +1,6 @@
 using Assets.Scripts.Data;
 using Assets.Scripts.Scene;
 using HRAOrganGallery.Assets.Scripts.Scene;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace HRAOrganGallery
@@ -32,8 +30,17 @@ namespace HRAOrganGallery
 
                 if (organ.activeSelf)
                 {
-                    Outline o = organ.AddComponent<Outline>();
-                    o.OutlineColor = _outlineColor;
+                    if (organ.TryGetComponent<Outline>(out Outline o))
+                    {
+                        o.OutlineColor = _outlineColor;
+                    }
+                    else
+                    {
+                        Outline newoOutline = organ.AddComponent<Outline>();
+                        newoOutline.OutlineColor = _outlineColor;
+                    }
+                    
+
                 }
                 else
                 {

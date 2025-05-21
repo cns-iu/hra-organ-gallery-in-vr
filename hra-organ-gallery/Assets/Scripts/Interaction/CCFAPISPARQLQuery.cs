@@ -65,7 +65,6 @@ namespace Assets.Scripts.Interaction
             GameObject interactable = hit.collider.gameObject.gameObject;
 
             if (interactable.GetComponent<TissueBlockData>() == null) return;
-            _hubmapIdCurrentlySelected = interactable.GetComponent<TissueBlockData>().HubmapId;
             string[] iris = interactable.GetComponent<TissueBlockData>().CcfAnnotations;
             _queryResult.triples.Clear();
             for (int i = 0; i < iris.Length; i++)

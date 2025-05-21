@@ -39,7 +39,12 @@ namespace HRAOrganGallery
             return T;
         }
 
-        private void Awake()
+		public Task<NodeArray> ShareData(string url)
+		{
+			throw new NotImplementedException();
+		}
+
+		private void Awake()
         {
             if (Instance != null && Instance != this)
             {

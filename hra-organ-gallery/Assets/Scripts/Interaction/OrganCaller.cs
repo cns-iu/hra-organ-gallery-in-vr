@@ -7,6 +7,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using System;
+using Unity.VisualScripting;
+using UnityEngine.Assertions.Must;
 
 namespace HRAOrganGallery
 {
@@ -45,6 +47,8 @@ namespace HRAOrganGallery
         [SerializeField] private float _grabberResetTime = 2f;
 
         [Header("Data")]
+        [SerializeField] private List<SONodeArrayFromAPI> ListHighResOrganNodeArrayAssets;
+        [SerializeField] private SONodeArrayFromAPI highResOrganAsset;
         [SerializeField] private NodeArray _highResOrganNodeArray;
         [SerializeField] private string _requestedOrgan = null;
         [SerializeField] private Sex _requestedSex = Sex.Male;
@@ -79,21 +83,21 @@ namespace HRAOrganGallery
             TissueBlocks = new List<Transform>();
 
             //subscribe to all keyboard buttons
-            OrganCallButton.OnClick += async (possibleOrgans) =>
+            OrganCallButton.OnClick += (possibleOrgans) =>
             {
-                _possibleOrgans = possibleOrgans; await PickOrgan();
+                _possibleOrgans = possibleOrgans; PickOrgan();
             };
 
-            SexCallButton.OnClick += async (sex) =>
+            SexCallButton.OnClick += (sex) =>
             {
                 _requestedSex = sex;
                 //EnableDisableButtons(sex.ToString().ToLower()); 
-                await PickOrgan();
+                PickOrgan();
             };
 
-            LaterialityCallButton.OnClick += async (laterality) =>
+            LaterialityCallButton.OnClick += (laterality) =>
             {
-                _requestedLaterality = laterality; await PickOrgan();
+                _requestedLaterality = laterality; PickOrgan();
             };
 
             //reset organ when reset button is clicked
@@ -139,31 +143,17 @@ namespace HRAOrganGallery
         {
             if (CurrentOrgan != null)
             {
+                CurrentOrgan.transform.parent = null;
+
+                //reset position, rotation, scale
                 CurrentOrgan.transform.position = CurrentOrgan.GetComponent<OrganData>().DefaultPosition;
+                CurrentOrgan.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+                CurrentOrgan.transform.localScale = new Vector3(-1f, 1f, -1f);
+
+                //re-parent
                 CurrentOrgan.transform.parent = _parentOrgansHighRes;
-                //enable the organ
+                //disable the organ
                 CurrentOrgan.gameObject.SetActive(false);
-            }
-        }
-
-
-        private IEnumerator SmoothResetGrabber()
-        {
-            Vector3 grabberStartPosition = _grabber.position;
-            Quaternion grabberStartRotation = _grabber.rotation;
-            Vector3 grabberStartScale = _grabber.localScale;
-
-            float elapsedTime = 0f;
-
-            while (elapsedTime < _grabberResetTime)
-            {
-                float t = elapsedTime / _grabberResetTime;
-                _grabber.position = Vector3.Slerp(grabberStartPosition, _grabberDefaultPosition, t);
-                _grabber.rotation = Quaternion.Slerp(grabberStartRotation, _grabberDefaultRotation, t);
-                _grabber.localScale = Vector3.Slerp(grabberStartScale, _grabberDefaultScale, t);
-
-                elapsedTime += Time.deltaTime;
-                yield return null;
             }
         }
 
@@ -181,7 +171,26 @@ namespace HRAOrganGallery
             _grabber.localScale = _grabberDefaultScale;
         }
 
-        async Task PickOrgan()
+        public bool IsMatchingNode(SONodeArrayFromAPI array, string organ, string sex)
+        {
+            if (array == null || array.nodes == null || array.nodes.Length == 0)
+            {
+                Debug.LogWarning("SONodeArrayFromAPI or nodes list is null or empty.");
+                return false;
+            }
+
+            string nodeOrgan = array.nodes[0].representation_of?.Trim().ToLower();
+            string nodeSex = array.nodes[0].sex?.Trim().ToLower();
+            string targetOrgan = organ?.Trim().ToLower();
+            string targetSex = sex?.Trim().ToLower();
+
+            bool result = nodeOrgan == targetOrgan && nodeSex == targetSex;
+
+            return result;
+        }
+
+
+        private void PickOrgan()
         {
             //remove the current organ and unchild it from the ring
             RemoveCurrentOrgan();
@@ -195,10 +204,33 @@ namespace HRAOrganGallery
             if (_maleOnly.Contains(_requestedOrgan)) { _requestedSex = Sex.Male; }
 
             //preparing the API call
-            _highResOrganNodeArray = await HighResOrganLoader.Instance.ShareData(_requestedOrgan, _requestedSex.ToString().ToLower());
+            // _highResOrganNodeArray = await HighResOrganLoader.Instance.ShareData(_requestedOrgan, _requestedSex.ToString().ToLower());
+
+            // find the right local asset from the list of local assets
+            highResOrganAsset = ListHighResOrganNodeArrayAssets.Where(
+                a =>
+                    {
+                        if (a == null || a.nodes == null || a.nodes.Length == 0)
+                        {
+                            Debug.LogWarning("SONodeArrayFromAPI or nodes list is null or empty.");
+                            return false;
+                        }
+
+                        string nodeOrgan = a.nodes[0].representation_of?.Trim().ToLower();
+                        string nodeSex = a.nodes[0].sex?.Trim().ToLower();
+                        string targetOrgan = _requestedOrgan?.Trim().ToLower();
+                        string targetSex = _requestedSex.ToString()?.Trim().ToLower();
+
+                        return nodeOrgan == targetOrgan && nodeSex == targetSex;
+                    }
+                ).First();
+
+            //use local asset instead
+            _highResOrganNodeArray.nodes = highResOrganAsset.nodes;
 
             //set flags
             bool isOrgan, isSex = false;
+
 
             foreach (var organ in SceneSetup.Instance.OrgansHighRes)
             {
@@ -215,15 +247,13 @@ namespace HRAOrganGallery
                         //enable the organ
                         organ.gameObject.SetActive(true);
 
-                        //set organ opacity
-                        //uncomment if by API response
-                        //Utils.SetOrganOpacity(organ, organ.GetComponent<OrganData>().Opacity);
-
                         //uncomment if set here
                         Utils.SetOrganOpacity(organ, _organOpacity);
 
                         CreateTissueBlocks(_highResOrganNodeArray, organ.transform);
+
                         organ.transform.position = _platform.position;
+
                         CurrentOrgan = organ.transform;
 
                         //child organ to ring
@@ -246,33 +276,29 @@ namespace HRAOrganGallery
 
             for (int i = 0; i < nodeArray.nodes.Length; i++)
             {
-                if (nodeArray.nodes[i].scenegraph != null) continue;
-                if (!nodeArray.nodes[i].ccf_annotations.Contains(nodeArray.nodes[0].representation_of)) continue;
+                Node current = nodeArray.nodes[i];
+                if (!string.IsNullOrEmpty(current.tooltip)) continue; //guard clause to not create a tissue block for the reference organ
 
-                Node corresponding = new Node();
-
-                foreach (var other in SceneSetup.Instance.NodeArray.nodes)
-                {
-                    if (other.entityId == nodeArray.nodes[i].entityId) corresponding = other;
-                }
-
-
-                Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(corresponding.transformMatrix);
+                Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
                 GameObject block = Instantiate(
                     pre_TissueBlock,
                     reflected.GetPosition(),
                     reflected.rotation
            );
+
                 block.transform.localScale = reflected.lossyScale * 2f;
-                block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i]);
+
+                //apply transformMatrix from scene asset
+                Matrix4x4 adjusted = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(SceneSetup.Instance.sceneAsset.nodes.ToList().Where(
+                        n => n.entityId == current.entityId
+                    ).First().transformMatrix);
+
+                block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
+
+                block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i], nodeArray.nodes[0].reference_organ); //add ref organ name also
                 block.transform.parent = organ;
                 TissueBlocks.Add(block.transform);
             }
         }
-
-
-
-
-
     }
 }
