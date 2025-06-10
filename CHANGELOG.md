@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.3 - 2025-06-11
+
+### Added in v1.3
+
+* Added updated female skin model
+
 ## v1.2 - 2025-06-11
 
 ### Added in v1.2
