@@ -7,7 +7,9 @@ using JetBrains.Annotations;
 using log4net.Layout;
 using UnityEditor;
 using UnityEngine;
+using System;
 using UnityEngine.Rendering;
+using System.Threading.Tasks;
 
 namespace HRAOrganGallery
 {
@@ -97,32 +99,39 @@ namespace HRAOrganGallery
             if (GUILayout.Button("Fetch"))
             {
                 Debug.Log("Fetching");
+                _ = FetchWithDelayAsync();
+            }
 
-                HighResOrganLoader loader = new HighResOrganLoader();
+            GUILayout.Label("4. Point OrganCaller to refOrganAssets", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("When done with fetching refOrganAssets, put the scene asset in the corresponding spot on the SceneSetup and all refOrganScene assets into the List on the OrganCaller.", wordWrapStyle);
+        }
 
-                SceneLoader l = new SceneLoader();
+        private async Task FetchWithDelayAsync()
+        {
+            HighResOrganLoader loader = new HighResOrganLoader();
+            SceneLoader l = new SceneLoader();
+            string url = "";
 
-                string url = "";
-
-                foreach (var kvp in sexOrganDict)
+            foreach (var kvp in sexOrganDict)
+            {
+                foreach (var v in kvp.Value)
                 {
-                    kvp.Value.ForEach(
-                        v =>
-                        {
-                            url = endpointApiRefOrgan + organQuery + v + sexQuery + kvp.Key.ToLower();
-                            string extension = v.Split("/").Last();
-                            Debug.Log($"Now calling {url}");
-                            CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
-                        }
-                    );
+                    url = endpointApiRefOrgan + organQuery + v + sexQuery + kvp.Key.ToLower();
+                    string extension = v.Split("/").Last();
+                    Debug.Log($"Now calling {url}");
+
+                    CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
+
+                    // Wait for 10 seconds before the next API call
+                    await Task.Delay(5000);
                 }
             }
         }
 
-        /// <summary>
-        /// Get dict of all sex and organ IRI conbinations
-        /// </summary>
-        /// <param name="asset"></param>
+            /// <summary>
+            /// Get dict of all sex and organ IRI conbinations
+            /// </summary>
+            /// <param name="asset"></param>
         private Dictionary<string, List<string>> GetListing(SONodeArrayFromAPI asset)
         {
             Dictionary<string, List<string>> result = new Dictionary<string, List<string>>();
@@ -148,9 +157,11 @@ namespace HRAOrganGallery
                 }
             }
 
-            foreach (var item in result)
+            result.Remove("");
+
+            foreach (var kvp in result)
             {
-                Debug.Log($"{item.Key}, {item.Value.Count}");
+                Debug.Log($"{kvp.Key} has {kvp.Value.Count} values.");
             }
 
             return result;
