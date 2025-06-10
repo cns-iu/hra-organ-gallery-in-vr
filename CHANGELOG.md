@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.2 - 2025-06-11
+
+### Added in v1.2
+
+* Lighting improvements in two scenes
+
 ## v1.1 - 2025-06-11
 
 ### Added in v1.1
