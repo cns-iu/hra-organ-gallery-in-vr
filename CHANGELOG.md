@@ -8,7 +8,7 @@
 
 ### Added in v1.1
 
-* Added organs from HRA v2.3 (mouth, updated palatine tonsils, skins for both sexes)
+* Added organs from HRA v2.3 (mouth, updated L/R palatine tonsils, skins for both sexes)
 * Added CeCe and Squiggy from [https://cns-iu.github.io/hra-scrollytelling/](https://cns-iu.github.io/hra-scrollytelling/) to the 10<sup>-3</sup> level
 
 ## v1.0 - 2025-05-15
