@@ -20,7 +20,7 @@ namespace HRAOrganGallery
         private static string saveLocation = "Assets/ScriptableObjects";
 
         [Header("HRA API/scene")]
-        private static string endpointApiScene = "";
+        private static string endpointApiScene = "https://apps.humanatlas.io/api--staging/v1/scene";
         private static string fileNameScene = "sceneAsset";
         private static SONodeArrayFromAPI sceneAsset;
 
@@ -28,13 +28,10 @@ namespace HRAOrganGallery
         Dictionary<string, List<string>> sexOrganDict = new Dictionary<string, List<string>>();
 
         [Header("HRA API/refOrganScene")]
-        private static string endpointApiRefOrgan = "https://apps.humanatlas.io/api/v1/reference-organ-scene";
+        private static string endpointApiRefOrgan = "https://apps.humanatlas.io/api--staging/v1/reference-organ-scene";
         private static string organQuery = "?organ-iri=";
         private static string sexQuery = "&sex=";
         private static string fileNameRefOrgan = "refOrganSceneAsset";
-        private static SONodeArrayFromAPI refOrganAsset;
-        
-
 
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
@@ -61,9 +58,9 @@ namespace HRAOrganGallery
             endpointApiScene = config.BuildUrl();
 
             endpointApiScene = EditorGUILayout.TextField("Scene API Endpoint", endpointApiScene);
-            
+
             fileNameScene = EditorGUILayout.TextField("File name", fileNameScene);
-            sceneAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local scene asset", sceneAsset, typeof(ScriptableObject), false);
+            // sceneAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local scene asset", sceneAsset, typeof(ScriptableObject), false);
 
             if (GUILayout.Button("Fetch"))
             {
@@ -75,7 +72,19 @@ namespace HRAOrganGallery
 
             if (GUILayout.Button("Compile listing"))
             {
-                sexOrganDict = GetListing(sceneAsset);
+
+                string assetPath = $"{saveLocation}/{fileNameScene}.asset";
+                SONodeArrayFromAPI asset = AssetDatabase.LoadAssetAtPath<SONodeArrayFromAPI>(assetPath);
+
+                if (asset != null)
+                {
+                    Debug.Log("Loaded asset: " + asset.name);
+                    sexOrganDict = GetListing(asset);
+                }
+                else
+                {
+                    Debug.LogError("Failed to load asset.");
+                }
             }
 
             GUILayout.Label("3. Get RefOrgan Scene from HRA API", EditorStyles.boldLabel);
@@ -84,14 +93,10 @@ namespace HRAOrganGallery
             organQuery = EditorGUILayout.TextField("Query string key (organ IRI)", organQuery);
             sexQuery = EditorGUILayout.TextField("Query string key (sex)", sexQuery);
             fileNameRefOrgan = EditorGUILayout.TextField("File name ref organ", fileNameRefOrgan);
-            refOrganAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Local refOrganScene asset", refOrganAsset, typeof(ScriptableObject), false);
 
             if (GUILayout.Button("Fetch"))
             {
-                foreach (var item in sexOrganDict)
-                {
-                    Debug.Log($"{item.Key}, {item.Value.Count}");
-                }
+                Debug.Log("Fetching");
 
                 HighResOrganLoader loader = new HighResOrganLoader();
 
@@ -101,18 +106,16 @@ namespace HRAOrganGallery
 
                 foreach (var kvp in sexOrganDict)
                 {
-
                     kvp.Value.ForEach(
                         v =>
                         {
                             url = endpointApiRefOrgan + organQuery + v + sexQuery + kvp.Key.ToLower();
                             string extension = v.Split("/").Last();
+                            Debug.Log($"Now calling {url}");
                             CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
                         }
                     );
-                    
                 }
-                
             }
         }
 
@@ -127,17 +130,21 @@ namespace HRAOrganGallery
             {
 
                 Node current = asset.nodes[i];
-
                 //disregard tissue blocks
-                if (current.sex == "") continue;
-
-                if (result.TryGetValue(current.sex, out List<string> valueList))
+                if (current.sex == null)
                 {
-                    valueList.Add(current.representation_of);
+                    continue;
                 }
                 else
                 {
-                    result[current.sex] = new List<string> { current.representation_of };
+                    if (result.TryGetValue(current.sex, out List<string> valueList))
+                    {
+                        valueList.Add(current.representation_of);
+                    }
+                    else
+                    {
+                        result[current.sex] = new List<string> { current.representation_of };
+                    }
                 }
             }
 
@@ -160,10 +167,10 @@ namespace HRAOrganGallery
             SaveToScriptableObject(nodeArray, name);
         }
 
-        private void SaveToScriptableObject(NodeArray nodeArrayFromWeb, string name)
+        private SONodeArrayFromAPI SaveToScriptableObject(NodeArray nodeArrayFromWeb, string name)
         {
             //create new ScriptableObject
-            sceneAsset = ScriptableObject.CreateInstance<SONodeArrayFromAPI>();
+            SONodeArrayFromAPI saveAsset = ScriptableObject.CreateInstance<SONodeArrayFromAPI>();
 
             //create List to hold nodes temporarily
             List<Node> nodesAsList = new List<Node>();
@@ -176,11 +183,14 @@ namespace HRAOrganGallery
             }
 
             //assign List to nodes array
-            sceneAsset.nodes = nodesAsList.ToArray();
+            saveAsset.nodes = nodesAsList.ToArray();
 
             // create and save asset            
-            AssetDatabase.CreateAsset(sceneAsset, $"{saveLocation}/{name}.asset");
+            AssetDatabase.CreateAsset(saveAsset, $"{saveLocation}/{name}.asset");
+            // Debug.Log($"{saveAsset} saved to {saveLocation}/{name}.asset");
             AssetDatabase.SaveAssets();
+
+            return saveAsset;
         }
     }
 }
