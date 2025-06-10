@@ -10,7 +10,7 @@ namespace Assets.Scripts.Scene
         [Header("Filters")]
         public List<string> IdsOrgansToShow = new List<string>();
         public string Url;
-        [SerializeField] private string hraApiEndPoint = "https://apps.humanatlas.io/api/v1/scene"; //staging: https://ccf-api--staging.herokuapp.com/v1/scene
+        [SerializeField] private string hraApiEndPoint = "https://apps.humanatlas.io/api--staging/v1/scene"; //staging: https://ccf-api--staging.herokuapp.com/v1/scene
         [SerializeField]
         private List<string> uberonIds = new List<string>();
         [SerializeField] const string ontologyQueryString = "&ontology-terms=http://purl.obolibrary.org/obo/UBERON_";
