@@ -4,9 +4,28 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.3 - 2025-06-11
+
+### Added in v1.3
+
+* Added updated female skin model
+
+## v1.2 - 2025-06-11
+
+### Added in v1.2
+
+* Lighting improvements in two scenes
+
+## v1.1 - 2025-06-11
+
+### Added in v1.1
+
+* Added organs from HRA v2.3 (mouth, updated L/R palatine tonsils, skins for both sexes)
+* Added CeCe and Squiggy from [https://cns-iu.github.io/hra-scrollytelling/](https://cns-iu.github.io/hra-scrollytelling/) to the 10<sup>-3</sup> level
+
 ## v1.0 - 2025-05-15
 
-### Added in v01.0
+### Added in v1.0
 
 * Refactored data fetching
 * Major code cleaning effort
