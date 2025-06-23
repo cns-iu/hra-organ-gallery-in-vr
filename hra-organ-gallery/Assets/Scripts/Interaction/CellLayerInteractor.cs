@@ -10,7 +10,7 @@ namespace HRAOrganGallery
     /// </summary>
     public class CellLayerInteractor : MonoBehaviour
     {
-        public static event Action<List<Collider>> OnCellLayerCollisionChange;
+        public event Action<List<Collider>> OnCellLayerCollisionChange;
         [field: SerializeField] public List<Collider> SelectedCells { get; set; }
 
         private void Awake()
@@ -21,20 +21,14 @@ namespace HRAOrganGallery
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!SelectedCells.Contains(other))
-            {
-                SelectedCells.Add(other);
-                OnCellLayerCollisionChange?.Invoke(SelectedCells);
-            }
+            SelectedCells.Add(other);
+            OnCellLayerCollisionChange?.Invoke(SelectedCells);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (SelectedCells.Contains(other))
-            {
-                SelectedCells.Remove(other);
-                OnCellLayerCollisionChange?.Invoke(SelectedCells);
-            }
+            SelectedCells.Remove(other);
+            OnCellLayerCollisionChange?.Invoke(SelectedCells);
         }
     }
 }
