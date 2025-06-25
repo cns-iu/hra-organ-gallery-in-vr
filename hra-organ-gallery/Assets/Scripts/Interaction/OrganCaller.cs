@@ -9,6 +9,7 @@ using UnityEngine;
 using System;
 using Unity.VisualScripting;
 using UnityEngine.Assertions.Must;
+using UnityEngine.Analytics;
 
 namespace HRAOrganGallery
 {
@@ -113,7 +114,7 @@ namespace HRAOrganGallery
 
         private string DetermineByLateriality(List<string> iris)
         {
-            if (iris.Count == 0) return iris[0];
+            if (iris.Count == 0 || iris.Count == 1) return iris[0];
             else
             {
                 if (_requestedLaterality == Laterality.Left)
