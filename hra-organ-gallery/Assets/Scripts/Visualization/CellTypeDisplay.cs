@@ -9,12 +9,15 @@ namespace HRAOrganGallery
     public class CellTypeDisplay : MonoBehaviour
     {
         public TMP_Text cellCounts;
-        private readonly Dictionary<string, int> cellTypeCount = new Dictionary<string, int>();
-        private readonly HashSet<GameObject> uniqueCells = new HashSet<GameObject>();
+        private readonly Dictionary<string, int> entityTypeCount = new Dictionary<string, int>();
+        private readonly HashSet<GameObject> uniqueEntity = new HashSet<GameObject>();
         private CellLayerInteractor[] interactors;
         private readonly StringBuilder textBuilder = new StringBuilder();
         private const float UPDATE_INTERVAL = 0.3f;
         private float _timer;
+        private CellLogger cellLogger;
+
+        void Awake() => cellLogger = GetComponent<CellLogger>();
 
         void Start() => cellCounts = GetComponent<TMP_Text>();
 
@@ -25,19 +28,21 @@ namespace HRAOrganGallery
 
             _timer = 0f;
             UpdateCellCounts();
+
+            cellLogger.LogCells(uniqueEntity);            
         }
 
+
+
+        // Implemented to prevent heavy load and lag
         private void UpdateCellCounts()
         {
-            // Cache interactors once per update
             interactors = FindObjectsOfType<CellLayerInteractor>();
-
-            // Reset collections
-            uniqueCells.Clear();
-            cellTypeCount.Clear();
+            uniqueEntity.Clear();
+            entityTypeCount.Clear();
             textBuilder.Clear();
 
-            // Collect unique cells
+            // Cell gameObject collection from probingCylinder Selection/Hover
             foreach (var interactor in interactors)
             {
                 if (interactor.SelectedCells == null) continue;
@@ -45,29 +50,48 @@ namespace HRAOrganGallery
                 foreach (var cell in interactor.SelectedCells)
                 {
                     if (cell == null) continue;
-                    uniqueCells.Add(cell.gameObject);
+                    uniqueEntity.Add(cell.gameObject);
                 }
             }
 
-            // Count cell types
-            foreach (var cell in uniqueCells)
+            // Entity type collection
+            foreach (var cell in uniqueEntity)
             {
                 if (cell == null) continue;
-
                 var cellData = cell.GetComponent<CellData>();
                 if (cellData == null) continue;
 
                 string cellTypeName = cellData.CellType;
-                cellTypeCount[cellTypeName] = cellTypeCount.ContainsKey(cellTypeName)
-                    ? cellTypeCount[cellTypeName] + 1
-                    : 1;
+                entityTypeCount.TryGetValue(cellTypeName, out int currentCount);
+                entityTypeCount[cellTypeName] = currentCount + 1;
             }
 
-            // Build display text
-            textBuilder.AppendLine("Cell Type Counts:");
-            foreach (var item in cellTypeCount)
+            // Predefined key types
+            string[] keyTypes = { "Cell Type", "Neighborhood", "Community", "Tissue Unit" };
+            var uniqueCounts = new Dictionary<string, int>();
+            foreach (var keyType in keyTypes)
             {
-                textBuilder.AppendLine($"{item.Key}: {item.Value}");
+                uniqueCounts[keyType] = 0;
+            }
+
+            // Count how many unique keys contain each keyType
+            foreach (var key in entityTypeCount.Keys)
+            {
+                foreach (var keyType in keyTypes)
+                {
+                    if (key.Contains(keyType))
+                    {
+                        uniqueCounts[keyType]++;
+                        break;
+                    }
+                }
+            }
+
+            // Printing unique counts to Canvas
+            textBuilder.Append("Unique Entity Type Counts");
+            foreach (var item in uniqueCounts)
+            {
+                textBuilder.AppendLine().Append(item.Key).Append(": ").Append(item.Value);
             }
 
             cellCounts.text = textBuilder.ToString();
