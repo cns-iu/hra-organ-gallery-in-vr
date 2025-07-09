@@ -3897,7 +3897,7 @@ Transform:
   m_GameObject: {fileID: 381157377}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -348.9, z: 0}
+  m_LocalPosition: {x: 0, y: 100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6301,7 +6301,7 @@ Transform:
   m_GameObject: {fileID: 942706349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -755, z: 0}
+  m_LocalPosition: {x: 0, y: -100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7265,7 +7265,7 @@ Transform:
   m_GameObject: {fileID: 1198359045}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.000000029802319, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.313, z: 0}
+  m_LocalPosition: {x: -0.074, y: -0.123, z: -0.618}
   m_LocalScale: {x: 0.20753153, y: 0.1977555, z: 0.18706404}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7475,7 +7475,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   topPoint: {fileID: 1480659937}
   bottomPoint: {fileID: 1198359046}
-  duration: 45
+  duration: 60
 --- !u!1 &1219455360 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3286024648203262207, guid: eb86d3d08dd3d49f8a961888ed9fb565,
@@ -8086,6 +8086,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2085042979994724173, guid: ec6e25999e06c455b8e05c04828292a7,
         type: 3}
+      propertyPath: m_MaxRaycastDistance
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2085042979994724173, guid: ec6e25999e06c455b8e05c04828292a7,
+        type: 3}
       propertyPath: m_EnableUIInteraction
       value: 1
       objectReference: {fileID: 0}
@@ -8103,6 +8108,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836891466958874383, guid: ec6e25999e06c455b8e05c04828292a7,
+        type: 3}
+      propertyPath: m_MaxRaycastDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 2836891466958874383, guid: ec6e25999e06c455b8e05c04828292a7,
         type: 3}
@@ -8307,7 +8317,7 @@ Transform:
   m_GameObject: {fileID: 1480659936}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.000000029802319, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.31, z: 0}
+  m_LocalPosition: {x: -0.074, y: 0.274, z: -0.618}
   m_LocalScale: {x: 0.20753153, y: 0.1977555, z: 0.18706402}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9646,7 +9656,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   topPoint: {fileID: 381157378}
   bottomPoint: {fileID: 942706350}
-  duration: 45
+  duration: 60
 --- !u!1001 &1836747564
 PrefabInstance:
   m_ObjectHideFlags: 0

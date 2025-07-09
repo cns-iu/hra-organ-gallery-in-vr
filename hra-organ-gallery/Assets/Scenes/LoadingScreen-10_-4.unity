@@ -785,7 +785,7 @@ Transform:
   m_GameObject: {fileID: 381157377}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1582, y: 600, z: 0}
+  m_LocalPosition: {x: 0, y: 100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2138,7 +2138,7 @@ Transform:
   m_GameObject: {fileID: 942706349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1582, y: -600, z: 0}
+  m_LocalPosition: {x: 0, y: -100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2442,7 +2442,7 @@ Transform:
   m_GameObject: {fileID: 1198359045}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.000000119209275, z: -0, w: 1}
-  m_LocalPosition: {x: -0.000020649732, y: 2.496, z: -0.000017912915}
+  m_LocalPosition: {x: -0.000020649732, y: 3, z: -0.000017912915}
   m_LocalScale: {x: 0.41506314, y: 0.39551106, z: 0.37412804}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2652,7 +2652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   topPoint: {fileID: 1480659937}
   bottomPoint: {fileID: 1198359046}
-  duration: 30
+  duration: 60
 --- !u!1 &1248725705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2933,6 +2933,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2085042979994724173, guid: 5f44797c3c13a49a099a95f8f97b4cf2,
         type: 3}
+      propertyPath: m_AllowAnchorControl
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2085042979994724173, guid: 5f44797c3c13a49a099a95f8f97b4cf2,
+        type: 3}
       propertyPath: m_EnableUIInteraction
       value: 1
       objectReference: {fileID: 0}
@@ -2949,6 +2954,11 @@ PrefabInstance:
     - target: {fileID: 2836891466958874383, guid: 5f44797c3c13a49a099a95f8f97b4cf2,
         type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836891466958874383, guid: 5f44797c3c13a49a099a95f8f97b4cf2,
+        type: 3}
+      propertyPath: m_AllowAnchorControl
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2836891466958874383, guid: 5f44797c3c13a49a099a95f8f97b4cf2,
@@ -3088,7 +3098,7 @@ Transform:
   m_GameObject: {fileID: 1480659936}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.000000119209275, z: -0, w: 1}
-  m_LocalPosition: {x: -0.000020649732, y: 3.361, z: -0.000017912915}
+  m_LocalPosition: {x: -0.000020649732, y: 3.29, z: -0.000017912915}
   m_LocalScale: {x: 0.41506314, y: 0.39551106, z: 0.37412798}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3901,7 +3911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   topPoint: {fileID: 381157378}
   bottomPoint: {fileID: 942706350}
-  duration: 30
+  duration: 60
 --- !u!1001 &1800216780
 PrefabInstance:
   m_ObjectHideFlags: 0
