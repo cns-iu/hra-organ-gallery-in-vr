@@ -4,32 +4,35 @@ public class RBCMotion : MonoBehaviour
 {
     private Vector3 originalPosition;
     private Vector3 floatOffset;
-    private float moveSpeed;
-    private float floatAmplitude;
-    private float floatFrequency;
+    private float bounceTimer;
+
+    [Header("Drift Settings")]
+    [SerializeField] private float driftRangeXZ = 7.5f;
+    [SerializeField] private float driftRangeY = 2.5f;
+
+    [Header("Bounce Settings")]
+    [SerializeField] private float bounceDistance = 2.0f;  // Vertical bounce height
+    [SerializeField] private float bounceCycleDuration = 2.0f; // Time for one up/down cycle (seconds)
 
     void Start()
     {
         originalPosition = transform.position;
 
-        // 5x bigger random drifting offset
+        // Set random drift direction
         floatOffset = new Vector3(
-            Random.Range(-7.5f, 7.5f),  // was -1.5 to 1.5
-            Random.Range(-2.5f, 2.5f),  // was -0.5 to 0.5
-            Random.Range(-7.5f, 7.5f)
+            Random.Range(-driftRangeXZ, driftRangeXZ),
+            Random.Range(-driftRangeY, driftRangeY),
+            Random.Range(-driftRangeXZ, driftRangeXZ)
         );
 
-        // 5x stronger bounce and slightly higher frequency
-        moveSpeed = Random.Range(0.5f, 2.0f);
-        floatAmplitude = Random.Range(1.5f, 3.0f);    // was 0.3 to 0.6
-        floatFrequency = Random.Range(1.5f, 3.5f);    // was 1 to 2.5
+        bounceTimer = Random.Range(0f, Mathf.PI * 2); // Random phase offset
     }
 
     void Update()
     {
-        float time = Time.time * floatFrequency;
+        bounceTimer += Time.deltaTime * (2 * Mathf.PI / bounceCycleDuration); // Full sine wave per duration
 
-        float bounce = Mathf.Sin(time) * floatAmplitude;
+        float bounce = Mathf.Sin(bounceTimer) * bounceDistance;
 
         transform.position = originalPosition + floatOffset + new Vector3(0f, bounce, 0f);
     }
