@@ -36,7 +36,6 @@ public class CellLogger : MonoBehaviour
     {
         allEntries.Clear();
         groupedByXY.Clear();
-        //Debug.Log("LogCells called. uniqueEntity count: " + uniqueEntity.Count);
 
         foreach (var obj in uniqueEntity)
         {
@@ -71,7 +70,6 @@ public class CellLogger : MonoBehaviour
             {
                 if (cellType.Contains(type) && !group.cellTypeObjects.ContainsKey(type))
                 {
-                    //Debug.Log($"Logging: {obj.name} at ({x}, {y}) type: {cellType}", obj);
                     group.cellTypeObjects[type] = obj;
                     break;
                 }
