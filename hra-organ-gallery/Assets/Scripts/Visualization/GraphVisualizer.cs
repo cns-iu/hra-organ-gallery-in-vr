@@ -49,6 +49,8 @@ public class GraphVisualizer : MonoBehaviour
         cellLogger = g.GetComponent<CellLogger>();
 
         entityLabels = GameObject.FindGameObjectsWithTag("EntityLabel");
+
+        ClearGraph();
     }
 
     // Code for dynamic update
