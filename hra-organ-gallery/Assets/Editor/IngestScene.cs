@@ -122,8 +122,8 @@ namespace HRAOrganGallery
 
                     CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
 
-                    // Wait for 10 seconds before the next API call
-                    await Task.Delay(5000);
+                    // Wait for seconds before the next API call
+                    await Task.Delay(10000);
                 }
             }
         }

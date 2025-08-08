@@ -4,6 +4,13 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.4 - 2025-06-12
+
+### Added in v1.4
+
+* Fixed 17 minor and major bugs
+* Re-ran pipeline to cache data from HRA API
+
 ## v1.3 - 2025-06-11
 
 ### Added in v1.3
