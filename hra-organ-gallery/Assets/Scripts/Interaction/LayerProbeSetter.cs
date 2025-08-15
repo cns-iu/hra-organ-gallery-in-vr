@@ -27,6 +27,7 @@ namespace HRAOrganGallery
                     drawer.currentProbingCylinder.transform.parent = null;
                     drawer.currentProbingCylinder = null;
                     OnCylinderSet?.Invoke();
+                    GameObject.Find("GraphCanvas").GetComponent<GraphVisualizer>().DrawGraph();
                 }
             });
         }
