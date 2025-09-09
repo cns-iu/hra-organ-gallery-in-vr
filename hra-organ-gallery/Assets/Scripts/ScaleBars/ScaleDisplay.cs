@@ -25,39 +25,40 @@ namespace HRAOrganGallery
             //initialize variable to hold text for scale
             string scale = "SCALE";
 
+            //initialize variable to hold name of object in clube
+            string objectShown = "";
+
             //Get the label from the level index
+
+            SOLevelIndex index = ElevatorLevelManager
+                    .Instance
+                    .LevelList
+                    .levels
+                    .Where(l => l.levelName == sceneName)
+                    .First();
+
             switch (scaleType)
             {
                 case ScaleType.Global:
-                    scale = ElevatorLevelManager
-                    .Instance
-                    .LevelList
-                    .levels
-                    .Where(l => l.levelName == sceneName)
-                    .First()
-                    .scaleGlobal;
+                    scale = index.scaleGlobal;
+                    objectShown = index.objectInCube;
 
                     break;
+
                 case ScaleType.Local:
-                    scale = ElevatorLevelManager
-                    .Instance
-                    .LevelList
-                    .levels
-                    .Where(l => l.levelName == sceneName)
-                    .First()
-                    .scaleLocalMeasure;
+                    scale = index.scaleLocalMeasure;
                     break;
+
                 default:
                     break;
             }
             
-               
 
             //set all texts
             _texts
                 .ForEach(t =>
                 {
-                    t.text = scale;
+                    t.text = scale + "\n" + objectShown;
                 });
         }
     }
