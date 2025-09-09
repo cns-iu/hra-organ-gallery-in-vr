@@ -20,6 +20,7 @@ namespace HRAOrganGallery
 
                 LayerProbeDrawer.Instance.cylinderList.Clear();
                 OnCylinderCleaned?.Invoke();
+                GameObject.Find("GraphCanvas").GetComponent<GraphVisualizer>().ClearGraph();
             });
         }
     }
