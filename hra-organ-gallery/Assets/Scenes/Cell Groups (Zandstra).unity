@@ -1266,6 +1266,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000101205}
   m_CullTransparentMesh: 1
+--- !u!20 &1005182305 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2034465895955625149, guid: 5ce33ea37ffcd024cb1fcea535a715dd,
+    type: 3}
+  m_PrefabInstance: {fileID: 1451611568}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1137451209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1615,7 +1621,7 @@ MonoBehaviour:
     type: 3}
   _verticalLayout: {fileID: 866257524}
   _legend: {fileID: 1399183199}
-  _frequency: {fileID: 0}
+  _frequency: {fileID: 11400000, guid: 63eeb1c061a91ba47a8c9ea55b751b61, type: 2}
   _mapping:
     pairs: []
 --- !u!114 &1399183199
@@ -2127,7 +2133,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1005182305}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
