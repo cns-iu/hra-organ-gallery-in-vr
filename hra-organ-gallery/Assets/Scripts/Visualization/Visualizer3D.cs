@@ -66,7 +66,15 @@ public class Visualizer3D : VisualizerBase
                 }
 
                 //assign color
-                cellObj.GetComponent<SpriteRenderer>().color = color;
+                if (cellObj.TryGetComponent<SpriteRenderer>(out SpriteRenderer spriteRenderer))
+                {
+                    spriteRenderer.color = color;
+                }
+                else if (cellObj.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                {
+                    meshRenderer.material.color = color;
+                }
+                
 
                 //scale position
                 cellObj.transform.position = ScalePosition(cellObj.transform.position);
