@@ -47,6 +47,7 @@ namespace HRAOrganGallery
 
                 case ScaleType.Local:
                     scale = index.scaleLocalMeasure;
+                    objectShown = index.objectInSmallerCube;
                     break;
 
                 default:

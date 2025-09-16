@@ -3,6 +3,8 @@ using UnityEngine;
 public class AlwaysLookAtUser : MonoBehaviour
 {
     private Transform cameraTransform;
+    [SerializeField] private bool onlyRotateAroundY = false;
+    [SerializeField] private float yOffset = 0;
 
     void Start()
     {
@@ -21,12 +23,19 @@ public class AlwaysLookAtUser : MonoBehaviour
     {
         if (cameraTransform != null)
         {
-            // Make this object look at the camera
-            transform.LookAt(cameraTransform);
-
-            // Optional: keep only Y-axis rotation (good for billboards)
-            // Vector3 targetPosition = new Vector3(cameraTransform.position.x, transform.position.y, cameraTransform.position.z);
-            // transform.LookAt(targetPosition);
+            // Optional: keep only Y-axis rotation (good for billboards++)
+            if (onlyRotateAroundY)
+            {
+                Vector3 targetPosition = new Vector3(cameraTransform.position.x, transform.position.y, cameraTransform.position.z);
+                transform.LookAt(targetPosition);
+                transform.rotation *= Quaternion.Euler(0f, yOffset, 0f);
+            }
+            else
+            {
+                // Make this object look at the camera
+                transform.LookAt(cameraTransform);
+            }
+            
         }
     }
 }
