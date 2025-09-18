@@ -146,7 +146,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7865906066983335889}
-  - component: {fileID: 5248021626646507574}
   - component: {fileID: 2680458325017329489}
   m_Layer: 0
   m_Name: pre_XYZGizmo
@@ -176,19 +175,6 @@ Transform:
   - {fileID: 2668182399697408591}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5248021626646507574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4203322057483786684}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88d1a34c70c0f4d6cbdcb57839fb194f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scaleType: 0
 --- !u!114 &2680458325017329489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,6 +534,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7865906066983335889}
     m_Modifications:
+    - target: {fileID: 2389050911942337057, guid: 1c49d587f3c004d7eac0a09009f417c6,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2460869124807912912, guid: 1c49d587f3c004d7eac0a09009f417c6,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -622,6 +613,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: pre_ScaleCube
+      objectReference: {fileID: 0}
+    - target: {fileID: 5250050018079382236, guid: 1c49d587f3c004d7eac0a09009f417c6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8312805934514286305, guid: 1c49d587f3c004d7eac0a09009f417c6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4301680400491904668, guid: 1c49d587f3c004d7eac0a09009f417c6, type: 3}
