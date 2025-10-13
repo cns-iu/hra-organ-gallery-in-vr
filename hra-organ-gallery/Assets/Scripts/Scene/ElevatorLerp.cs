@@ -3,14 +3,19 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using HRAOrganGallery;
 
-public class ElevatorPingPong : MonoBehaviour
+public class ElevatorLerp : MonoBehaviour
 {
     public Transform topPoint;
     public Transform bottomPoint;
     public float duration = 3f;
+    private string targetScene;
     [SerializeField] private SOLevelIndex levelIndex;
 
     private ParticleSystem particles;
+
+    private void Awake() {
+        targetScene = PlayerPrefs.GetString("TargetScene");
+    }
 
     void Start()
     {
@@ -20,34 +25,29 @@ public class ElevatorPingPong : MonoBehaviour
         int currentPower = levelIndex.power;
         bool movingDown = currentPower < previousPower;
 
-        if (movingDown)
+        // Set elevator start position
+        transform.position = movingDown ? topPoint.position : bottomPoint.position;
+
+        // Configure and play particles if present
+        if (particles != null)
         {
-            transform.position = topPoint.position;
-            if (particles != null)
-            {
-                particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                particles.transform.localRotation = Quaternion.Euler(270, 0, 0);
-                particles.transform.localPosition = new Vector3(0, -6.36f, 0);
-                particles.Play();
-            }
-        }
-        else
-        {
-            transform.position = bottomPoint.position;
-            if (particles != null)
-            {
-                particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                particles.transform.localRotation = Quaternion.Euler(90, 0, 0);
-                particles.transform.localPosition = new Vector3(0, 6.36f, 0);
-                particles.Play();
-            }
+            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            float angle = movingDown ? 270f : 90f;
+            float yOffset = movingDown ? -6.36f : 6.36f;
+
+            particles.transform.localRotation = Quaternion.Euler(angle, 0, 0);
+            particles.transform.localPosition = new Vector3(0, yOffset, 0);
+            particles.Play();
         }
 
+        // Save current power and start elevator movement
         PlayerPrefs.SetInt("CurrentPower", currentPower);
         PlayerPrefs.Save();
 
         StartCoroutine(MoveElevatorAndLoadDestination(movingDown));
     }
+
 
     IEnumerator MoveElevatorAndLoadDestination(bool moveDown)
     {
@@ -66,7 +66,7 @@ public class ElevatorPingPong : MonoBehaviour
 
         transform.position = endPoint.position;
 
-        SceneManager.LoadSceneAsync(levelIndex.levelName);
+        SceneManager.LoadSceneAsync(targetScene);
     }
 }
 
