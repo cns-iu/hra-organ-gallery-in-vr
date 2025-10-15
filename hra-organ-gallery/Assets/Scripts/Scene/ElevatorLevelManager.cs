@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace HRAOrganGallery
 {
@@ -22,6 +24,13 @@ namespace HRAOrganGallery
             }
 
             Instance = this;
+        }
+
+        public SOLevelIndex GetCurrentLevelSO()
+        {
+            return _levelList.levels
+                .Where(l => SceneManager.GetActiveScene().name == l.levelName)
+                .FirstOrDefault();
         }
     }
 }
