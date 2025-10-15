@@ -4,6 +4,17 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.5 - 2025-10-13
+
+### Added in v1.5
+
+* Added elevator transition scenes
+* Added new scale cubes with icons
+* Added updated Miao scene
+* Added updated Bader scene
+* Added Zandstra scene
+* Added basic builds for Zhu and Wong scenes
+
 ## v1.4 - 2025-06-12
 
 ### Added in v1.4
