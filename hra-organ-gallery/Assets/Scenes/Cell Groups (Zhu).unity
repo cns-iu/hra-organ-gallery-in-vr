@@ -515,7 +515,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256497294}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe32b4992c2d4f178123ad2bf62626d, type: 3}
   m_Name: 
@@ -1654,7 +1654,7 @@ Transform:
   m_GameObject: {fileID: 975685972}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 5.535715, y: 8.757142, z: 35.714287}
+  m_LocalPosition: {x: 5.535715, y: 6.3, z: 35.714287}
   m_LocalScale: {x: 3.5714288, y: 3.5714288, z: 3.5714288}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1667,12 +1667,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 975685972}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad46d13d0bf29b245bfdff1162472d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activationDistance: 2
+  activationDistance: 1
   checkInterval: 0.35
   batchSize: 500
 --- !u!1001 &983721386
@@ -2101,7 +2101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1195980342}
   m_Layer: 0
-  m_Name: AdjustedParent
+  m_Name: RNAAdjustedParent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2115,13 +2115,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195980341}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.004936472, y: -0.70708954, z: -0.70708954, w: 0.004936472}
-  m_LocalPosition: {x: -2.75, y: -1.25, z: 2.25}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3, y: -1.45, z: 1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1248725706}
-  m_LocalEulerAnglesHint: {x: -90, y: -172.8, z: -6.4}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1248725705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2386,7 +2386,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1512773480}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffe32b4992c2d4f178123ad2bf62626d, type: 3}
   m_Name: 
@@ -2431,10 +2431,10 @@ MonoBehaviour:
   _parent: {fileID: 975685973}
   _maxDesiredWidth: 10
   _scalingFactor: 1
-  _adjustedParentPosition: {fileID: 1721532789}
-  _colorScheme: {fileID: 11400000, guid: a9466dc86f929420a89c825679cac77f, type: 2}
+  _adjustedParentPosition: {fileID: 1195980342}
+  _colorScheme: {fileID: 11400000, guid: b08b83a5ece571d45a19dc7849b3fca7, type: 2}
   _fullCellList: {fileID: 11400000, guid: d308a8d4b3fcbd249b4be8dc00907ef8, type: 2}
-  _preDot: {fileID: 5825057434399830388, guid: 602efb16e9649374b963b478d3f84ff9, type: 3}
+  _preDot: {fileID: 1763571771044503377, guid: 35d0f9e792702a4408376b75be86fb0b, type: 3}
   _maxVectorOriginal: {x: 0, y: 0, z: 0}
 --- !u!1 &1540097018
 GameObject:
@@ -2618,7 +2618,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1721532789}
   m_Layer: 0
-  m_Name: TestAdjusted
+  m_Name: LayerAdjusted
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2633,7 +2633,7 @@ Transform:
   m_GameObject: {fileID: 1721532788}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: -2.289, y: -0.6, z: 1.584}
+  m_LocalPosition: {x: -1.75, y: -0.5, z: 1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3303,7 +3303,7 @@ Transform:
   m_GameObject: {fileID: 1905540258}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 5.535715, y: 8.757142, z: 35.714287}
+  m_LocalPosition: {x: 5.535715, y: 6.35, z: 35.714287}
   m_LocalScale: {x: 3.5714288, y: 3.5714288, z: 3.5714288}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3316,12 +3316,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1905540258}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad46d13d0bf29b245bfdff1162472d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activationDistance: 2
+  activationDistance: 3
   checkInterval: 0.35
   batchSize: 500
 --- !u!1 &1992062439

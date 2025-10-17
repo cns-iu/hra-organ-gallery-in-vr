@@ -15,7 +15,6 @@ public class ProximityManager : MonoBehaviour
 
     private Transform player;
     private List<ProximityChild> children = new List<ProximityChild>();
-
     private int currentIndex = 0;
 
     void Start()
@@ -27,17 +26,19 @@ public class ProximityManager : MonoBehaviour
             return;
         }
 
-        // Cache children
+        // Cache children with either MeshRenderer or SpriteRenderer
         foreach (Transform child in transform)
         {
-            MeshRenderer[] renderers = child.GetComponentsInChildren<MeshRenderer>(true);
-            if (renderers.Length > 0)
+            MeshRenderer[] meshRenderers = child.GetComponentsInChildren<MeshRenderer>(true);
+            SpriteRenderer[] spriteRenderers = child.GetComponentsInChildren<SpriteRenderer>(true);
+
+            if (meshRenderers.Length > 0 || spriteRenderers.Length > 0)
             {
-                var pc = new ProximityChild(child, renderers);
+                var pc = new ProximityChild(child, meshRenderers, spriteRenderers);
                 children.Add(pc);
 
-                // hide at start
-                foreach (var r in renderers) r.enabled = false;
+                // Hide at start
+                pc.SetVisible(false);
             }
         }
 
@@ -58,14 +59,9 @@ public class ProximityManager : MonoBehaviour
                 var child = children[currentIndex];
                 float sqrDist = (player.position - child.Transform.position).sqrMagnitude;
 
-                if (sqrDist <= activationSqr && !child.IsVisible)
-                {
-                    child.SetVisible(true);
-                }
-                else if (sqrDist > activationSqr && child.IsVisible)
-                {
-                    child.SetVisible(false);
-                }
+                bool shouldBeVisible = sqrDist <= activationSqr;
+                if (shouldBeVisible != child.IsVisible)
+                    child.SetVisible(shouldBeVisible);
 
                 currentIndex++;
             }
@@ -74,6 +70,38 @@ public class ProximityManager : MonoBehaviour
                 currentIndex = 0; // loop back
 
             yield return new WaitForSeconds(checkInterval / (children.Count / (float)batchSize));
+        }
+    }
+
+    private class ProximityChild
+    {
+        public Transform Transform { get; private set; }
+        private MeshRenderer[] meshRenderers;
+        private SpriteRenderer[] spriteRenderers;
+        public bool IsVisible { get; private set; }
+
+        public ProximityChild(Transform t, MeshRenderer[] meshRenderers, SpriteRenderer[] spriteRenderers)
+        {
+            Transform = t;
+            this.meshRenderers = meshRenderers;
+            this.spriteRenderers = spriteRenderers;
+        }
+
+        public void SetVisible(bool visible)
+        {
+            if (meshRenderers != null)
+            {
+                foreach (var r in meshRenderers)
+                    if (r != null) r.enabled = visible;
+            }
+
+            if (spriteRenderers != null)
+            {
+                foreach (var r in spriteRenderers)
+                    if (r != null) r.enabled = visible;
+            }
+
+            IsVisible = visible;
         }
     }
 }
