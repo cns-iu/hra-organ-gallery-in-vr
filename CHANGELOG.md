@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.5.1 - 2025-10-21
+
+### Added in v1.5.1
+
+* Updated material and font color for scale icon cubes
+
 ## v1.5 - 2025-10-13
 
 ### Added in v1.5
