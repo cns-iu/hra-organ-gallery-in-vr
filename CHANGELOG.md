@@ -6,9 +6,10 @@
 
 ## v1.5.2 - 2025-10-24
 
-### Added in v1.5.1
+### Added in v1.5.2
 
-* Updated tissue blocks
+* Added ability to show/hide tissue blocks 
+* Updated tissue blocks in Whole Body level for October 2025 (1,746)
 * Fixed minor bugs across elevator and Small Organ scenes
 
 ## v1.5.1 - 2025-10-21
