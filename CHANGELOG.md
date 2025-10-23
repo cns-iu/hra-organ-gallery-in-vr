@@ -4,6 +4,13 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v1.5.2 - 2025-10-24
+
+### Added in v1.5.1
+
+* Updated tissue blocks
+* Fixed minor bugs across elevator and Small Organ scenes
+
 ## v1.5.1 - 2025-10-21
 
 ### Added in v1.5.1
