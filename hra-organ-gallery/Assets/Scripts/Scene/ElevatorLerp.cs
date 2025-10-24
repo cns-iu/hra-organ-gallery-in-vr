@@ -7,7 +7,8 @@ public class ElevatorLerp : MonoBehaviour
 {
     public Transform topPoint;
     public Transform bottomPoint;
-    public float duration = 3f;
+    public SOElevatorTransitionParameters parameters;
+    private float duration = 3f;
     private string targetScene;
     [SerializeField] private SOLevelIndex levelIndex;
 
@@ -15,6 +16,8 @@ public class ElevatorLerp : MonoBehaviour
 
     private void Awake() {
         targetScene = PlayerPrefs.GetString("TargetScene");
+
+        duration = parameters.duration;
     }
 
     void Start()
