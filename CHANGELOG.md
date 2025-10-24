@@ -10,6 +10,7 @@
 
 * Added ability to show/hide tissue blocks 
 * Updated tissue blocks in Whole Body level for October 2025 (1,746)
+* Updated scale cube prefab (now with dark background in HRA Blue and white icons + font)
 * Fixed minor bugs across elevator and Small Organ scenes
 
 ## v1.5.1 - 2025-10-21
