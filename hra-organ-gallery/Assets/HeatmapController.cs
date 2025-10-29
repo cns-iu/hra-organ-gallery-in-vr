@@ -4,44 +4,44 @@ using UnityEngine;
 
 namespace HRAOrganGallery
 {
-public class HeatmapController : MonoBehaviour
-{
-    [Header("Scene References")]
-    [Tooltip("Parent that contains all cell meshes named like cell_000, cell_001, ...")]
-    public Transform cellRig;
-
-    [Tooltip("Prefix for cell object names (e.g., 'cell_').")]
-    public string cellNamePrefix = "cell_";
-
-    [Header("Cell Name Format")]
-    [Tooltip("Number of digits for zero-padding (e.g., 3 -> 000, 001, ...).")]
-    public int idDigits = 3;
-
-    [Tooltip("If true, IDs are formatted as zero-padded (e.g., cell_007). If false, uses plain (e.g., cell_7).")]
-    public bool useZeroPadding = true;
-
-    [Header("Visuals")]
-    [Tooltip("Gradient used to color cells based on normalized value (min..max).")]
-    public Gradient colorRamp;
-
-    [Tooltip("Neutral color used by ClearHeatmap().")]
-    public Color neutralColor = Color.gray;
-
-    [Tooltip("Primary color property for URP/HDRP Lit shaders.")]
-    [SerializeField] private string baseColorProp = "_BaseColor";
-
-    [Tooltip("Fallback color property for Standard shader.")]
-    [SerializeField] private string colorProp = "_Color";
-
-    // --- Data model ---
-    [Serializable]
-    public struct Row
+    public class HeatmapController : MonoBehaviour
     {
-        public int id;     // cell id number (will be formatted to name)
-        public float value; // value to map to color
-    }
+        [Header("Scene References")]
+        [Tooltip("Parent that contains all cell meshes named like cell_000, cell_001, ...")]
+        public Transform cellRig;
 
-    [Header("Mock Data: Volume")]
+        [Tooltip("Prefix for cell object names (e.g., 'cell_').")]
+        public string cellNamePrefix = "cell_";
+
+        [Header("Cell Name Format")]
+        [Tooltip("Number of digits for zero-padding (e.g., 3 -> 000, 001, ...).")]
+        public int idDigits = 3;
+
+        [Tooltip("If true, IDs are formatted as zero-padded (e.g., cell_007). If false, uses plain (e.g., cell_7).")]
+        public bool useZeroPadding = true;
+
+        [Header("Visuals")]
+        [Tooltip("Gradient used to color cells based on normalized value (min..max).")]
+        public Gradient colorRamp;
+
+        [Tooltip("Color to use for cells with no data (e.g., cell_unidentified…).")]
+        public Color missingColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+
+        [Tooltip("Primary color property for URP/HDRP Lit shaders.")]
+        [SerializeField] private string baseColorProp = "_BaseColor";
+
+        [Tooltip("Fallback color property for Standard shader.")]
+        [SerializeField] private string colorProp = "_Color";
+
+        // --- Data model ---
+        [Serializable]
+        public struct Row
+        {
+            public int id;      // cell id number (will be formatted to name)
+            public float value; // value to map to color
+        }
+
+        [Header("Mock Data: Volume")]
     public List<Row> volume = new List<Row>
 {
     new Row{ id=0, value=7.05093f },
@@ -433,141 +433,151 @@ public class HeatmapController : MonoBehaviour
 };
 
 
-    // Cache: exact (normalized) name -> renderer
-    private readonly Dictionary<string, Renderer> cellByName = new();
-    private MaterialPropertyBlock mpb;
+        // Cache: exact (normalized) name -> renderer
+        private readonly Dictionary<string, Renderer> cellByName = new();
+        private MaterialPropertyBlock mpb;
 
-    private void Awake()
-    {
-        mpb = new MaterialPropertyBlock();
-        CacheCells();
-
-        // Start cleared to support ToggleGroup "Allow Switch Off" (no selection at start)
-        ClearHeatmap();
-    }
-
-    // ===== UI Handlers (wire these in Toggle OnValueChanged(bool)) =====
-
-    public void OnVolumeToggle(bool isOn)
-    {
-        if (isOn) ApplyHeatmap(volume);
-        else ClearHeatmap();
-    }
-
-    public void OnDistanceToggle(bool isOn)
-    {
-        if (isOn) ApplyHeatmap(distance);
-        else ClearHeatmap();
-    }
-
-    // ================= Core Heatmap Logic =================
-
-    public void ApplyHeatmap(List<Row> data)
-    {
-        if (data == null || data.Count == 0)
+        private void Awake()
         {
-            Debug.LogWarning("HeatmapController: No data provided to ApplyHeatmap.");
-            return;
+            mpb = new MaterialPropertyBlock();
+            CacheCells();
+
+            // Start with original materials visible (no overrides)
+            ClearHeatmap();
         }
 
-        // Min/Max
-        float min = float.MaxValue, max = float.MinValue;
-        for (int i = 0; i < data.Count; i++)
+        // ===== UI Handlers (wire these in Toggle OnValueChanged(bool)) =====
+        public void OnVolumeToggle(bool isOn)
         {
-            float v = data[i].value;
-            if (v < min) min = v;
-            if (v > max) max = v;
+            if (isOn) ApplyHeatmap(volume);
+            else ClearHeatmap();
         }
-        float range = Mathf.Max(1e-6f, max - min);
 
-        int colored = 0, missing = 0;
-
-        for (int i = 0; i < data.Count; i++)
+        public void OnDistanceToggle(bool isOn)
         {
-            string want = MakeCellName(data[i].id); // e.g., "cell_007"
-            if (!cellByName.TryGetValue(Normalize(want), out var rend))
+            if (isOn) ApplyHeatmap(distance);
+            else ClearHeatmap();
+        }
+
+        // ================= Core Heatmap Logic =================
+
+        public void ApplyHeatmap(List<Row> data)
+        {
+            if (data == null || data.Count == 0)
             {
-                // Optional fallback: try unpadded variant
-                string alt = $"{cellNamePrefix}{data[i].id}";
-                if (!cellByName.TryGetValue(Normalize(alt), out rend))
+                Debug.LogWarning("HeatmapController: No data provided to ApplyHeatmap.");
+                return;
+            }
+
+            // Compute min/max
+            float min = float.MaxValue, max = float.MinValue;
+            for (int i = 0; i < data.Count; i++)
+            {
+                float v = data[i].value;
+                if (v < min) min = v;
+                if (v > max) max = v;
+            }
+            float range = Mathf.Max(1e-6f, max - min);
+
+            // Mark all cells as "missing" first
+            foreach (var rend in cellByName.Values)
+            {
+                if (rend == null) continue;
+                rend.GetPropertyBlock(mpb);
+                mpb.SetColor(baseColorProp, missingColor);
+                mpb.SetColor(colorProp,     missingColor);
+                rend.SetPropertyBlock(mpb);
+            }
+
+            // Then color only those with data
+            int colored = 0, missing = 0;
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                string want = MakeCellName(data[i].id); // e.g., "cell_007"
+                if (!cellByName.TryGetValue(Normalize(want), out var rend))
                 {
-                    missing++;
-                    continue;
+                    // Optional fallback: unpadded
+                    string alt = $"{cellNamePrefix}{data[i].id}";
+                    if (!cellByName.TryGetValue(Normalize(alt), out rend))
+                    {
+                        missing++;
+                        continue;
+                    }
+                }
+
+                float t = Mathf.Clamp01((data[i].value - min) / range);
+                Color c = colorRamp != null ? colorRamp.Evaluate(t) : Color.Lerp(Color.blue, Color.red, t);
+
+                rend.GetPropertyBlock(mpb);
+                mpb.SetColor(baseColorProp, c); // URP/HDRP Lit
+                mpb.SetColor(colorProp,     c); // Standard fallback
+                rend.SetPropertyBlock(mpb);
+                colored++;
+            }
+
+            if (missing > 0)
+                Debug.LogWarning($"HeatmapController: Colored {colored} objects; {missing} IDs not found (expecting like '{cellNamePrefix}{0.ToString($"D{idDigits}")}').");
+        }
+
+        /// <summary>
+        /// Remove all per-renderer overrides so original materials (and their colors) show again.
+        /// </summary>
+        public void ClearHeatmap()
+        {
+            if (cellByName.Count == 0)
+            {
+                Debug.LogWarning("HeatmapController: No cached cell renderers to clear.");
+                return;
+            }
+
+            foreach (var rend in cellByName.Values)
+            {
+                if (rend == null) continue;
+                // Passing null clears the MaterialPropertyBlock override
+                rend.SetPropertyBlock(null);
+            }
+        }
+
+        // ================= Helpers =================
+
+        private void CacheCells()
+        {
+            cellByName.Clear();
+
+            if (cellRig == null)
+            {
+                Debug.LogError("HeatmapController: 'cellRig' is not assigned.");
+                return;
+            }
+
+            foreach (var r in cellRig.GetComponentsInChildren<Renderer>(true))
+            {
+                var n = Normalize(r.gameObject.name);
+                if (n.StartsWith(cellNamePrefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!cellByName.ContainsKey(n))
+                        cellByName[n] = r;
                 }
             }
 
-            float t = Mathf.Clamp01((data[i].value - min) / range);
-            Color c = colorRamp != null ? colorRamp.Evaluate(t) : Color.Lerp(Color.blue, Color.red, t);
-
-            rend.GetPropertyBlock(mpb);
-            mpb.SetColor(baseColorProp, c); // URP/HDRP Lit
-            mpb.SetColor(colorProp, c);     // Standard fallback
-            rend.SetPropertyBlock(mpb);
-            colored++;
+            if (cellByName.Count == 0)
+                Debug.LogWarning("HeatmapController: No renderers named like 'cell_###' were found under 'cellRig'.");
         }
 
-        if (missing > 0)
-            Debug.LogWarning($"HeatmapController: Colored {colored} objects; {missing} names not found (expecting like '{cellNamePrefix}{0.ToString($"D{idDigits}")}').");
-    }
-
-    public void ClearHeatmap()
-    {
-        if (cellByName.Count == 0)
+        private string MakeCellName(int id)
         {
-            Debug.LogWarning("HeatmapController: No cached cell renderers to clear.");
-            return;
+            if (useZeroPadding)
+                return $"{cellNamePrefix}{id.ToString($"D{idDigits}")}";
+            else
+                return $"{cellNamePrefix}{id}";
         }
 
-        foreach (var rend in cellByName.Values)
+        // Strip common editor suffixes like " (1)", "(Clone)", etc.
+        private static string Normalize(string name)
         {
-            if (rend == null) continue;
-            rend.GetPropertyBlock(mpb);
-            mpb.SetColor(baseColorProp, neutralColor);
-            mpb.SetColor(colorProp, neutralColor);
-            rend.SetPropertyBlock(mpb);
+            int cut = name.IndexOfAny(new[] { ' ', '(' });
+            return (cut >= 0 ? name[..cut] : name);
         }
     }
-
-    // ================= Helpers =================
-
-    private void CacheCells()
-    {
-        cellByName.Clear();
-
-        if (cellRig == null)
-        {
-            Debug.LogError("HeatmapController: 'cellRig' is not assigned.");
-            return;
-        }
-
-        foreach (var r in cellRig.GetComponentsInChildren<Renderer>(true))
-        {
-            var n = Normalize(r.gameObject.name);
-            if (n.StartsWith(cellNamePrefix, StringComparison.OrdinalIgnoreCase))
-            {
-                if (!cellByName.ContainsKey(n))
-                    cellByName[n] = r;
-            }
-        }
-
-        if (cellByName.Count == 0)
-            Debug.LogWarning("HeatmapController: No renderers named like 'cell_###' were found under 'cellRig'.");
-    }
-
-    private string MakeCellName(int id)
-    {
-        if (useZeroPadding)
-            return $"{cellNamePrefix}{id.ToString($"D{idDigits}")}";
-        else
-            return $"{cellNamePrefix}{id}";
-    }
-
-    // Strip common editor suffixes like " (1)", "(Clone)", etc.
-    private static string Normalize(string name)
-    {
-        int cut = name.IndexOfAny(new[] { ' ', '(' });
-        return (cut >= 0 ? name[..cut] : name);
-    }
-}
-
 }

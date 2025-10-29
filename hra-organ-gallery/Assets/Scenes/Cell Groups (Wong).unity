@@ -14047,6 +14047,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: cell151
+--- !u!224 &391185878 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 801895733921788635, guid: 65e920ba100bf40879df7875f455362f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1451611568}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &401350194
 GameObject:
   m_ObjectHideFlags: 0
@@ -21375,7 +21381,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 711545239}
   - {fileID: 453800041}
   m_Father: {fileID: 1248725706}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -24974,21 +24979,21 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 711545238}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
+  m_LocalRotation: {x: 0.30070576, y: 0, z: 0, w: 0.953717}
+  m_LocalPosition: {x: 0, y: 0, z: -0.0091}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 250227758}
   - {fileID: 1979092265}
   - {fileID: 1371452222}
   - {fileID: 941322103}
-  m_Father: {fileID: 623343095}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 391185878}
+  m_LocalEulerAnglesHint: {x: 35, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1.48, y: -0.398}
-  m_SizeDelta: {x: 160, y: 20}
+  m_AnchoredPosition: {x: 0.0156, y: 0}
+  m_SizeDelta: {x: 100, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &711545240
 MonoBehaviour:
@@ -29100,11 +29105,11 @@ MonoBehaviour:
   useZeroPadding: 1
   colorRamp:
     serializedVersion: 2
-    key0: {r: 0.9716981, g: 0.68086976, b: 0, a: 1}
-    key1: {r: 0.97735846, g: 0.5446958, b: 0.0050917626, a: 1}
-    key2: {r: 0.9843316, g: 0.37693965, b: 0.011364435, a: 0}
-    key3: {r: 0.9928544, g: 0.1719035, b: 0.019031065, a: 0}
-    key4: {r: 1, g: 0, b: 0.025458813, a: 0}
+    key0: {r: 0.90588236, g: 0.7647059, b: 0.44705883, a: 1}
+    key1: {r: 0.99607843, g: 0.8, b: 0.36078432, a: 1}
+    key2: {r: 0.9137255, g: 0.4745098, b: 0.16078432, a: 0}
+    key3: {r: 0.9411765, g: 0.22745098, b: 0.12156863, a: 0}
+    key4: {r: 0.7411765, g: 0, b: 0.14901961, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
@@ -29128,7 +29133,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 5
     m_NumAlphaKeys: 2
-  neutralColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  missingColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   baseColorProp: _BaseColor
   colorProp: _Color
   volume:
@@ -32242,17 +32247,20 @@ PrefabInstance:
     - target: {fileID: 2340305493712730342, guid: d71641b5a6cf24d88ad7a08ccd243acf,
         type: 3}
       propertyPath: m_text
-      value: "<b>Stochastic Optical Reconstruction Microscopy (STORM)</b>\n\n<b>Description</b>:
-        \nHeLa Tet-ON Full-Length WT L1 cells\n\n<b>Target</b>:\nORF1p\n\n<b>Courtesy
-        of<b> Chloe Lindberg and Nicola Neretti, Brown University\n\n<b>Note: Each
-        dot corresponds to a \u201Cblink\u201D of a photoswitchable fluorophore,
-        activating from a dark state to an emissive state. This allows for a more
-        precise and accurate localization of the position of the signal.</b>"
+      value: "<b>Lightsheet Microscopy</b>\n\n<b>Description</b>:\nColorectal cancer
+        tissue (~54,000 cells total) acquired using large-scale 3D lightsheet imaging.\n\n<b>Target</b>:\nCycIF
+        (Cyclic Immunofluorescence) markers across multiple disease stages.\n\n<b>Courtesy
+        of</b> Alex (data acquisition) and Clarence (dataset coordination).\n\n<b>Note:</b>\nThe
+        datasets correspond to colorectal cancer samples used in the 3D paper containing
+        both confocal and lightsheet data. One subset (~43,000 cells) originates
+        from the same 3D study, while an additional ~11,000 cells come from the same
+        patient at a different disease stage (referenced as the \u201CCalifornia-shaped\u201D
+        dataset in recent presentations). Combined, these total ~54,000 cells.\n\n"
       objectReference: {fileID: 0}
     - target: {fileID: 2340305493712730342, guid: d71641b5a6cf24d88ad7a08ccd243acf,
         type: 3}
       propertyPath: m_fontSize
-      value: 606.05
+      value: 512.7
       objectReference: {fileID: 0}
     - target: {fileID: 2340305493712730342, guid: d71641b5a6cf24d88ad7a08ccd243acf,
         type: 3}
@@ -34995,7 +35003,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 941322102}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -35003,7 +35011,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 31.5}
+  m_AnchoredPosition: {x: 0, y: 15}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &941322104
@@ -35054,8 +35062,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -55988,6 +55996,11 @@ PrefabInstance:
       propertyPath: m_EnableFly
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1078941453017662239, guid: 65e920ba100bf40879df7875f455362f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0285
+      objectReference: {fileID: 0}
     - target: {fileID: 2034465895955625149, guid: 65e920ba100bf40879df7875f455362f,
         type: 3}
       propertyPath: m_ClearFlags
@@ -56068,9 +56081,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4099006978176058987, guid: 65e920ba100bf40879df7875f455362f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.018
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 801895733921788635, guid: 65e920ba100bf40879df7875f455362f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 711545239}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 65e920ba100bf40879df7875f455362f, type: 3}
 --- !u!4 &1451611569 stripped
