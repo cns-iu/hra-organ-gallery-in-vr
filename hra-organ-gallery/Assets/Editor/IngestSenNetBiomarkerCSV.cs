@@ -30,7 +30,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/4. Visualize Biomarkers/1. Ingest SenNet Biomarker CSV")]
+        [MenuItem("Tools/3. Visualize Biomarkers/1. Ingest SenNet Biomarker CSV")]
         public static void ShowWindow()
         {
             GetWindow

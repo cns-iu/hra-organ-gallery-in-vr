@@ -38,7 +38,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/6. Update Scene/Fetch Assets from HRA API")]
+        [MenuItem("Tools/5. Update Scene/Fetch Assets from HRA API")]
         public static void ShowWindow()
         {
             GetWindow<IngestScene>("Ingest Scene and RefOrgan Scene from HRA API as Scriptable Objects");
