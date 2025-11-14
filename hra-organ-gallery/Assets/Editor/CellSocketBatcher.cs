@@ -14,7 +14,7 @@ namespace HRAOrganGallery
         private const bool  CellColliderIsTrigger   = false;   
         private const float DefaultSocketColliderRadius = 0.3f;
 
-        [MenuItem("Tools/Cells/Setup Cells & Sockets (batch)")]
+        [MenuItem("Tools/7. Cells/1. Setup Cells & Sockets (batch)")]
         public static void SetupCellsAndSockets()
         {
             var root = Selection.activeGameObject;
