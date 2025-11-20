@@ -4,6 +4,14 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.0 - 2025-12-15
+
+### Added in v2.0
+
+* Added initial cell type populations for heart
+* Added two new organs
+* Added updated tissue blocks
+
 ## v1.5.2 - 2025-10-24
 
 ### Added in v1.5.2
