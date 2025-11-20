@@ -28,8 +28,8 @@ namespace HRAOrganGallery
         public void OnClick(bool show)
         {
             hide = show;
-            Debug.Log(show);
-            Debug.Log(Renderer);
+            // Debug.Log(show);
+            // Debug.Log(Renderer);
             Renderer.material = hide ? PressedMaterial : ReadyMaterial;
         }
     }
