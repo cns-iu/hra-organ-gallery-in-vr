@@ -9,7 +9,7 @@
 ### Added in v2.0
 
 * Added initial cell type populations for heart
-* Added two new organs
+* Added two new organs from HRA v2.4
 * Added updated tissue blocks
 
 ## v1.5.2 - 2025-10-24
