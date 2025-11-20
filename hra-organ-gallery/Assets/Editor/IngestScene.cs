@@ -38,7 +38,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/5. Update Scene/Fetch Assets from HRA API")]
+        [MenuItem("Tools/6. Update Scene/Fetch Assets from HRA API")]
         public static void ShowWindow()
         {
             GetWindow<IngestScene>("Ingest Scene and RefOrgan Scene from HRA API as Scriptable Objects");
@@ -123,7 +123,7 @@ namespace HRAOrganGallery
                     CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
 
                     // Wait for seconds before the next API call
-                    await Task.Delay(10000);
+                    await Task.Delay(30000);
                 }
             }
         }
