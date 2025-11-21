@@ -12,6 +12,7 @@
 * Added two new organs from HRA v2.4
 * Added updated tissue blocks
 * Added new skyboxes with orders of magnitude
+* 3D component for extraction sites in all applicable scenes
 
 ## v1.5.2 - 2025-10-24
 
