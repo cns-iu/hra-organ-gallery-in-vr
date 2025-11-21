@@ -22,7 +22,7 @@ MonoBehaviour:
     unpickable: 1
     wireframe: 0
     _lighting: 0
-    scenegraph: https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-female-left/v1.3/assets/3d-vh-f-kidney-l.glb
+    scenegraph: https://cdn.humanatlas.io/hra-kg--staging/ref-organ/kidney-female-left/v1.3/assets/3d-vh-f-kidney-l.glb
     scenegraphNode: VH_F_left_kidney
     zoomBasedOpacity: 0
     zoomToOnLoad: 0
@@ -57,7 +57,6 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://atlas.kpmp.org/#163-2_TissueBlock1
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
@@ -65,6 +64,7 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -105,6 +105,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://atlas.kpmp.org/#163-6_TissueBlock1
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
@@ -112,7 +113,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -201,6 +201,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://atlas.kpmp.org/#165-13_TissueBlock1
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
@@ -208,7 +209,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -297,13 +297,13 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://doi.org/10.1126/science.abl4896#TSP2_Kidney
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -344,6 +344,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/07b8f3cc48268a291be2a4ec4296e0f0
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001228
@@ -354,7 +355,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -395,9 +395,9 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/088adc477043f3970311122b0365bba8
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -434,10 +434,58 @@ MonoBehaviour:
       id: 
       file: 
     sex: 
+  - jsonLdId: http://purl.org/ccf/1.5/cd2b51e9-f09a-4c16-b9b0-aca500708c95
+    jsonLdType: SpatialSceneNode
+    entityId: https://entity.api.hubmapconsortium.org/entities/0c0c7374f0d1ae32cbc7f5ed208affc9
+    ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
+    - http://purl.obolibrary.org/obo/UBERON_0000362
+    - http://purl.obolibrary.org/obo/UBERON_0001225
+    - http://purl.obolibrary.org/obo/UBERON_0002113
+    - http://purl.obolibrary.org/obo/UBERON_0002189
+    - http://purl.obolibrary.org/obo/UBERON_0004200
+    - http://purl.obolibrary.org/obo/UBERON_0004538
+    representation_of: 
+    reference_organ: 
+    unpickable: 0
+    wireframe: 0
+    _lighting: 0
+    scenegraph: 
+    scenegraphNode: 
+    zoomBasedOpacity: 0
+    zoomToOnLoad: 0
+    color: ff000000ff000000ff000000e5000000
+    opacity: 0
+    transformMatrix:
+    - 0.0018368395
+    - -0.0016411063
+    - -0.00042754048
+    - 0
+    - 0.0008829476
+    - 0.0013082654
+    - -0.0012283507
+    - 0
+    - 0.0005150381
+    - 0.0003757574
+    - 0.00077041687
+    - 0
+    - 0.00499
+    - 0.100535
+    - 0.03429
+    - 1
+    name: 
+    tooltip: 
+    priority: 0
+    rui_rank: 0
+    glbObject:
+      id: 
+      file: 
+    sex: 
   - jsonLdId: http://purl.org/ccf/1.5/ae63de43-3ab8-42c0-a6cd-81ca5de26e81
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/16f984ebb41e334dc6bad00ff32a3083
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001284
@@ -447,7 +495,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -488,6 +535,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/1c8ff05ce68e0a68a2b7b763a6879f25
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001228
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
@@ -496,7 +544,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -582,6 +629,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/2256c64aacd92af7028ffb33e478cf46
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001227
@@ -593,7 +641,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0006517
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -634,6 +681,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/243c742cc28978c406d650984d6eeffd
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001226
@@ -647,7 +695,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0006517
     - http://purl.obolibrary.org/obo/UBERON_0008716
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -919,6 +966,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/4183d2843c53482e94455468c7264de8
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001228
@@ -928,7 +976,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1014,13 +1061,13 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/427d58dbfe9d4b39996c6c335a9b0140
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1198,7 +1245,6 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/51c13b07099ccf9652dd7a8ddd43e20e
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001228
@@ -1209,6 +1255,7 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1298,7 +1345,6 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/583a32f7083d3cee578f73f038cebd5a
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001284
@@ -1308,6 +1354,7 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1527,6 +1574,53 @@ MonoBehaviour:
       id: 
       file: 
     sex: 
+  - jsonLdId: http://purl.org/ccf/1.5/a4743460-ff3b-4071-8611-5d09e5953c56
+    jsonLdType: SpatialSceneNode
+    entityId: https://entity.api.hubmapconsortium.org/entities/7f13ca9a6c0e2559739a8a04828dde6d
+    ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0000362
+    - http://purl.obolibrary.org/obo/UBERON_0001225
+    - http://purl.obolibrary.org/obo/UBERON_0002113
+    - http://purl.obolibrary.org/obo/UBERON_0002189
+    - http://purl.obolibrary.org/obo/UBERON_0004200
+    - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
+    representation_of: 
+    reference_organ: 
+    unpickable: 0
+    wireframe: 0
+    _lighting: 0
+    scenegraph: 
+    scenegraphNode: 
+    zoomBasedOpacity: 0
+    zoomToOnLoad: 0
+    color: ff000000ff000000ff000000e5000000
+    opacity: 0
+    transformMatrix:
+    - 0.00047306737
+    - 0.001527375
+    - -0.001201388
+    - 0
+    - -0.003868334
+    - 0.0026101987
+    - 0.0017952312
+    - 0
+    - 0.00058778527
+    - 0.00037981046
+    - 0.0007143196
+    - 0
+    - 0.012327
+    - 0.091794
+    - 0.03079
+    - 1
+    name: 
+    tooltip: 
+    priority: 0
+    rui_rank: 0
+    glbObject:
+      id: 
+      file: 
+    sex: 
   - jsonLdId: http://purl.org/ccf/0.5/ddbe72b3-09e3-48dc-9a75-e5ed70e12a01
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/82f8ca025a918872d7b3bec389e3b9e7
@@ -1574,12 +1668,12 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/9d5baa31d4a9a6a43d7e3ba07bc3b36c
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1663,16 +1757,66 @@ MonoBehaviour:
       id: 
       file: 
     sex: 
+  - jsonLdId: http://purl.org/ccf/1.5/d73a20e8-035f-4e8c-94e5-3563c669fe80
+    jsonLdType: SpatialSceneNode
+    entityId: https://entity.api.hubmapconsortium.org/entities/a233630b5aca9cddb67b5ad60a7a32bd
+    ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
+    - http://purl.obolibrary.org/obo/UBERON_0000362
+    - http://purl.obolibrary.org/obo/UBERON_0001225
+    - http://purl.obolibrary.org/obo/UBERON_0001284
+    - http://purl.obolibrary.org/obo/UBERON_0002015
+    - http://purl.obolibrary.org/obo/UBERON_0002113
+    - http://purl.obolibrary.org/obo/UBERON_0002189
+    - http://purl.obolibrary.org/obo/UBERON_0004200
+    - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0008716
+    representation_of: 
+    reference_organ: 
+    unpickable: 0
+    wireframe: 0
+    _lighting: 0
+    scenegraph: 
+    scenegraphNode: 
+    zoomBasedOpacity: 0
+    zoomToOnLoad: 0
+    color: ff000000ff000000ff000000e5000000
+    opacity: 0
+    transformMatrix:
+    - 0.0075519173
+    - -0.0032619627
+    - -0.006525193
+    - 0
+    - -0.000018831315
+    - 0.0013327571
+    - -0.00068804354
+    - 0
+    - 0.0006946584
+    - 0.00033770959
+    - 0.00063513935
+    - 0
+    - 0.016838
+    - 0.031464
+    - 0.04279
+    - 1
+    name: 
+    tooltip: 
+    priority: 0
+    rui_rank: 0
+    glbObject:
+      id: 
+      file: 
+    sex: 
   - jsonLdId: http://purl.org/ccf/1.5/8d126897-60f6-433e-a56b-cbe730475742
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/b6293bba61e3956b6546f4e6f47c8c3c
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1764,9 +1908,9 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/c5bd4ae9a43b580f821c5d499953bdec
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1807,16 +1951,16 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/c9186570f7870386e166d989bc24b9fa
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0000362
-    - http://purl.obolibrary.org/obo/UBERON_0001225
-    - http://purl.obolibrary.org/obo/UBERON_0001284
-    - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
     - http://purl.obolibrary.org/obo/UBERON_0013702
+    - http://purl.obolibrary.org/obo/UBERON_0000362
+    - http://purl.obolibrary.org/obo/UBERON_0001225
+    - http://purl.obolibrary.org/obo/UBERON_0001284
+    - http://purl.obolibrary.org/obo/UBERON_0002015
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1857,6 +2001,7 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/ccd3b854d3eb4c13ba07932250ffc8c8
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0000362
     - http://purl.obolibrary.org/obo/UBERON_0001225
     - http://purl.obolibrary.org/obo/UBERON_0001228
@@ -1867,7 +2012,6 @@ MonoBehaviour:
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0008716
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1908,9 +2052,9 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/cebd83c466eec4ec7929a84956b10133
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1951,13 +2095,13 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/db346f684630db7e89c270e49cbca723
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0001284
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004200
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -1998,9 +2142,9 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/dc0f7635a17dfaa243fe384020ced902
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2092,9 +2236,9 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.hubmapconsortium.org/entities/e5f2cb399e7e8885134c1b1a2b6acc9a
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2327,11 +2471,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/33f9ac4f8ea259cc0702b1e05ea133b6
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2372,11 +2516,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/59956d4ebbd2f2badb2468e43218d5b1
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
-    - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2417,11 +2561,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/667f34375b5b10288611038e34ec99ac
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2462,11 +2606,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/7b9e4468e824512e606841b2001cab42
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0002015
-    - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
     - http://purl.obolibrary.org/obo/UBERON_0013702
+    - http://purl.obolibrary.org/obo/UBERON_0002015
+    - http://purl.obolibrary.org/obo/UBERON_0002113
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2597,11 +2741,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/90e30f1a1d1c005ec979759b487e6e56
     ccf_annotations:
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2732,11 +2876,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/c8dc4ddadd7b66745471576b90dd4082
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2777,11 +2921,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/c8e85382f54649123a3fb7c7879c245e
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2822,11 +2966,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/cbd72f9a544620b7708317a7cfd91657
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
@@ -2867,11 +3011,11 @@ MonoBehaviour:
     jsonLdType: SpatialSceneNode
     entityId: https://entity.api.sennetconsortium.org/entities/e80eb120bd58f51785b2035a28a810a8
     ccf_annotations:
-    - http://purl.obolibrary.org/obo/UBERON_0013702
     - http://purl.obolibrary.org/obo/UBERON_0002015
     - http://purl.obolibrary.org/obo/UBERON_0002113
     - http://purl.obolibrary.org/obo/UBERON_0002189
     - http://purl.obolibrary.org/obo/UBERON_0004538
+    - http://purl.obolibrary.org/obo/UBERON_0013702
     representation_of: 
     reference_organ: 
     unpickable: 0
