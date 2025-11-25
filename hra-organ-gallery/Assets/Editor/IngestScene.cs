@@ -19,7 +19,7 @@ namespace HRAOrganGallery
     public class IngestScene : EditorWindow
     {
         [Header("General")]
-        private static string saveLocation = "Assets/ScriptableObjects";
+        private static string saveLocation = "Assets/ScriptableObjects/Scene";
 
         [Header("HRA API/scene")]
         private static string endpointApiScene = "https://apps.humanatlas.io/api--staging/v1/scene";

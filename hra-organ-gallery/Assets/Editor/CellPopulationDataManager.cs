@@ -15,14 +15,14 @@ public class CellPopulationDataManager : EditorWindow
     private string asDownloadUrl = "https://grlc.io/api-git/hubmapconsortium/ccf-grlc/subdir/hra-pop//cell_types_in_anatomical_structurescts_per_as.csv";
     private string asCsvSavePath = "Assets/Resources/as-ct-hra-pop.csv";
     private string asCsvPath = "Assets/Resources/as-ct-hra-pop.csv";
-    private string asSoPath = "Assets/ScriptableObjects";
+    private string asSoPath = "Assets/ScriptableObjects/ASpop";
     private string asSoName = "AsCellSummaries";
 
     // Extraction Site URLs and Paths
     private string esDownloadUrl = "https://grlc.io/api-git/hubmapconsortium/ccf-grlc/subdir/hra-pop//cell-types-per-extraction-site.csv";
     private string esCsvSavePath = "Assets/Resources/es-ct-hra-pop.csv";
     private string esCsvPath = "Assets/Resources/es-ct-hra-pop.csv";
-    private string esSoPath = "Assets/ScriptableObjects";
+    private string esSoPath = "Assets/ScriptableObjects/ESpop";
     private string esSoName = "EsCellSummaries";
 
     private Vector2 scrollPosition;
