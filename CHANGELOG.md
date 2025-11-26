@@ -10,7 +10,7 @@
 
 * Added initial cell type populations for heart
 * Added new skyboxes with orders of magnitude
-* Added 3D component for extraction sites in all applicable scenes
+* Added 3D component for showing extraction sites inside 3D reference organs in all applicable scenes
 * Added two new organs from HRA v2.4
 * Added updated tissue blocks
 
