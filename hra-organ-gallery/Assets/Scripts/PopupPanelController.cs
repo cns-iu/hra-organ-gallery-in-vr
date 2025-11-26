@@ -15,56 +15,67 @@ namespace HRAOrganGallery
         public TMP_Text sphericityValue;     // Text_SphericityValue
 
         private CellDataRepository dataRepo;
+        private const string NoCellText = "No Cell Selected";
 
         private void Awake()
         {
             dataRepo = FindAnyObjectByType<CellDataRepository>();
 
-            if (panelObject == null)
-            {
-                // try auto-find a child named "Panel"
-                var panel = transform.Find("Panel");
-                if (panel != null) panelObject = panel.gameObject;
-            }
-
-            if (dataRepo == null)
-                Debug.LogError("[PopupPanelController] No CellDataRepository found in scene.");
-
-            if (panelObject == null)
-                Debug.LogError("[PopupPanelController] panelObject is NOT assigned!");
-
-            Hide();   // start hidden
+            ResetTextsToNone();
         }
+
+        // ---------- Public API ----------
 
         public void Show(int cellId)
         {
-            if (dataRepo == null || panelObject == null)
+            if (dataRepo == null)
+            {
+                Debug.LogWarning("[PopupPanelController] No CellDataRepository in scene.");
                 return;
+            }
 
-            Debug.Log($"PopupPanelController.Show({cellId})");
+            // Look up values for this id
+            float px  = dataRepo.GetValue(dataRepo.XPositionData, cellId);
+            float py  = dataRepo.GetValue(dataRepo.YPositionData, cellId);
+            float pz  = dataRepo.GetValue(dataRepo.ZPositionData, cellId);
 
-            // Look up values
-            float px = dataRepo.GetValue(dataRepo.XPositionData, cellId);
-            float py = dataRepo.GetValue(dataRepo.YPositionData, cellId);
-            float pz = dataRepo.GetValue(dataRepo.ZPositionData, cellId);
+            float vol = dataRepo.GetValue(dataRepo.VolumeData,       cellId);
+            float min = dataRepo.GetValue(dataRepo.MinIntensityData, cellId);
+            float sph = dataRepo.GetValue(dataRepo.SphericityData,   cellId);
 
-            float vol   = dataRepo.GetValue(dataRepo.VolumeData,       cellId);
-            float minI  = dataRepo.GetValue(dataRepo.MinIntensityData, cellId);
-            float sph   = dataRepo.GetValue(dataRepo.SphericityData,   cellId);
+            // Position
+            if (positionValue != null)
+            {
+                if (float.IsNaN(px) || float.IsNaN(py) || float.IsNaN(pz))
+                    positionValue.text = NoCellText;
+                else
+                    positionValue.text = $"({px:F2}, {py:F2}, {pz:F2})";
+            }
 
-            // Write to UI (null-checks so it’s flexible)
-            if (positionValue     != null) positionValue.text     = $"({px:F2}, {py:F2}, {pz:F2})";
-            if (volumeValue       != null) volumeValue.text       = vol.ToString("F2");
-            if (minIntensityValue != null) minIntensityValue.text = minI.ToString("F2");
-            if (sphericityValue   != null) sphericityValue.text   = sph.ToString("F2");
+            // Other stats
+            if (volumeValue != null)
+                volumeValue.text = float.IsNaN(vol) ? NoCellText : vol.ToString("F2");
 
-            panelObject.SetActive(true);
+            if (minIntensityValue != null)
+                minIntensityValue.text = float.IsNaN(min) ? NoCellText : min.ToString("F2");
+
+            if (sphericityValue != null)
+                sphericityValue.text = float.IsNaN(sph) ? NoCellText : sph.ToString("F2");
         }
 
         public void Hide()
         {
-            if (panelObject != null)
-                panelObject.SetActive(false);
+            ResetTextsToNone();
+        }
+
+        // ---------- Helpers ----------
+
+        private void ResetTextsToNone()
+        {
+            if (positionValue     != null) positionValue.text     = NoCellText;
+            if (minIntensityValue != null) minIntensityValue.text = NoCellText;
+            if (volumeValue       != null) volumeValue.text       = NoCellText;
+            if (sphericityValue   != null) sphericityValue.text   = NoCellText;
         }
     }
 }
