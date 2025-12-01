@@ -64,7 +64,7 @@ public class Generate3DCells : EditorWindow
 
     [
         MenuItem(
-            "Tools/2. Visualize hra-pop Data/1. Call HRA 3D Cell Generation API")
+            "Tools/1. Visualize hra-pop Data/2. Call HRA 3D Cell Generation API")
     ]
     public static void ShowWindow()
     {

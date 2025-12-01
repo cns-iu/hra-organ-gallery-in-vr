@@ -22,7 +22,7 @@ public class ReadColorScheme : EditorWindow
         description =
             "Provide a path to a TXT or CSV file with hex codes to read it in a ScriptableObject.";
 
-    [MenuItem("Tools/3. Organize Visualization/ReadColorScheme")]
+    [MenuItem("Tools/2. Organize Visualization/ReadColorScheme")]
     public static void ShowWindow()
     {
         GetWindow<ReadColorScheme>("Read Color Scheme");

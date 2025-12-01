@@ -4,6 +4,18 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.0 - 2025-12-15
+
+### Added in v2.0
+
+* Added initial cell type populations for heart (2D and 3D)
+* Implemented new work table metaphor with numerical scale
+* Added new skyboxes with orders of magnitude
+* Added 3D component for showing extraction sites inside relevant 3D reference organs in all applicable scenes
+* Replaced grip button with trigger as binding for `select` action
+* Added two new organs from HRA v2.4
+* Added updated tissue blocks as of December 2025
+
 ## v1.5.2 - 2025-10-24
 
 ### Added in v1.5.2

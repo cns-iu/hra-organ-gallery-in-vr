@@ -274,4 +274,26 @@ namespace Assets.Scripts.Shared
             return frequencySO;
         }
     }
+
+    public static class ScriptableObjectLoader
+    {
+        public static List<T> LoadAll<T>(string folderPath) where T : ScriptableObject
+        {
+            List<T> results = new();
+
+            // Search for assets of type T inside the folder
+            string[] guids = AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { folderPath });
+
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+
+                T asset = AssetDatabase.LoadAssetAtPath<T>(path);
+                if (asset != null)
+                    results.Add(asset);
+            }
+
+            return results;
+        }
+    }
 }

@@ -19,7 +19,7 @@ namespace HRAOrganGallery
     public class IngestScene : EditorWindow
     {
         [Header("General")]
-        private static string saveLocation = "Assets/ScriptableObjects";
+        private static string saveLocation = "Assets/ScriptableObjects/Scene";
 
         [Header("HRA API/scene")]
         private static string endpointApiScene = "https://apps.humanatlas.io/api--staging/v1/scene";
@@ -123,7 +123,7 @@ namespace HRAOrganGallery
                     CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
 
                     // Wait for seconds before the next API call
-                    await Task.Delay(10000);
+                    await Task.Delay(30000);
                 }
             }
         }

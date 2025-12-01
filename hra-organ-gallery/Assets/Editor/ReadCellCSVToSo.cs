@@ -39,7 +39,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/2. Visualize hra-pop Data/2. IngestCellPositions")]
+        [MenuItem("Tools/1. Visualize hra-pop Data/3. IngestCellPositions")]
         public static void ShowWindow()
         {
             GetWindow

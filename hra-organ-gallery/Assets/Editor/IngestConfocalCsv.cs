@@ -22,7 +22,7 @@ namespace HRAOrganGallery
             description =
                 "Ingest a list of cells with columns for different biomarkers.";
 
-        [MenuItem("Tools/5. Ingest Confocal CSV")]
+        [MenuItem("Tools/4. Ingest Confocal CSV")]
         private static void ShowWindow()
         {
             //set up window
