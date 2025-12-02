@@ -13,7 +13,7 @@ namespace HRAOrganGallery
             base.Awake();
             myId = GetComponent<CellId>();
             if (myId == null)
-                myId = gameObject.AddComponent<CellId>(); // ensure socket has an ID
+                myId = gameObject.AddComponent<CellId>(); // ensure socket has an ID  
         }
 
         private bool Matches(IXRInteractable interactable)
