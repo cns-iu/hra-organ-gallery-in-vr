@@ -24,6 +24,7 @@ namespace HRAOrganGallery
         [SerializeField] private GameObject tissueBlockPrefab;
         // Example path inside your project
         [SerializeField] private string pathToTissueBlockPrefab = "Assets/Prefabs/pre_TissueBlock.prefab";
+        [SerializeField] private List<Transform> tissueBlocksList = new List<Transform>();
 
 
         [MenuItem("Tools/7. Add RUI in Context")]
@@ -119,7 +120,13 @@ namespace HRAOrganGallery
             {
                 AddMaterialToOrgan();
                 CreateExtractionSites();
+                AddMaterialToTissueBlocks();
             }
+        }
+
+        private void AddMaterialToTissueBlocks()
+        {
+
         }
 
         private void AddMaterialToOrgan()
@@ -135,50 +142,46 @@ namespace HRAOrganGallery
                 }
 
             });
-
-
         }
-
-        // private void
 
         private void CreateExtractionSites()
         {
             List<SONodeArrayFromAPI> assets = ScriptableObjectLoader.LoadAll<SONodeArrayFromAPI>("Assets/ScriptableObjects/Scene");
+            List<Node> matchingNodes = new List<Node>();
 
             foreach (var asset in assets)
             {
-                // Check if ANY node's entityId exists in extractionSiteIrisToShow
-                bool match = asset.nodes.Any(node =>
-                    extractionSiteIrisToShow.Contains(node.entityId));
 
-                if (match)
+                matchingNodes = asset.nodes.Where(node =>
+                    extractionSiteIrisToShow.Contains(node.entityId)).ToList();
+
+            }
+            if (matchingNodes.Count > 0)
+            {
+                matchingNodes.ForEach(node =>
                 {
-                    Debug.Log($"Match found in asset: {asset.name}");
-                }
+                    Utils.CreateTissueBlocks(
+                        new NodeArray { nodes = new Node[] { node } },
+                        organOriginal,
+                        tissueBlockPrefab,
+                        tissueBlocksList);
+                    // Matrix4x4 nodeMatrix = MatrixExtensions.BuildMatrix(node.transformMatrix);
+                    // Vector3 position = Utils.ReflectZ().MultiplyPoint3x4(nodeMatrix.GetPosition());
+                    // GameObject tissueBlock = PrefabUtility.InstantiatePrefab(tissueBlockPrefab) as GameObject;
+                    // tissueBlock.transform.position = position;
+                    // tissueBlock.transform.SetParent(targetTransform);
+                    // tissueBlocksList.Add(tissueBlock.transform);
+                });
+            
+            }
+            else
+            {
+
             }
 
         }
 
-        // private void CreateMaterialLoadButton(string label, ref Material materialField, string assetPath)
-        // {
-        //     EditorGUILayout.BeginHorizontal();
-        //     materialField = (Material)EditorGUILayout.ObjectField(label, materialField, typeof(Material), false);
-
-        //     if (GUILayout.Button("Load Material"))
-        //     {
-        //         materialField = AssetDatabase.LoadAssetAtPath<Material>(assetPath);
-
-        //         if (materialField != null)
-        //             Debug.Log("Loaded material: " + materialField.name);
-        //         else
-        //             Debug.LogWarning("Could not find material at: " + assetPath);
-        //     }
-
-        //     EditorGUILayout.EndHorizontal();
-        // }
-
-        private void CreateAssetLoadButton<T>(string label, ref T field, string assetPath)
-    where T : UnityEngine.Object
+        private void CreateAssetLoadButton<T>(string label, ref T field, string assetPath) where T : UnityEngine.Object
         {
             EditorGUILayout.BeginHorizontal();
 
