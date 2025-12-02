@@ -273,7 +273,7 @@ namespace HRAOrganGallery
             TissueBlocks.Clear();
 
             //create new tissue blocks and capture them in a list
-            TissueBlocks= Utils.CreateTissueBlocks(nodeArray, organ, pre_TissueBlock, TissueBlocks);
+            TissueBlocks= Utils.CreateTissueBlocks(nodeArray, organ, pre_TissueBlock);
         }
     }
 }

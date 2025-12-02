@@ -301,7 +301,7 @@ namespace Assets.Scripts.Shared
         /// <param name="tissueBlockPrefab"></param>
         /// <param name="tissueBlocks"></param>
         /// <returns>A list of the newly created tissue blocks</returns>
-        public static List<Transform> CreateTissueBlocks(NodeArray nodeArray, Transform organ, GameObject tissueBlockPrefab, List<Transform> tissueBlocks)
+        public static List<Transform> CreateTissueBlocks(NodeArray nodeArray, Transform organ, GameObject tissueBlockPrefab)
         {
             List<Transform> createdBlocks = new List<Transform>();
 

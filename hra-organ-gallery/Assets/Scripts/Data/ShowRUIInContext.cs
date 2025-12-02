@@ -160,11 +160,12 @@ namespace HRAOrganGallery
             {
                 matchingNodes.ForEach(node =>
                 {
+                    tissueBlocksList =
                     Utils.CreateTissueBlocks(
                         new NodeArray { nodes = new Node[] { node } },
                         organOriginal,
-                        tissueBlockPrefab,
-                        tissueBlocksList);
+                        tissueBlockPrefab
+                        );
                     // Matrix4x4 nodeMatrix = MatrixExtensions.BuildMatrix(node.transformMatrix);
                     // Vector3 position = Utils.ReflectZ().MultiplyPoint3x4(nodeMatrix.GetPosition());
                     // GameObject tissueBlock = PrefabUtility.InstantiatePrefab(tissueBlockPrefab) as GameObject;
@@ -172,7 +173,7 @@ namespace HRAOrganGallery
                     // tissueBlock.transform.SetParent(targetTransform);
                     // tissueBlocksList.Add(tissueBlock.transform);
                 });
-            
+
             }
             else
             {
