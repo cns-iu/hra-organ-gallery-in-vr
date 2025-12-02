@@ -124,18 +124,22 @@ namespace HRAOrganGallery
 
         private void AddMaterialToOrgan()
         {
-            List<Transform> leaves = new List<Transform>();
-            Utils.FindLeaves(organOriginal, leaves);
+            List<Transform> flattened = new List<Transform>();
+            Utils.GetAllChildren(organOriginal, flattened);
 
-            leaves.ForEach(l =>
+            flattened.ForEach(t =>
             {
-                if (l.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
                 {
                     meshRenderer.material = ghostMaterial;
                 }
 
             });
+
+
         }
+
+        // private void
 
         private void CreateExtractionSites()
         {

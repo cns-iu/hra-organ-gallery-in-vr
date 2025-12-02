@@ -45,6 +45,20 @@ namespace Assets.Scripts.Shared
         }
 
         /// <summary>
+        /// A method to get all children of a transform recursively
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="list"></param>
+        public static void GetAllChildren(Transform parent, List<Transform> list)
+        {
+            foreach (Transform child in parent)
+            {
+                list.Add(child);
+                GetAllChildren(child, list); // recurse
+            }
+        }
+
+        /// <summary>
         /// A static method to reflect a transform matrix along the z-axis
         /// </summary>
         /// <returns>A reflected Matrix4v4</returns>
