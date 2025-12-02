@@ -8,6 +8,10 @@ namespace HRAOrganGallery
 {
     public class ShowRuiInContext : EditorWindow
     {
+        [Header("Scene Settings")]
+        [SerializeField] private SONodeArrayFromAPI sceneAsset;
+        [SerializeField] private string pathToSceneAsset = "Assets/ScriptableObjects/Scene/sceneAsset.asset";
+
         [Header("Organ Settings")]
         [SerializeField] private Transform organOriginal;
         [SerializeField] private Transform targetTransform;
@@ -15,7 +19,7 @@ namespace HRAOrganGallery
         [SerializeField] private Material tissueBlockMaterial;
         [SerializeField] private SONodeArrayFromAPI organNodeArrayAsset;
         [SerializeField] private string pathToGhostMaterial = "Assets/Materials/Organs/mat_OrganGhost.mat";
-        [SerializeField] private string pathToTissueBlockMaterial = "Assets/Materials/Organs/mat_OrganGhost.mat";
+        [SerializeField] private string pathToTissueBlockMaterial = "Assets/Materials/Organs/mat_TissueBlockLowerLevels.mat";
 
 
         [Header("Tissue Block Settings")]
@@ -44,7 +48,14 @@ namespace HRAOrganGallery
 
             EditorGUILayout.Space();
 
-            GUILayout.Label("2. Set up organ", EditorStyles.boldLabel);
+            // scene asset
+            EditorGUILayout.BeginHorizontal();
+            CreateAssetLoadButton("Load Scene Asset", ref sceneAsset, pathToSceneAsset);
+
+            // tissue block prefab
+            EditorGUILayout.EndHorizontal();
+
+            GUILayout.Label("3. Set up organ", EditorStyles.boldLabel);
 
             organOriginal = (Transform)EditorGUILayout.ObjectField("Original Transform for Organ", organOriginal, typeof(Transform), true);
             targetTransform = (Transform)EditorGUILayout.ObjectField("Target Transform for Organ", targetTransform, typeof(Transform), true);
@@ -58,7 +69,7 @@ namespace HRAOrganGallery
 
             EditorGUILayout.Space();
 
-            GUILayout.Label("3. Set up extraction site(s)", EditorStyles.boldLabel);
+            GUILayout.Label("4. Set up extraction site(s)", EditorStyles.boldLabel);
 
             // Draw each string with a remove button
             for (int i = 0; i < extractionSiteIrisToShow.Count; i++)
@@ -113,7 +124,7 @@ namespace HRAOrganGallery
 
             EditorGUILayout.Space();
 
-            GUILayout.Label("4. Finalize", EditorStyles.boldLabel);
+            GUILayout.Label("5. Finalize", EditorStyles.boldLabel);
 
 
             if (GUILayout.Button("Fetch organ and add extraction sites"))
@@ -126,7 +137,14 @@ namespace HRAOrganGallery
 
         private void AddMaterialToTissueBlocks()
         {
+            tissueBlocksList.ForEach(t =>
+            {
+                if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                {
+                    meshRenderer.material = tissueBlockMaterial;
+                }
 
+            });
         }
 
         private void AddMaterialToOrgan()
@@ -163,6 +181,7 @@ namespace HRAOrganGallery
                     tissueBlocksList =
                     Utils.CreateTissueBlocks(
                         new NodeArray { nodes = new Node[] { node } },
+                        sceneAsset,
                         organOriginal,
                         tissueBlockPrefab
                         );

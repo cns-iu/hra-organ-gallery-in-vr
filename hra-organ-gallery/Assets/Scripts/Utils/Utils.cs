@@ -301,7 +301,7 @@ namespace Assets.Scripts.Shared
         /// <param name="tissueBlockPrefab"></param>
         /// <param name="tissueBlocks"></param>
         /// <returns>A list of the newly created tissue blocks</returns>
-        public static List<Transform> CreateTissueBlocks(NodeArray nodeArray, Transform organ, GameObject tissueBlockPrefab)
+        public static List<Transform> CreateTissueBlocks(NodeArray nodeArray, SONodeArrayFromAPI sceneAsset, Transform organ, GameObject tissueBlockPrefab)
         {
             List<Transform> createdBlocks = new List<Transform>();
 
@@ -320,7 +320,7 @@ namespace Assets.Scripts.Shared
                 block.transform.localScale = reflected.lossyScale * 2f;
 
                 //apply transformMatrix from scene asset
-                Matrix4x4 adjusted = ReflectZ() * MatrixExtensions.BuildMatrix(SceneSetup.Instance.sceneAsset.nodes.ToList().Where(
+                Matrix4x4 adjusted = ReflectZ() * MatrixExtensions.BuildMatrix(sceneAsset.nodes.ToList().Where(
                         n => n.entityId == current.entityId
                     ).First().transformMatrix);
 
