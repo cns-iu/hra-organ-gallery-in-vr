@@ -11,6 +11,8 @@ namespace HRAOrganGallery
         [Header("Scene Settings")]
         [SerializeField] private SONodeArrayFromAPI sceneAsset;
         [SerializeField] private string pathToSceneAsset = "Assets/ScriptableObjects/Scene/sceneAsset.asset";
+        [SerializeField] private SONodeArrayFromAPI hiResOrganAsset;
+        [SerializeField] private NodeArray _highResOrganNodeArray;
 
         [Header("Organ Settings")]
         [SerializeField] private Transform organOriginal;
@@ -51,6 +53,16 @@ namespace HRAOrganGallery
             // scene asset
             EditorGUILayout.BeginHorizontal();
             CreateAssetLoadButton("Load Scene Asset", ref sceneAsset, pathToSceneAsset);
+
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.Space();
+
+            // hi-res organ asset
+            EditorGUILayout.BeginHorizontal();
+
+            hiResOrganAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Hi-Res Organ Asset", hiResOrganAsset, typeof(SONodeArrayFromAPI), false);
+
 
             // tissue block prefab
             EditorGUILayout.EndHorizontal();
@@ -129,16 +141,82 @@ namespace HRAOrganGallery
 
             if (GUILayout.Button("Fetch organ and add extraction sites"))
             {
-                AddMaterialToOrgan();
-                CreateExtractionSites();
-                PlaceOrgan();
+                // AddMaterialToOrgan();
+                // // hiResOrganAsset = GetAssetsForPlacement();
+                // // CreateExtractionSites(hiResOrganAsset);
+                // SetUpTissueBlocksInPickedOrgan(_highResOrganNodeArray, organOriginal);
+                // PlaceOrgan();
+                // AddMaterialToTissueBlocks();
+
+
+                PlaceOrgan();                     // 1. move organ
+                AddMaterialToOrgan();             // 2. (optional)
+                SetUpTissueBlocksInPickedOrgan(
+                    _highResOrganNodeArray,
+                    organOriginal
+                );                                // 3. create tissue blocks (now correct)
                 AddMaterialToTissueBlocks();
             }
         }
 
+        // private SONodeArrayFromAPI GetAssetsForPlacement()
+        // {
+        //     SONodeArrayFromAPI result;
+
+        //     // hiResOrganAsset.nodes[0] = sceneAsset.nodes.Where(
+        //     //     node =>
+        //     //      extractionSiteIrisToShow.Contains(node.entityId)).First();
+
+        //     result = ListHighResOrganNodeArrayAssets.Where(
+        //  a =>
+        //      {
+        //          if (a == null || a.nodes == null || a.nodes.Length == 0)
+        //          {
+        //              Debug.LogWarning("SONodeArrayFromAPI or nodes list is null or empty.");
+        //              return false;
+        //          }
+
+        //          string nodeOrgan = a.nodes[0].representation_of?.Trim().ToLower();
+        //          string nodeSex = a.nodes[0].sex?.Trim().ToLower();
+        //          string targetOrgan = _requestedOrgan?.Trim().ToLower();
+        //          string targetSex = _requestedSex.ToString()?.Trim().ToLower();
+
+        //          return nodeOrgan == targetOrgan && nodeSex == targetSex;
+        //      }
+        //  ).First();
+
+        //     return result;
+        // }
+
+        private void SetUpTissueBlocksInPickedOrgan(NodeArray nodeArray, Transform organ)
+        {
+            //clear TissueBlocks
+            tissueBlocksList.Clear();
+
+            //copy nodes from asset to NodeArrau
+            _highResOrganNodeArray.nodes = hiResOrganAsset.nodes;
+
+            //keep only the desired extraction sites
+            nodeArray.nodes = nodeArray.nodes.Where(node =>
+                extractionSiteIrisToShow.Contains(node.entityId)).ToArray();
+
+            nodeArray.nodes.ToList().ForEach(n =>
+            {
+                Debug.Log($"Node included for tissue block creation: {n.entityId}");
+            });
+
+            //create new tissue blocks and capture them in a list
+            tissueBlocksList = Utils.CreateTissueBlocks(nodeArray, sceneAsset, organ, tissueBlockPrefab);
+        }
+
         private void PlaceOrgan()
-		{
+        {
             organOriginal.transform.position = targetTransform.position;
+            organOriginal.rotation = Quaternion.identity;   // if OrganCaller uses neutral rotation
+            organOriginal.localScale = new Vector3(-1f, 1f, -1f);
+            organOriginal.parent = null;                    // or match _grabber parent if needed
+
+
         }
 
         private void AddMaterialToTissueBlocks()
@@ -168,18 +246,14 @@ namespace HRAOrganGallery
             });
         }
 
-        private void CreateExtractionSites()
+        private void CreateExtractionSites(SONodeArrayFromAPI hiResAsset)
         {
-            List<SONodeArrayFromAPI> assets = ScriptableObjectLoader.LoadAll<SONodeArrayFromAPI>("Assets/ScriptableObjects/Scene");
             List<Node> matchingNodes = new List<Node>();
 
-            foreach (var asset in assets)
-            {
+            matchingNodes = hiResAsset.nodes.Where(node =>
+                extractionSiteIrisToShow.Contains(node.entityId)).ToList();
 
-                matchingNodes = asset.nodes.Where(node =>
-                    extractionSiteIrisToShow.Contains(node.entityId)).ToList();
 
-            }
             if (matchingNodes.Count > 0)
             {
                 matchingNodes.ForEach(node =>
