@@ -131,8 +131,14 @@ namespace HRAOrganGallery
             {
                 AddMaterialToOrgan();
                 CreateExtractionSites();
+                PlaceOrgan();
                 AddMaterialToTissueBlocks();
             }
+        }
+
+        private void PlaceOrgan()
+		{
+            organOriginal.transform.position = targetTransform.position;
         }
 
         private void AddMaterialToTissueBlocks()
@@ -191,6 +197,8 @@ namespace HRAOrganGallery
                     // tissueBlock.transform.position = position;
                     // tissueBlock.transform.SetParent(targetTransform);
                     // tissueBlocksList.Add(tissueBlock.transform);
+
+                    Debug.Log($"Created tissue block with entity ID: {node.entityId}.");
                 });
 
             }
