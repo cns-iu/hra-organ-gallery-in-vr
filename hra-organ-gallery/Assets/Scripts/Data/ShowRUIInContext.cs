@@ -25,7 +25,7 @@ namespace HRAOrganGallery
 
 
         [Header("Tissue Block Settings")]
-        [SerializeField] private List<string> extractionSiteIrisToShow = new();
+        [SerializeField] private List<string> extractionSiteIrisToShow = new(); //example https://entity.api.hubmapconsortium.org/entities/b8ee0a5027728fe5f5c70478e3d5aa95"
         [SerializeField] private string newIri = "";
         [SerializeField] private GameObject tissueBlockPrefab;
         // Example path inside your project
@@ -149,13 +149,15 @@ namespace HRAOrganGallery
                 // AddMaterialToTissueBlocks();
 
 
-                PlaceOrgan();                     // 1. move organ
+
                 AddMaterialToOrgan();             // 2. (optional)
+                MatchOrganCallerTransform();
                 SetUpTissueBlocksInPickedOrgan(
                     _highResOrganNodeArray,
                     organOriginal
                 );                                // 3. create tissue blocks (now correct)
                 AddMaterialToTissueBlocks();
+                // PlaceOrgan();                     // 1. move organ
             }
         }
 
@@ -190,23 +192,25 @@ namespace HRAOrganGallery
 
         private void SetUpTissueBlocksInPickedOrgan(NodeArray nodeArray, Transform organ)
         {
+
+            NodeArray useNodes = new NodeArray();
             //clear TissueBlocks
             tissueBlocksList.Clear();
 
-            //copy nodes from asset to NodeArrau
-            _highResOrganNodeArray.nodes = hiResOrganAsset.nodes;
+            //copy nodes from asset to NodeArray
+            useNodes.nodes = hiResOrganAsset.nodes;
 
             //keep only the desired extraction sites
-            nodeArray.nodes = nodeArray.nodes.Where(node =>
+            useNodes.nodes = useNodes.nodes.Where(node =>
                 extractionSiteIrisToShow.Contains(node.entityId)).ToArray();
 
-            nodeArray.nodes.ToList().ForEach(n =>
+            useNodes.nodes.ToList().ForEach(n =>
             {
                 Debug.Log($"Node included for tissue block creation: {n.entityId}");
             });
 
             //create new tissue blocks and capture them in a list
-            tissueBlocksList = Utils.CreateTissueBlocks(nodeArray, sceneAsset, organ, tissueBlockPrefab);
+            tissueBlocksList = Utils.CreateTissueBlocks(useNodes, sceneAsset, organ, tissueBlockPrefab);
         }
 
         private void PlaceOrgan()
@@ -245,6 +249,14 @@ namespace HRAOrganGallery
 
             });
         }
+
+        private void MatchOrganCallerTransform()
+        {
+            organOriginal.position = targetTransform.position;               // simulates _platform
+            organOriginal.rotation = Quaternion.identity;                    // same as OrganCaller
+            organOriginal.localScale = new Vector3(-1f, 1f, -1f);            // same mirror
+        }
+
 
         private void CreateExtractionSites(SONodeArrayFromAPI hiResAsset)
         {
