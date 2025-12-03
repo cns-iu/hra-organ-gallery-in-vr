@@ -142,15 +142,7 @@ namespace HRAOrganGallery
 
             if (GUILayout.Button("Fetch organ and add extraction sites"))
             {
-                // AddMaterialToOrgan();
-                // // hiResOrganAsset = GetAssetsForPlacement();
-                // // CreateExtractionSites(hiResOrganAsset);
-                // SetUpTissueBlocksInPickedOrgan(_highResOrganNodeArray, organOriginal);
-                // PlaceOrgan();
-                // AddMaterialToTissueBlocks();
-
-
-                FindCorrectNode();   
+                Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
                 AddMaterialToOrgan();             // 2. (optional)
                 // MatchOrganCallerTransform();
                 SetUpTissueBlocksInPickedOrgan(
@@ -158,38 +150,11 @@ namespace HRAOrganGallery
                     organOriginal
                 );                                // 3. create tissue blocks (now correct)
                 AddMaterialToTissueBlocks();
-                                  // 1. move organ
+
+                organOriginal.SetPositionAndRotation(targetTransform.position, targetTransform.rotation); // parent to platform
+                organOriginal.parent = targetTransform;
             }
         }
-
-        // private SONodeArrayFromAPI GetAssetsForPlacement()
-        // {
-        //     SONodeArrayFromAPI result;
-
-        //     // hiResOrganAsset.nodes[0] = sceneAsset.nodes.Where(
-        //     //     node =>
-        //     //      extractionSiteIrisToShow.Contains(node.entityId)).First();
-
-        //     result = ListHighResOrganNodeArrayAssets.Where(
-        //  a =>
-        //      {
-        //          if (a == null || a.nodes == null || a.nodes.Length == 0)
-        //          {
-        //              Debug.LogWarning("SONodeArrayFromAPI or nodes list is null or empty.");
-        //              return false;
-        //          }
-
-        //          string nodeOrgan = a.nodes[0].representation_of?.Trim().ToLower();
-        //          string nodeSex = a.nodes[0].sex?.Trim().ToLower();
-        //          string targetOrgan = _requestedOrgan?.Trim().ToLower();
-        //          string targetSex = _requestedSex.ToString()?.Trim().ToLower();
-
-        //          return nodeOrgan == targetOrgan && nodeSex == targetSex;
-        //      }
-        //  ).First();
-
-        //     return result;
-        // }
 
         private void SetUpTissueBlocksInPickedOrgan(NodeArray nodeArray, Transform organ)
         {
@@ -214,8 +179,8 @@ namespace HRAOrganGallery
             tissueBlocksList = Utils.CreateTissueBlocks(useNodes, sceneAsset, organ, tissueBlockPrefab);
         }
 
-        private void FindCorrectNode()
-		{
+        private Node FindCorrectNode()
+        {
             Node node = new Node();
 
             try
@@ -236,23 +201,23 @@ namespace HRAOrganGallery
                 Debug.Log($"could not find data for {organOriginal}");
             }
             Debug.Log($"Found node for {node.scenegraphNode}.");
+
+            return node;
             //place organ by transform matrix from Node
-            PlaceOrgan(organOriginal.gameObject, node);
+
         }
 
-        private void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
-        {
-            Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
-            organ.transform.position = reflected.GetPosition();
-            organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
-            organ.transform.localScale = new Vector3(
-                reflected.lossyScale.x,
-                reflected.lossyScale.y,
-                -reflected.lossyScale.z
-            );
-
-            // organ.GetComponent<OrganData>().DefaultPosition = organ.transform.position;
-        }
+        // private void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
+        // {
+        //     Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
+        //     organ.transform.position = reflected.GetPosition();
+        //     organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
+        //     organ.transform.localScale = new Vector3(
+        //         reflected.lossyScale.x,
+        //         reflected.lossyScale.y,
+        //         -reflected.lossyScale.z
+        //     );
+        // }
 
         private void AddMaterialToTissueBlocks()
         {
