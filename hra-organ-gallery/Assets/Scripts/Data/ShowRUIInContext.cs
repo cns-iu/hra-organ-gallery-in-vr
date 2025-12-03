@@ -68,7 +68,7 @@ namespace HRAOrganGallery
             // tissue block prefab
             EditorGUILayout.EndHorizontal();
 
-            GUILayout.Label("3. Set up organ", EditorStyles.boldLabel);
+            GUILayout.Label("2. Set up organ", EditorStyles.boldLabel);
 
             organOriginal = (Transform)EditorGUILayout.ObjectField("Original Transform for Organ", organOriginal, typeof(Transform), true);
             targetTransform = (Transform)EditorGUILayout.ObjectField("Target Transform for Organ", targetTransform, typeof(Transform), true);
@@ -82,7 +82,7 @@ namespace HRAOrganGallery
 
             EditorGUILayout.Space();
 
-            GUILayout.Label("4. Set up extraction site(s)", EditorStyles.boldLabel);
+            GUILayout.Label("3. Set up extraction site(s)", EditorStyles.boldLabel);
 
             // Draw each string with a remove button
             for (int i = 0; i < extractionSiteIrisToShow.Count; i++)
@@ -137,31 +137,53 @@ namespace HRAOrganGallery
 
             EditorGUILayout.Space();
 
-            GUILayout.Label("5. Finalize", EditorStyles.boldLabel);
+            GUILayout.Label("4. Run", EditorStyles.boldLabel);
 
 
             if (GUILayout.Button("Fetch organ and add extraction sites"))
             {
                 Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
-                AddMaterialToOrgan();             // 2. (optional)
-                // MatchOrganCallerTransform();
+
+                AddMaterialToOrgan();
+
                 SetUpTissueBlocksInPickedOrgan(
                     _highResOrganNodeArray,
                     organOriginal
-                );                                // 3. create tissue blocks (now correct)
+                );
+
                 AddMaterialToTissueBlocks();
 
-                organOriginal.SetPositionAndRotation(targetTransform.position, targetTransform.rotation); // parent to platform
-                organOriginal.parent = targetTransform;
+                SetParent();
             }
+        }
+
+        private void SetParent()
+        {
+            organOriginal.SetPositionAndRotation(targetTransform.position, targetTransform.rotation); // parent to platform
+            organOriginal.parent = targetTransform;
         }
 
         private void SetUpTissueBlocksInPickedOrgan(NodeArray nodeArray, Transform organ)
         {
+            if (tissueBlocksList == null)
+                tissueBlocksList = new List<Transform>();
+
+            for (int i = 0; i < tissueBlocksList.Count; i++)
+            {
+                Transform t = tissueBlocksList[i];
+                if (t != null)
+                {
+                    if (t.gameObject != null)
+                        GameObject.DestroyImmediate(t.gameObject);
+                }
+            }
+            tissueBlocksList.Clear();
+
+
 
             NodeArray useNodes = new NodeArray();
             //clear TissueBlocks
-            tissueBlocksList.Clear();
+            // tissueBlocksList.Clear();
 
             //copy nodes from asset to NodeArray
             useNodes.nodes = hiResOrganAsset.nodes;
