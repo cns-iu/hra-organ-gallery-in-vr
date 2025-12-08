@@ -30,7 +30,7 @@ public class Generate3DCells : EditorWindow
 
     private string
         _file =
-            "https://ccf-ontology.hubmapconsortium.org/objects/v1.2/VH_M_Kidney_L.glb";
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb";
 
     private string _fileSubpath = "VH_M_outer_cortex_of_kidney_L";
 
@@ -59,12 +59,12 @@ public class Generate3DCells : EditorWindow
                 { "VH_M_renal_papilla_L_a", "renal papilla"},
                 { "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb", "Heart"},
                 {"VH_F_interventricular_septum","interventricular septum" }
-                
+
             };
 
     [
         MenuItem(
-            "Tools/1. Visualize hra-pop Data/2. Call HRA 3D Cell Generation API")
+            "Tools/Call HRA 3D Cell Generation API")
     ]
     public static void ShowWindow()
     {
@@ -74,10 +74,7 @@ public class Generate3DCells : EditorWindow
     private void OnGUI()
     {
         // Display the description with word wrapping
-        EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
-
-        // Display the description with word wrapping
-        EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
+        EditorGUILayout.HelpBox(description, MessageType.Info);
 
         GUILayout.Label("URL", EditorStyles.boldLabel);
         _apiUrl = EditorGUILayout.TextField("API URL", _apiUrl);
@@ -90,7 +87,7 @@ public class Generate3DCells : EditorWindow
             EditorGUILayout
                 .ObjectField("Cell Summary",
                 _summaries,
-                typeof (SOHraApiAsCellSummaries),
+                typeof(SOHraApiAsCellSummaries),
                 false);
 
         GUILayout.Label("Filters", EditorStyles.boldLabel);
@@ -113,7 +110,7 @@ public class Generate3DCells : EditorWindow
 
         if (GUILayout.Button("Call API"))
         {
-            CallApi (_summaries);
+            CallApi(_summaries);
         }
 
         GUILayout.Label("Response", EditorStyles.boldLabel);
@@ -125,7 +122,7 @@ public class Generate3DCells : EditorWindow
 
         if (GUILayout.Button("Save to CSV"))
         {
-            SaveToCsv (_response);
+            SaveToCsv(_response);
         }
     }
 
@@ -147,6 +144,8 @@ public class Generate3DCells : EditorWindow
         string json =
             FormulateRequest(_file, _fileSubpath, _maxCells, distribution);
 
+        Debug.Log(json);
+
         // make the POST request
         using (WebClient client = new WebClient())
         {
@@ -160,7 +159,7 @@ public class Generate3DCells : EditorWindow
             }
             catch (WebException webEx)
             {
-                var response = (HttpWebResponse) webEx.Response;
+                var response = (HttpWebResponse)webEx.Response;
                 if (response != null)
                 {
                     Debug.LogError("HTTP Status Code: " + response.StatusCode);
@@ -184,8 +183,7 @@ public class Generate3DCells : EditorWindow
         }
     }
 
-    private string
-    FormulateRequest(
+    private string FormulateRequest(
         string file,
         string fileSubpath,
         int maxNodes,
@@ -199,7 +197,8 @@ public class Generate3DCells : EditorWindow
 
         // Create the JSON object
         var postData =
-            new {
+            new
+            {
                 file = file,
                 file_subpath = fileSubpath,
                 num_nodes = maxNodes,

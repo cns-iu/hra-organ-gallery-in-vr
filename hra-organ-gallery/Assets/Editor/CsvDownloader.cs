@@ -3,6 +3,7 @@ using System.Net;
 using UnityEditor;
 using UnityEngine;
 using Assets.Scripts.Shared;
+using System.IO.Enumeration;
 
 /// <summary>
 /// A class for an EditorWindow to download a CSV file and saving it to a user-defined path. In this case, we download
@@ -14,14 +15,16 @@ public class CsvDownloader : EditorWindow
         csvUrl =
             "https://grlc.io/api-git/hubmapconsortium/ccf-grlc/subdir/hra-pop//cell_types_in_anatomical_structurescts_per_as.csv";
 
-    private string savePath = $"Assets/Resources/as-ct-hra-pop.csv";
+    private string saveFolder = $"Assets/Resources/";
+    private string fileName = "as-ct-hra-pop.csv";
+    private string savePath = "";
 
     private string
         description =
             "Use this window to enter a download URL for grlc/SPARQL." +
             "Also enter a path where to save the response as a CSV.";
 
-    [MenuItem("Tools/1. Update hra-pop Data/1. Download CSV")]
+    [MenuItem("Tools/Deprecated/Download CSV")]
     public static void ShowWindow()
     {
         GetWindow<CsvDownloader>("Download CSV");
@@ -30,16 +33,20 @@ public class CsvDownloader : EditorWindow
     private void OnGUI()
     {
         // Display the description with word wrapping
-        EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
+        EditorGUILayout.HelpBox(description, MessageType.Info);
 
         GUILayout.Label("CSV Downloader", EditorStyles.boldLabel);
 
         csvUrl = EditorGUILayout.TextField("URL for Downloading CSV", csvUrl);
-        savePath = EditorGUILayout.TextField("Save Path", savePath);
+
+        fileName = EditorGUILayout.TextField("File Name", fileName);
+        saveFolder = EditorGUILayout.TextField("Save Path", saveFolder);
+        savePath = EditorGUILayout.TextField($"{saveFolder}/{fileName}");
 
         if (GUILayout.Button("Download CSV"))
         {
-            DownloadCSV (csvUrl, savePath);
+            DownloadCSV(csvUrl, $"{saveFolder}/{fileName}");
+
         }
     }
 
@@ -54,13 +61,13 @@ public class CsvDownloader : EditorWindow
                 client.Headers.Add("accept", "text/csv");
 
                 string csvData = client.DownloadString(url);
-                File.WriteAllText (path, csvData);
+                File.WriteAllText(path, csvData);
                 AssetDatabase.Refresh();
                 Debug.Log("CSV downloaded and saved to: " + path);
             }
             catch (WebException webEx)
             {
-                var response = (HttpWebResponse) webEx.Response;
+                var response = (HttpWebResponse)webEx.Response;
                 if (response != null)
                 {
                     Debug.LogError("HTTP Status Code: " + response.StatusCode);
