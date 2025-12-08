@@ -34,7 +34,7 @@ namespace HRAOrganGallery
         [SerializeField] private List<Transform> tissueBlocksList = new List<Transform>();
 
 
-        [MenuItem("Tools/7. Add RUI in Context")]
+        [MenuItem("Tools/Add RUI in Context")]
         public static void ShowWindow()
         {
             GetWindow<ShowRuiInContext>("RUI in Context");
@@ -42,7 +42,7 @@ namespace HRAOrganGallery
 
         private void OnGUI()
         {
-            EditorGUILayout.LabelField("This tool allows you to place an organ in the scene with a ghost material and add extraction sites based on their IRIs. Configure the organ settings, tissue block prefab, and extraction site IRIs below.");
+            EditorGUILayout.HelpBox("This tool allows you to place an organ in the scene with a ghost material and add extraction sites based on their IRIs. Configure the organ settings, tissue block prefab, and extraction site IRIs below.", MessageType.Info);
             EditorGUILayout.Space();
             GUILayout.Label("1. Set up asset paths", EditorStyles.boldLabel);
             pathToGhostMaterial = EditorGUILayout.TextField("Path to Ghost Material", pathToGhostMaterial);

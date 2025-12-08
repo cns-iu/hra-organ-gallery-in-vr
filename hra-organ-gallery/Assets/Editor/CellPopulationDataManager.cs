@@ -27,7 +27,7 @@ public class CellPopulationDataManager : EditorWindow
 
     private Vector2 scrollPosition;
 
-    [MenuItem("Tools/1. Visualize hra-pop Data/1. Download and Serialize data")]
+    [MenuItem("Tools/Download and Serialize HRApop AS and ES data")]
     public static void ShowWindow()
     {
         GetWindow<CellPopulationDataManager>("Cell Population Data Manager");

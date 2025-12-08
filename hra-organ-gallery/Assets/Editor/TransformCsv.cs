@@ -25,7 +25,7 @@ public class TransformCsv : EditorWindow
             "Use this window to read in a CSV from grlc/SPARQL, then" +
             "give a SAVE PATH and a SAVE NAME for the resulting ScriptableObject.";
 
-    [MenuItem("Tools/1. Update hra-pop Data/2. Transform CSV to ScriptableObject")]
+    [MenuItem("Tools/Deprecated/Transform CSV to ScriptableObject")]
     public static void ShowWindow()
     {
         GetWindow<TransformCsv>("Transform to Scriptable Object");
@@ -36,7 +36,7 @@ public class TransformCsv : EditorWindow
         GUILayout.Label("Transformer", EditorStyles.boldLabel);
 
         // Display the description with word wrapping
-        EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
+        EditorGUILayout.HelpBox(description, MessageType.Info);
 
         csvPath = EditorGUILayout.TextField("CSV Path", csvPath);
         savePath = EditorGUILayout.TextField("Save To", savePath);

@@ -39,7 +39,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/1. Visualize hra-pop Data/3. IngestCellPositions")]
+        [MenuItem("Tools/Ingest Cell Positions as Scriptable Object")]
         public static void ShowWindow()
         {
             GetWindow
@@ -51,8 +51,7 @@ namespace HRAOrganGallery
             GUILayout.Label("Read CSV", EditorStyles.boldLabel);
 
             // Display the description with word wrapping
-            EditorGUILayout
-                .LabelField(description, Utils.GetStyleForDescription());
+            EditorGUILayout.HelpBox(description, MessageType.Info);
 
             sourceFileName = EditorGUILayout.TextField("Source File Name", sourceFileName);
             sourceFolder = EditorGUILayout.TextField("Source Folder", sourceFolder);
