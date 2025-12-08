@@ -22,7 +22,7 @@ public class Generate3DCells : EditorWindow
 
     private string _sex = "Male";
 
-    private string _organ = "Left Kidney";
+    private string _organ = "Left kidney";
 
     private string _asLabel = "outer cortex of kidney";
 
@@ -38,7 +38,7 @@ public class Generate3DCells : EditorWindow
 
     private string _savePath = "Assets/Resources";
 
-    private string _saveFileName = "3d_cell_positions.csv";
+    private string _saveFileName = "3d_cell_positions_male_left_kidney.csv";
 
     private string
         description =
@@ -52,7 +52,7 @@ public class Generate3DCells : EditorWindow
             {
                 {
                     "https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb",
-                    "Left Kidney"
+                    "Left kidney"
                 },
                 { "VH_M_outer_cortex_of_kidney_L", "outer cortex of kidney" },
                 { "VH_M_renal_pyramid_L_a", "renal pyramid" },
@@ -225,6 +225,7 @@ public class Generate3DCells : EditorWindow
                 bool matchesOrgan = r.organ == _lookup[_file];
                 bool matchesAnatomicalStructure =
                     r.asLabel == _lookup[_fileSubpath];
+
                 if (
                     matchesSex &&
                     matchesTool &&
@@ -235,7 +236,7 @@ public class Generate3DCells : EditorWindow
                     result.Add(r.cellLabel, r.cellPercentage);
                 }
             });
-
+        Debug.Log(result.Count + " cell types found for the given filters.");
         return result;
     }
 }
