@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
 using Assets.Scripts.Shared;
+using System.Linq;
 
 /// <summary>
 /// A class to make a call to the HRA 3D Cell Generation API with a cell summary
@@ -57,7 +58,7 @@ public class Generate3DCells : EditorWindow
                 { "VH_M_outer_cortex_of_kidney_L", "outer cortex of kidney" },
                 { "VH_M_renal_pyramid_L_a", "renal pyramid" },
                 { "VH_M_renal_papilla_L_a", "renal papilla"},
-                { "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb", "Heart"},
+                { "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb", "heart"},
                 {"VH_F_interventricular_septum","interventricular septum" }
 
             };
@@ -114,7 +115,14 @@ public class Generate3DCells : EditorWindow
         }
 
         GUILayout.Label("Response", EditorStyles.boldLabel);
-        _response = EditorGUILayout.TextField("", _response);
+        // _response = EditorGUILayout.TextField("", _response);
+        // EditorGUILayout.HelpBox(_response, MessageType.None);
+
+        // Get first 5 lines
+        string preview = string.Join('\n', _response.Split('\n').ToList().Take(5));
+
+        // Draw HelpBox
+        EditorGUILayout.HelpBox(preview, MessageType.Info);
 
         GUILayout.Label("Save Data", EditorStyles.boldLabel);
         _savePath = EditorGUILayout.TextField("Save to Folder", _savePath);
