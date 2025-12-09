@@ -332,6 +332,24 @@ namespace Assets.Scripts.Shared
 
             return createdBlocks;
         }
+
+        /// <summary>
+        /// A method to place an organ according to a node's transform matrix
+        /// </summary>
+        /// <param name="organ"></param>
+        /// <param name="node"></param>
+        public static void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
+        {
+            Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
+            organ.transform.position = reflected.GetPosition();
+            organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
+            organ.transform.localScale = new Vector3(
+                reflected.lossyScale.x,
+                reflected.lossyScale.y,
+                -reflected.lossyScale.z
+            );
+
+        }
     }
 
     public static class ScriptableObjectLoader

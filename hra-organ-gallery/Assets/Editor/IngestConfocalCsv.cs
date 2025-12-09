@@ -22,7 +22,7 @@ namespace HRAOrganGallery
             description =
                 "Ingest a list of cells with columns for different biomarkers.";
 
-        [MenuItem("Tools/4. Ingest Confocal CSV")]
+        [MenuItem("Tools/Wong/Ingest Confocal CSV")]
         private static void ShowWindow()
         {
             //set up window
@@ -36,8 +36,7 @@ namespace HRAOrganGallery
             GUILayout.Label("Read CSV", EditorStyles.boldLabel);
 
             // Display the description with word wrapping
-            EditorGUILayout
-                .LabelField(description);
+            EditorGUILayout.HelpBox(description, MessageType.Info);
 
             fileName = EditorGUILayout.TextField("Source File Name", fileName);
             sourceFolder = EditorGUILayout.TextField("Source Folder", sourceFolder);

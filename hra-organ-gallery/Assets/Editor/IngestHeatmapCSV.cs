@@ -16,7 +16,7 @@ namespace HRAOrganGallery
         private string saveAs = "HeatmapData";
         private string description = "Ingest any CSV by selecting which columns represent 'ID' and 'Value'.";
 
-        [MenuItem("Tools/8. Visualize Heatmap Data/1. Ingest Heatmap CSV")]
+        [MenuItem("Tools/Wong/Ingest Heatmap Data CSV")]
         private static void ShowWindow()
         {
             var window = GetWindow<IngestHeatmapCSV>();
@@ -27,7 +27,7 @@ namespace HRAOrganGallery
         private void OnGUI()
         {
             GUILayout.Label("Import Heatmap CSV", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField(description, EditorStyles.wordWrappedLabel);
+            EditorGUILayout.HelpBox(description, MessageType.Info);
             EditorGUILayout.Space();
 
             csvFile = (TextAsset)EditorGUILayout.ObjectField("CSV File", csvFile, typeof(TextAsset), false);

@@ -38,7 +38,7 @@ namespace HRAOrganGallery
         /// <summary>
         /// A static method that is called when the corresponding menu emtry is selected
         /// </summary>
-        [MenuItem("Tools/6. Update Scene/Fetch Assets from HRA API")]
+        [MenuItem("Tools/HRA Release: Fetch Assets from HRA API")]
         public static void ShowWindow()
         {
             GetWindow<IngestScene>("Ingest Scene and RefOrgan Scene from HRA API as Scriptable Objects");
@@ -49,7 +49,7 @@ namespace HRAOrganGallery
             //instructions
             GUIStyle wordWrapStyle = new GUIStyle(EditorStyles.label);
             wordWrapStyle.wordWrap = true;
-            EditorGUILayout.LabelField("To get the most recent <b>scene</b> and <b>refOrganScene</b> assets from the HRA API, click the three buttons below in sequence. When done, put the scene asset in the corresponding spot on the SceneSetup and all refOrganScene assets into the List on the OrganCaller.", wordWrapStyle);
+            EditorGUILayout.HelpBox("To get the most recent scene and refOrganScene assets from the HRA API, click the three buttons below in sequence. When done, put the scene asset in the corresponding spot on the SceneSetup and all refOrganScene assets into the List on the OrganCaller.", MessageType.Info);
 
             GUILayout.Label("General", EditorStyles.boldLabel);
             saveLocation = EditorGUILayout.TextField("Save to", saveLocation);
