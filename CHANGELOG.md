@@ -10,7 +10,7 @@
 
 * Added initial cell type populations for heart (2D and 3D)
 * Implemented new work table metaphor with numerical scale
-* Added new skyboxes with orders of magnitude
+* Added new skyboxes with orders of magnitude on a logarithmic line
 * Added 3D component for showing extraction sites inside relevant 3D reference organs in all applicable scenes
 * Replaced grip button with trigger as binding for `select` action
 * Added two new organs from HRA v2.4

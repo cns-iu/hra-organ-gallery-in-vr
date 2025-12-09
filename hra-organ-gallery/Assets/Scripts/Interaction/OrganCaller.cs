@@ -7,9 +7,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using System;
-using Unity.VisualScripting;
-using UnityEngine.Assertions.Must;
-using UnityEngine.Analytics;
 
 namespace HRAOrganGallery
 {
@@ -251,7 +248,7 @@ namespace HRAOrganGallery
                         //uncomment if set here
                         Utils.SetOrganOpacity(organ, _organOpacity);
 
-                        CreateTissueBlocks(_highResOrganNodeArray, organ.transform);
+                        SetUpTissueBlocksInPickedOrgan(_highResOrganNodeArray, organ.transform);
 
                         organ.transform.position = _platform.position;
 
@@ -270,36 +267,13 @@ namespace HRAOrganGallery
             OnOrganPicked.Invoke(CurrentOrgan.GetComponent<OrganData>());
         }
 
-        private void CreateTissueBlocks(NodeArray nodeArray, Transform organ)
+        private void SetUpTissueBlocksInPickedOrgan(NodeArray nodeArray, Transform organ)
         {
             //clear TissueBlocks
             TissueBlocks.Clear();
 
-            for (int i = 0; i < nodeArray.nodes.Length; i++)
-            {
-                Node current = nodeArray.nodes[i];
-                if (!string.IsNullOrEmpty(current.tooltip)) continue; //guard clause to not create a tissue block for the reference organ
-
-                Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
-                GameObject block = Instantiate(
-                    pre_TissueBlock,
-                    reflected.GetPosition(),
-                    reflected.rotation
-           );
-
-                block.transform.localScale = reflected.lossyScale * 2f;
-
-                //apply transformMatrix from scene asset
-                Matrix4x4 adjusted = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(SceneSetup.Instance.sceneAsset.nodes.ToList().Where(
-                        n => n.entityId == current.entityId
-                    ).First().transformMatrix);
-
-                block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
-
-                block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i], nodeArray.nodes[0].reference_organ); //add ref organ name also
-                block.transform.parent = organ;
-                TissueBlocks.Add(block.transform);
-            }
+            //create new tissue blocks and capture them in a list
+            TissueBlocks= Utils.CreateTissueBlocks(nodeArray, SceneSetup.Instance.sceneAsset, organ, pre_TissueBlock);
         }
     }
 }

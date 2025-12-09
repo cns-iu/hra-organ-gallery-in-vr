@@ -141,25 +141,25 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
                     Debug.Log($"could not find data for {current}");
                 }
                 //place organ by transform matrix from Node
-                PlaceOrgan(current, node);
+                Utils.PlaceOrgan(current, node);
+                current.GetComponent<OrganData>().DefaultPosition = current.transform.position;
             }
             return organs;
         }
 
 
-        void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
-        {
-            Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
-            organ.transform.position = reflected.GetPosition();
-            organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
-            organ.transform.localScale = new Vector3(
-                reflected.lossyScale.x,
-                reflected.lossyScale.y,
-                -reflected.lossyScale.z
-            );
-
-            organ.GetComponent<OrganData>().DefaultPosition = organ.transform.position;
-        }
+        // void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
+        // {
+        //     Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
+        //     organ.transform.position = reflected.GetPosition();
+        //     organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
+        //     organ.transform.localScale = new Vector3(
+        //         reflected.lossyScale.x,
+        //         reflected.lossyScale.y,
+        //         -reflected.lossyScale.z
+        //     );
+            
+        // }
 
         void CreateAndPlaceTissueBlocks()
         {
