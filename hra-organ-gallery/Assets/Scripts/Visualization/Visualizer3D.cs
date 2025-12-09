@@ -19,9 +19,14 @@ public class Visualizer3D : VisualizerBase
     [SerializeField]
     protected GameObject _preDot; //prefab for cells/dots
 
-    [Header("Scaling")]
-    [SerializeField]
-    protected Vector3 _maxVectorOriginal;
+    [Header("Scaling (cont'd)")]
+    [SerializeField] protected bool scalePosition = true;
+    [SerializeField] protected Vector3 _maxVectorOriginal;
+
+    [Header("Colors (cont'd)")]
+    [SerializeField] protected float opacity = 1f;
+
+
 
     private void Awake()
     {
@@ -49,8 +54,7 @@ public class Visualizer3D : VisualizerBase
                 GameObject cellObj = MakeCell(cell);
 
                 //get label, get rank in frequency
-                int rank =
-                    cellTypeFrequency.pairs.FindIndex(p => p.type == cell.label);
+                int rank = cellTypeFrequency.pairs.FindIndex(p => p.type == cell.label);
 
                 //create new var to hold assigned color
                 Color color;
@@ -68,16 +72,33 @@ public class Visualizer3D : VisualizerBase
                 //assign color
                 if (cellObj.TryGetComponent<SpriteRenderer>(out SpriteRenderer spriteRenderer))
                 {
-                    spriteRenderer.color = color;
+                    // spriteRenderer.color = color;
+                    spriteRenderer.color =
+                        new Color(
+                            color.r,
+                            color.g,
+                            color.b,
+                            opacity
+                        );
                 }
                 else if (cellObj.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
                 {
-                    meshRenderer.material.color = color;
-                }
-                
+                    meshRenderer.material.color = new Color(
+                            color.r,
+                            color.g,
+                            color.b,
+                            opacity
+                        );
 
-                //scale position
-                cellObj.transform.position = ScalePosition(cellObj.transform.position);
+                }
+
+
+                //scale position if TRUE
+                if (scalePosition)
+                {
+                    cellObj.transform.position = ScalePosition(cellObj.transform.position);
+                }
+
                 //and parent it to the parent transform, then move the parent
                 cellObj.transform.parent = _parent;
             });
