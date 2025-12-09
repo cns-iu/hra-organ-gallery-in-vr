@@ -30,10 +30,8 @@ public class ReadColorScheme : EditorWindow
 
     private void OnGUI()
     {
-        GUILayout.Label("Read Color Scheme", EditorStyles.boldLabel);
-
         // Display the description with word wrapping
-        EditorGUILayout.LabelField(description, Utils.GetStyleForDescription());
+        EditorGUILayout.HelpBox(description, MessageType.Info);
 
         fileName = EditorGUILayout.TextField("File Name", fileName);
         colorTextFilePath =
