@@ -11,7 +11,7 @@
 * Adding initial cell type populations for heart (2D and 3D)
 * Implementing new work table metaphor with numerical scale
 
-## v1.6 - 2025-12-15
+## v1.6 - 2025-12-10
 
 ### Added in v1.6
 
