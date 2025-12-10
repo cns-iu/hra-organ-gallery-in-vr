@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using Assets.Scripts.Scene;
 using Assets.Scripts.Data;
@@ -352,20 +354,26 @@ namespace Assets.Scripts.Shared
         }
     }
 
+#if UNITY_EDITOR
     public static class ScriptableObjectLoader
     {
         public static List<T> LoadAll<T>(string folderPath) where T : ScriptableObject
         {
             List<T> results = new();
 
+
             // Search for assets of type T inside the folder
             string[] guids = AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { folderPath });
 
+
             foreach (string guid in guids)
             {
+
+
                 string path = AssetDatabase.GUIDToAssetPath(guid);
 
                 T asset = AssetDatabase.LoadAssetAtPath<T>(path);
+
                 if (asset != null)
                     results.Add(asset);
             }
@@ -373,4 +381,5 @@ namespace Assets.Scripts.Shared
             return results;
         }
     }
+#endif
 }
