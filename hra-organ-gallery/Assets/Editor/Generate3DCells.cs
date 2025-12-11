@@ -59,8 +59,8 @@ public class Generate3DCells : EditorWindow
                 { "VH_M_renal_pyramid_L_a", "renal pyramid" },
                 { "VH_M_renal_papilla_L_a", "renal papilla"},
                 { "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb", "heart"},
-                {"VH_F_interventricular_septum","interventricular septum" },
-                {"VH_F_left_cardiac_atrium", "left cardiac atrium" }
+                {"VH_F_interventricular_septum","interventricular septum" }
+
             };
 
     [

@@ -144,7 +144,7 @@ namespace HRAOrganGallery
             {
                 Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
 
-                Utils.AddMaterialToLeafNodes(organOriginal, ghostMaterial);
+                AddMaterialToOrgan();
 
                 SetUpTissueBlocksInPickedOrgan(
                     _highResOrganNodeArray,
@@ -248,6 +248,21 @@ namespace HRAOrganGallery
                 if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
                 {
                     meshRenderer.material = tissueBlockMaterial;
+                }
+
+            });
+        }
+
+        private void AddMaterialToOrgan()
+        {
+            List<Transform> flattened = new List<Transform>();
+            Utils.GetAllChildren(organOriginal, flattened);
+
+            flattened.ForEach(t =>
+            {
+                if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                {
+                    meshRenderer.material = ghostMaterial;
                 }
 
             });
