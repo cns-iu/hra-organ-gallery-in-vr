@@ -11,6 +11,7 @@ using Assets.Scripts.Data;
 using HRAOrganGallery;
 using HRAOrganGallery.Assets.Scripts.Scene;
 using System.Linq;
+using System;
 
 
 namespace Assets.Scripts.Shared
@@ -47,6 +48,30 @@ namespace Assets.Scripts.Shared
         }
 
         /// <summary>
+        /// A method to return the Nth substring from a string given a delimiter
+        /// </summary>
+        /// <param name="str"></param>
+        /// <param name="delimiter"></param>
+        /// <param name="n"></param>
+        /// <returns></returns>
+        public static string ReturnNthSubstring(string str, char delimiter, int n)
+        {
+            if (str == null) return string.Empty;
+
+            string[] substrings = str.Split(new[] { delimiter }, StringSplitOptions.RemoveEmptyEntries);
+            int index = (n >= 0) ? n : substrings.Length + n;
+
+            if (index >= 0 && index < substrings.Length)
+            {
+                Debug.Log(substrings[index]);
+                return substrings[index];
+            }
+
+            return string.Empty;
+        }
+
+
+        /// <summary>
         /// A method to get all children of a transform recursively
         /// </summary>
         /// <param name="parent"></param>
@@ -73,6 +98,26 @@ namespace Assets.Scripts.Shared
                 new Vector4(0, 0, 0, 1)
             );
             return result;
+        }
+
+        /// <summary>
+        /// A method to assign a material to all leaf nodes of a parent transform
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="materialToAssign"></param>
+        public static void AddMaterialToLeafNodes(Transform parent, Material materialToAssign)
+        {
+            List<Transform> flattened = new List<Transform>();
+            GetAllChildren(parent, flattened);
+
+            flattened.ForEach(t =>
+            {
+                if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                {
+                    meshRenderer.material = materialToAssign;
+                }
+
+            });
         }
 
         /// <summary>

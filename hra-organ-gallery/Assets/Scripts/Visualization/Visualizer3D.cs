@@ -26,13 +26,54 @@ public class Visualizer3D : VisualizerBase
     [Header("Colors (cont'd)")]
     [SerializeField] protected float opacity = 1f;
 
-
-
     private void Awake()
     {
         PrepareScaling();
 
         BuildVisualization();
+    }
+
+    private Color AssignColorToCell(Cell cell)
+    {
+        //create new var to hold assigned color
+        Color color;
+
+        if (_colorSchemeCellByRank != null)
+        {
+            // Look up rank
+            int rank = cellTypeFrequency.pairs.FindIndex(p => p.type == cell.label);
+
+            color = (rank >= 0 && rank < _colorSchemeCellByRank.values.Count)
+                ? _colorSchemeCellByRank.values[rank].color
+                : Color.red;
+        }
+        else if (_colorSchemeCellByType != null)
+        {
+            // Look up by type
+            var match = _colorSchemeCellByType.values
+                .FirstOrDefault(v => v.cellType == cell.label);
+
+            if (match != null)
+            {
+                color = match.color;
+            }
+            else
+            {
+                // fallback to "Other"
+                var fallback = _colorSchemeCellByType.values
+                    .FirstOrDefault(v => v.cellType == "Other");
+
+                color = fallback != null ? fallback.color : Color.white;
+            }
+        }
+        else
+        {
+            color = Color.white; // default
+        }
+
+
+        return color;
+
     }
 
     public override void PrepareScaling()
@@ -53,21 +94,8 @@ public class Visualizer3D : VisualizerBase
             {
                 GameObject cellObj = MakeCell(cell);
 
-                //get label, get rank in frequency
-                int rank = cellTypeFrequency.pairs.FindIndex(p => p.type == cell.label);
-
-                //create new var to hold assigned color
-                Color color;
-
-                //get color by rank forem _colorScheme
-                try
-                {
-                    color = _colorScheme.values[rank].color;
-                }
-                catch (System.Exception)
-                {
-                    color = Color.red;
-                }
+                //handle color depending on what type of color map is supplied
+                Color color = AssignColorToCell(cell);
 
                 //assign color
                 if (cellObj.TryGetComponent<SpriteRenderer>(out SpriteRenderer spriteRenderer))
@@ -91,7 +119,6 @@ public class Visualizer3D : VisualizerBase
                         );
 
                 }
-
 
                 //scale position if TRUE
                 if (scalePosition)

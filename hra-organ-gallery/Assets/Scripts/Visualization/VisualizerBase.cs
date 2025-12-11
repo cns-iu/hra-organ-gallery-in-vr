@@ -1,3 +1,4 @@
+using HRAOrganGallery;
 using UnityEngine;
 
 /// <summary>
@@ -24,7 +25,9 @@ public abstract class VisualizerBase : MonoBehaviour
 
     [Header("Colors")]
     [SerializeField]
-    protected SOColorValues _colorScheme; //SO with hex code and Color
+    protected SOColorValues _colorSchemeCellByRank; //SO with hex code and Color
+    [SerializeField]
+    protected SOCellTypeColorMap _colorSchemeCellByType; //SO with hex code and Color
 
     public abstract void PrepareScaling();
 
