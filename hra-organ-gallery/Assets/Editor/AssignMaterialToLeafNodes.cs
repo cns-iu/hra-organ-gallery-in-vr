@@ -15,7 +15,7 @@ namespace HRAOrganGallery
         [MenuItem("Tools/Assign Material to Leaf Nodes")]
         public static void ShowWindow()
         {
-            GetWindow<AssignMaterialToLeafNodes>("Assign Matirial to Leaf Nodes");
+            GetWindow<AssignMaterialToLeafNodes>("Assign Material to Leaf Nodes");
         }
         private void OnGUI()
         {

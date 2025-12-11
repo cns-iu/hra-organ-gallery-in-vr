@@ -21,7 +21,7 @@ public class SOHraApiAsCellSummaries : ScriptableObject
 /// </summary>
 public class CellSummaryRow
 {
-	[field: Serialize] public string organ, asId, asLabel, sex, tool, modality, cellId, cellLabel;
+	[field: Serialize] public string organ, organ_id, asId, asLabel, sex, tool, modality, cellId, cellLabel;
 	[field: Serialize] public float cellCount, cellPercentage;
 	[field: Serialize] public int datasetCount;
  }

@@ -177,6 +177,7 @@ private void OnGUI()
                 var row = new CellSummaryRow
                 {
                     organ = csv.GetField<string>("organ"),
+                    organ_id = csv.GetField<string>("organ_id"),
                     asId = csv.GetField<string>("as"),
                     asLabel = csv.GetField<string>("as_label"),
                     sex = csv.GetField<string>("sex"),
