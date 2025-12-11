@@ -49,6 +49,7 @@ public class Generate3DCells : EditorWindow
         _lookup =
             new Dictionary<string, string>()
             {
+                //kidney
                 {
                     "https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb",
                     "Left kidney"
@@ -56,9 +57,15 @@ public class Generate3DCells : EditorWindow
                 { "VH_M_outer_cortex_of_kidney_L", "outer cortex of kidney" },
                 { "VH_M_renal_pyramid_L_a", "renal pyramid" },
                 { "VH_M_renal_papilla_L_a", "renal papilla"},
+
+                //heart
                 { "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb", "heart"},
                 {"VH_F_interventricular_septum","interventricular septum" },
-                {"VH_F_left_cardiac_atrium", "left cardiac atrium" }
+                {"VH_F_left_cardiac_atrium", "left cardiac atrium" },
+                { "VH_F_right_cardiac_atrium", "right cardiac atrium" },
+                { "VH_F_left_ventricle", "heart left ventricle" },
+                { "VH_F_right_ventricle", "heart right ventricle" },
+                { "VH_F_papillary_muscle_of_heart_posmed","Posteromedial head of posterior papillary muscle of left ventricle"}
             };
 
     [
@@ -134,7 +141,7 @@ public class Generate3DCells : EditorWindow
 
     private void SaveToCsv(string response)
     {
-        string savePath = $"{_saveFolder}/{_saveFileNameBase}_{_sex}_{Path.GetFileNameWithoutExtension(_file)}_{_fileSubpath}.csv";
+        string savePath = $"{_saveFolder}/{_saveFileNameBase}_{_sex}_{Path.GetFileNameWithoutExtension(_file)}_{_fileSubpath}_{_cellTypeAnnotationTool}.csv";
         File.WriteAllText(savePath, response);
         AssetDatabase.Refresh();
         Debug
