@@ -4,12 +4,17 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## v2.0 - 2025-12-15
+## v2.0 - TBA
 
-### Added in v2.0
+### To be added in v2.0
 
-* Added initial cell type populations for heart (2D and 3D)
-* Implemented new work table metaphor with numerical scale
+* Adding initial cell type populations for heart (2D and 3D)
+* Implementing new work table metaphor with numerical scale
+
+## v1.6 - 2025-12-10
+
+### Added in v1.6
+
 * Added new skyboxes with orders of magnitude on a logarithmic line
 * Added 3D component for showing extraction sites inside relevant 3D reference organs in all applicable scenes
 * Replaced grip button with trigger as binding for `select` action
