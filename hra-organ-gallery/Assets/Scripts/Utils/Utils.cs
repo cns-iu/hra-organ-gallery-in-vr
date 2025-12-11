@@ -76,6 +76,26 @@ namespace Assets.Scripts.Shared
         }
 
         /// <summary>
+        /// A method to assign a material to all leaf nodes of a parent transform
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="materialToAssign"></param>
+        public static void AddMaterialToLeafNodes(Transform parent, Material materialToAssign)
+        {
+            List<Transform> flattened = new List<Transform>();
+            GetAllChildren(parent, flattened);
+
+            flattened.ForEach(t =>
+            {
+                if (t.TryGetComponent<MeshRenderer>(out MeshRenderer meshRenderer))
+                {
+                    meshRenderer.material = materialToAssign;
+                }
+
+            });
+        }
+
+        /// <summary>
         /// A method to set the opacity of an organ to a specific alpha value
         /// </summary>
         /// <param name="organ">The organ GameObject</param>
