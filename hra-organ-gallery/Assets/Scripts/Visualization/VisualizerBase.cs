@@ -19,9 +19,8 @@ public abstract class VisualizerBase : MonoBehaviour
 
     [SerializeField]
     protected float _scalingFactor = 1f; //gets set in derived classes
-
-    [SerializeField]
-    protected Transform _adjustedParentPosition; //set this yourself
+    
+    public Transform adjustedParentPosition; //set this yourself
 
     [Header("Colors")]
     [SerializeField]

@@ -15,8 +15,7 @@ public class Generate3DCells : EditorWindow
 {
     private SOHraApiAsCellSummaries _summaries;
 
-    private CellTypeAnnotationTool
-        _cellTypeAnnotationTool = CellTypeAnnotationTool.Azimuth;
+    public CellTypeAnnotationTool cellTypeAnnotationTool;
 
     private string
         _apiUrl = "https://apps.humanatlas.io/api/v1/mesh-3d-cell-population";
@@ -35,7 +34,7 @@ public class Generate3DCells : EditorWindow
 
     private int _maxCells = 6000;
 
-    private string _saveFolder = "Assets/Resources";
+    private string _saveFolder = "Assets/Resources/HRApop/";
 
     private string _saveFileNameBase = $"3d_cell_positions";
 
@@ -97,11 +96,10 @@ public class Generate3DCells : EditorWindow
                 false);
 
         GUILayout.Label("Filters", EditorStyles.boldLabel);
-        _cellTypeAnnotationTool =
+        cellTypeAnnotationTool =
             (CellTypeAnnotationTool)
             EditorGUILayout
-                .EnumPopup("Cell Type Annotation Tool",
-                CellTypeAnnotationTool.Azimuth);
+                .EnumPopup("Cell Type Annotation Tool", cellTypeAnnotationTool);
         _sex = EditorGUILayout.TextField("Sex (must be upper case)", _sex);
 
         GUILayout.Label("Parameters", EditorStyles.boldLabel);
@@ -141,7 +139,9 @@ public class Generate3DCells : EditorWindow
 
     private void SaveToCsv(string response)
     {
-        string savePath = $"{_saveFolder}/{_saveFileNameBase}_{_sex}_{Path.GetFileNameWithoutExtension(_file)}_{_fileSubpath}_{_cellTypeAnnotationTool}.csv";
+        string refOrganName = Path.GetFileNameWithoutExtension(_file);
+
+        string savePath = $"{_saveFolder}/{_saveFileNameBase}_{_sex}_{refOrganName}_{_fileSubpath}_{cellTypeAnnotationTool}.csv";
         File.WriteAllText(savePath, response);
         AssetDatabase.Refresh();
         Debug
@@ -234,7 +234,7 @@ public class Generate3DCells : EditorWindow
                 bool matchesSex = r.sex == _sex;
                 bool matchesTool =
                     r.tool.ToLower() ==
-                    _cellTypeAnnotationTool.ToString().ToLower();
+                    cellTypeAnnotationTool.ToString().ToLower();
                 bool matchesOrgan = r.organ == _lookup[_file];
                 bool matchesAnatomicalStructure =
                     r.asLabel == _lookup[_fileSubpath];
