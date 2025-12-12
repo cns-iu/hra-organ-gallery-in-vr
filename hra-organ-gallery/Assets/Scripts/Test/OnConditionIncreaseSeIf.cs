@@ -9,6 +9,7 @@ namespace HRAOrganGallery
     {
         [SerializeField] private string _cellType;
         private Vector3 _defaultScale;
+        private float scaleFactor = 3f;
 
         private void OnEnable()
         {
@@ -37,15 +38,16 @@ namespace HRAOrganGallery
         private void Start()
         {
             SetDefault();
-            if (GetComponent<CellData>().CellType.Contains("Endothelial")) _defaultScale = transform.localScale * 2f; transform.localScale = _defaultScale;
+            // if (GetComponent<CellData>().CellType.Contains("Endothelial")) _defaultScale = transform.localScale * 2f; transform.localScale = _defaultScale;
         }
 
         public void Init(string type) => (_cellType) = (type);
 
         public void Increase()
         {
-            if (!GetComponent<CellData>().CellType.Contains("Endothelial")) transform.localScale = _defaultScale * 3f;
-            else transform.localScale = _defaultScale * 1.5f;
+            // if (!GetComponent<CellData>().CellType.Contains("Endothelial")) transform.localScale = _defaultScale * 3f;
+            // else 
+            transform.localScale = _defaultScale * scaleFactor;
         }
 
         public void Decrease() { transform.localScale = _defaultScale; }
@@ -54,6 +56,12 @@ namespace HRAOrganGallery
         public void SetDefault()
         {
             _defaultScale = transform.localScale;
+        }
+
+        protected virtual bool CheckCondition()
+        {
+            return false;
+            //to be overridden
         }
 
        
