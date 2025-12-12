@@ -107,7 +107,7 @@ namespace HRAOrganGallery
 
         void AdjustParent(Transform parent)
         {
-            _parent.position = _adjustedParentPosition.position;
+            _parent.position = adjustedParentPosition.position;
         }
 
         private void CreateCells(

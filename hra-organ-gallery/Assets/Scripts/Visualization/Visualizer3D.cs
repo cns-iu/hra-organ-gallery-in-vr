@@ -133,8 +133,7 @@ public class Visualizer3D : VisualizerBase
                 //and parent it to the parent transform, then move the parent
                 cellObj.transform.parent = _parent;
             });
-
-        _parent.transform.position = _adjustedParentPosition.position;
+        _parent.transform.position = adjustedParentPosition.position;
     }
 
     /// <summary>
