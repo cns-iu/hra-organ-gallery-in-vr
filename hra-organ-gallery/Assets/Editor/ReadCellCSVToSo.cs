@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Assets.Scripts.Shared;
+using System;
 
 namespace HRAOrganGallery
 {
@@ -17,16 +18,14 @@ namespace HRAOrganGallery
         private static int _numberOfColumns = 4;
 
         //fill in the file name here
-        private static string sourceFileName = "3d_cell_positions";
+        private TextAsset csvFile;
 
         //decrease to read in **more** rows from the cell position CSV file
         private static int _readIterator = 1;
 
-        private static string sourceFolder = "Assets/Resources/";
-
         private static string frequencyPostfix = "_frequency";
 
-        private static string savedAssetFolder = "Assets/Resources";
+        private static string savedAssetFolder = "Assets/Resources/HRApop";
 
         private static bool _createDatasetCellTypeFrequency = true;
         private int selectedOption = 0; // Index of the selected option
@@ -53,8 +52,9 @@ namespace HRAOrganGallery
             // Display the description with word wrapping
             EditorGUILayout.HelpBox(description, MessageType.Info);
 
-            sourceFileName = EditorGUILayout.TextField("Source File Name", sourceFileName);
-            sourceFolder = EditorGUILayout.TextField("Source Folder", sourceFolder);
+            csvFile = (TextAsset)EditorGUILayout.ObjectField("CSV File", csvFile, typeof(TextAsset), false);
+
+
             frequencyPostfix = EditorGUILayout.TextField("Frequency Postfix", frequencyPostfix);
             savedAssetFolder = EditorGUILayout.TextField("Save to Folder", savedAssetFolder);
 
@@ -77,14 +77,20 @@ namespace HRAOrganGallery
             }
         }
 
-        public static void ReadCellCSV()
+        public void ReadCellCSV()
         {
-            List<string> allLines =
-                File
-                    .ReadAllLines($"{sourceFolder}/{sourceFileName}.csv")
-                    .ToList();
+            // List<string> allLines =
+            //     File
+            //         .ReadAllLines($"{sourceFolder}/{sourceFileName}.csv")
+            //         .ToList();
+            // SOCellPositionList list =
+            //     ScriptableObject.CreateInstance<SOCellPositionList>();
+
+            List<string> allLines = csvFile.text.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
             SOCellPositionList list =
                 ScriptableObject.CreateInstance<SOCellPositionList>();
+
 
             // initialize counter to name each asset individually
             int iterator = 0;
@@ -130,13 +136,15 @@ namespace HRAOrganGallery
             {
                 AssetDatabase
                     .CreateAsset(Utils.GetCellTypeFrequency(list),
-                    $"{savedAssetFolder}/{sourceFileName}{frequencyPostfix}.asset");
+                    $"{savedAssetFolder}/{csvFile.name}{frequencyPostfix}.asset");
                 AssetDatabase.SaveAssets();
+
+                //string savePath = $"{_saveFolder}/{_saveFileNameBase}_{_sex}_{refOrganName}_{_fileSubpath}_{cellTypeAnnotationTool}.csv";
             }
 
             AssetDatabase
                 .CreateAsset(list,
-                $"{savedAssetFolder}/{sourceFileName}.asset");
+                $"{savedAssetFolder}/{csvFile.name}.asset");
             AssetDatabase.SaveAssets();
         }
     }

@@ -85,6 +85,10 @@ public class Visualizer3D : VisualizerBase
         _scalingFactor = _maxDesiredWidth / _maxVectorOriginal.x;
     }
 
+    /// <summary>
+    /// Build the 3D visualization of cells by going through each cell in the list, instantiating a prefab,
+    /// assigning color based on color scheme, scaling position if desired, and parenting to parent transform
+    /// </summary>
     public override void BuildVisualization()
     {
         //instantiale cells for each entry in the cell list
@@ -94,7 +98,7 @@ public class Visualizer3D : VisualizerBase
             {
                 GameObject cellObj = MakeCell(cell);
 
-                //handle color depending on what type of color map is supplied
+                //handle color depending on what type of color map is supplied (rank/frequency vs. cell type)
                 Color color = AssignColorToCell(cell);
 
                 //assign color
