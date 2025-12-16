@@ -163,10 +163,7 @@ public class RUIFromJson : EditorWindow
 
     async void CallPlacement(SpatialEntity data)
     {
-        string response = await SpatialPlacementAPI.PostRuiLocation(
-            // "heart"
-            jsonFile.name.Split('.').First()
-            );
+        string response = await SpatialPlacementAPI.PostRuiLocation("heart");
         if (response == null)
         {
             Debug.LogError("API did not return a valid response.");
@@ -235,7 +232,8 @@ public static class SpatialPlacementAPI
             return null;
         }
 
-        string ruiJson = file.text; Debug.Log($"using {jsonPathInResources}");
+        string ruiJson = file.text;
+
         string bodyJson =
             "{"
             + "\"target_iri\":\"" + targetIri + "\","
@@ -373,6 +371,13 @@ public class ApiSpatialPlacementResponse
             float rx = x_rotation;
             float ry = y_rotation;
             float rz = z_rotation;
+
+            // Quaternion qx = Quaternion.AngleAxis(rx, Vector3.right);
+            // Quaternion qy = Quaternion.AngleAxis(ry, Vector3.up);
+            // Quaternion qz = Quaternion.AngleAxis(rz, Vector3.forward);
+
+            // // CCF "XYZ" intrinsic rotation → q = qz * qy * qx
+            // return qx * qy * qz;
 
             return Quaternion.Euler(rx, ry, rz);
         }
