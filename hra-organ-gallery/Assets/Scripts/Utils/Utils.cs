@@ -340,6 +340,25 @@ namespace Assets.Scripts.Shared
 
             return frequencySO;
         }
+
+        /// <summary>
+        /// A method to convert a Matrix4x4 to a float array
+        /// </summary>
+        /// <param name="m"></param>
+        /// <returns></returns>
+        public static float[] MatrixToTransformArray(Matrix4x4 m)
+        {
+            float[] a = new float[16];
+            int k = 0;
+
+            // Unity's Matrix4x4 uses m[row, col]
+            for (int row = 0; row < 4; row++)
+                for (int col = 0; col < 4; col++)
+                    a[k++] = m[row, col];
+
+            return a;
+        }
+
         /// <summary>
         /// A method to create tissue blocks and return them as a list
         /// </summary>

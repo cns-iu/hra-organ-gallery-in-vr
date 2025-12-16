@@ -4,6 +4,9 @@ using System;
 using UnityEngine.Networking;
 using System.Text;
 using System.Threading.Tasks;
+using Assets.Scripts.Shared;
+using HRAOrganGallery;
+using System.Linq;
 
 // -----------------------------------------------------
 // Editor Window
@@ -12,6 +15,7 @@ using System.Threading.Tasks;
 public class RUIFromJson : EditorWindow
 {
     private TextAsset jsonFile;
+    [SerializeField] private SONodeArrayFromAPI sceneAsset;
     private string status = "Waiting for JSON file...";
     private GameObject tissueBlockPrefab;
     [SerializeField] private Transform organOriginal;
@@ -20,7 +24,7 @@ public class RUIFromJson : EditorWindow
 
     private SpatialEntity loadedData;
     private Transform cube;
-    private float conversationFactor = 0.001f; // from mm (RUI JSON) to m (Unity)
+    private float conversionFactor = 0.001f; // from mm (RUI JSON) to m (Unity)
 
     [MenuItem("Tools/RUI From JSON")]
     public static void ShowWindow()
@@ -31,27 +35,25 @@ public class RUIFromJson : EditorWindow
     private void OnGUI()
     {
         EditorGUILayout.Space();
-
         jsonFile = (TextAsset)EditorGUILayout.ObjectField("JSON File", jsonFile, typeof(TextAsset), false);
 
         EditorGUILayout.Space();
-
-        pathToTissueBlockPrefab = EditorGUILayout.TextField("Path to Tissue Block Prefab    ", pathToTissueBlockPrefab);
+        pathToTissueBlockPrefab = EditorGUILayout.TextField("Path to Tissue Block Prefab", pathToTissueBlockPrefab);
 
         EditorGUILayout.Space();
 
+        sceneAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Scene Asset", sceneAsset, typeof(SONodeArrayFromAPI), false);
+
+        EditorGUILayout.Space();
+
+        organOriginal = (Transform)EditorGUILayout.ObjectField("Organ Original", organOriginal, typeof(Transform), true);
+
+        EditorGUILayout.Space();
         EditorGUILayout.LabelField("Tissue Block Prefab:", tissueBlockPrefab != null ? tissueBlockPrefab.name : "None");
         if (GUILayout.Button("Load Tissue Block Prefab", GUILayout.Height(25)))
         {
             tissueBlockPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(pathToTissueBlockPrefab);
-            if (tissueBlockPrefab == null)
-            {
-                status = "Failed to load Tissue Block Prefab.";
-            }
-            else
-            {
-                status = $"Loaded Tissue Block Prefab: {tissueBlockPrefab.name}";
-            }
+            status = tissueBlockPrefab ? $"Loaded Tissue Block Prefab: {tissueBlockPrefab.name}" : "Failed to load Tissue Block Prefab.";
         }
 
         cube = (Transform)EditorGUILayout.ObjectField("Cube Transform", cube, typeof(Transform), true);
@@ -62,7 +64,9 @@ public class RUIFromJson : EditorWindow
         if (GUILayout.Button("Load & Parse JSON", GUILayout.Height(30)))
         {
             LoadAndParseJSON();
+            Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
         }
+
         GUI.enabled = true;
 
         EditorGUILayout.Space();
@@ -72,8 +76,33 @@ public class RUIFromJson : EditorWindow
     }
 
     // -----------------------------------------------------
-    // JSON Load + Manual Mapping of @keys
+    // JSON Load + Mapping
     // -----------------------------------------------------
+
+    private Node FindCorrectNode()
+    {
+        Node node = new Node();
+
+        try
+        {
+            node = sceneAsset.nodes.ToList().First(
+            //catches case when using low-LOD models
+            n =>
+            {
+                return n.scenegraph.Split("/")[n.scenegraph.Split("/").Length - 1].Replace(".glb", string.Empty).ToLower() == organOriginal.name.ToLower();
+            }
+            );
+
+            // current.AddComponent<OrganData>().Init(node);
+        }
+        catch (Exception)
+        {
+            Debug.Log($"could not find data for {organOriginal}");
+        }
+        Debug.Log($"Found node for {node.scenegraphNode}.");
+
+        return node;
+    }
 
     private void LoadAndParseJSON()
     {
@@ -87,7 +116,6 @@ public class RUIFromJson : EditorWindow
         {
             string raw = jsonFile.text;
 
-            // Replace @context, @id, @type for Unity-friendly fields
             string processed = raw
                 .Replace("\"@context\"", "\"context\"")
                 .Replace("\"@id\"", "\"id\"")
@@ -102,7 +130,6 @@ public class RUIFromJson : EditorWindow
             }
 
             status = $"Loaded and parsed JSON ({jsonFile.name})";
-
             HandleLoadedData(loadedData);
         }
         catch (Exception ex)
@@ -112,7 +139,7 @@ public class RUIFromJson : EditorWindow
     }
 
     // -----------------------------------------------------
-    // Callback after successful parse
+    // After JSON parsed
     // -----------------------------------------------------
 
     private void HandleLoadedData(SpatialEntity data)
@@ -120,37 +147,76 @@ public class RUIFromJson : EditorWindow
         Debug.Log("✔ JSON Parsed Successfully!");
         Debug.Log(JsonUtility.ToJson(data, true));
 
-        // Debug.Log($"Original Position from JSON: {positionOriginal}");
+        // Set cube scale from RUI dimensions (mm → meters)
+        if (cube != null)
+        {
+            cube.localScale = new Vector3(data.x_dimension, data.y_dimension, data.z_dimension) * conversionFactor;
+            Debug.Log($"Cube scaled to: {cube.localScale}");
+        }
 
-        // cube.position = positionOriginal;
-        cube.localScale = new Vector3(data.x_dimension, data.y_dimension, data.z_dimension) * conversationFactor;
-        Debug.Log($"Cube New Position: {cube.position}");
-
-
-        // Debug.Log($"Organ New Position: {organOriginal.position}");
-
-        CallPlacement();
+        CallPlacement(data);
     }
 
-    async void CallPlacement()
+    // -----------------------------------------------------
+    // API call + place tissue block
+    // -----------------------------------------------------
+
+    async void CallPlacement(SpatialEntity data)
     {
-        string response = await SpatialPlacementAPI.PostRuiLocation("heart","https://purl.humanatlas.io/graph/hra-ccf-body#VHBothSexes");
+        string response = await SpatialPlacementAPI.PostRuiLocation("heart");
+        if (response == null)
+        {
+            Debug.LogError("API did not return a valid response.");
+            return;
+        }
+
         Debug.Log("API response:\n" + response);
 
-        ApiSpatialPlacementResponse placement =
-            ApiSpatialPlacementResponse.FromJson(response);
+        ApiSpatialPlacementResponse placement = ApiSpatialPlacementResponse.FromJson(response);
 
-        Debug.Log("Context: " + placement.context);
-        Debug.Log("ID: " + placement.id);
-        Debug.Log("Type: " + placement.type);
+        Debug.Log("Translation Meters: " + placement.TranslationMeters);
+        Debug.Log("Rotation Quaternion: " + placement.RotationQuaternion);
 
-        Debug.Log("Translation (mm): " +
-            placement.x_translation + ", " +
-            placement.y_translation + ", " +
-            placement.z_translation);
+        // Apply transform to cube
+        GameObject block = GameObject.Instantiate(
+                   tissueBlockPrefab,
+                   Vector3.zero,
+                   Quaternion.identity
+                   );
 
+        block.transform.localScale = new Vector3(data.x_dimension, data.y_dimension, data.z_dimension) * conversionFactor;
+
+        Matrix4x4 matrix = Matrix4x4.TRS(
+                placement.TranslationMeters,
+                placement.RotationQuaternion,
+                block.transform.localScale
+                );
+
+        //apply transformMatrix from scene asset
+        Matrix4x4 adjusted = Utils.ReflectZ() * matrix;
+        // block.transform.localScale = adjusted.lossyScale * 2f;
+        // Matrix4x4 reflected = ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
+
+        block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
+        block.transform.localScale = adjusted.lossyScale;
+        // createdBlocks.Add(block.transform);
+        // block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i], nodeArray.nodes[0].reference_organ); //add ref organ name also
+        // block.transform.parent = organ;
+
+
+        // if (cube != null)
+        // {
+        //     cube.localPosition = placement.TranslationMeters;
+        //     cube.localRotation = placement.RotationQuaternion;
+
+        //     Debug.Log("✔ Applied API placement to cube");
+        // }
     }
 }
+
+// -----------------------------------------------------
+// API POST CALL
+// -----------------------------------------------------
 
 public static class SpatialPlacementAPI
 {
@@ -168,7 +234,6 @@ public static class SpatialPlacementAPI
 
         string ruiJson = file.text;
 
-        // Build correct JSON wrapper
         string bodyJson =
             "{"
             + "\"target_iri\":\"" + targetIri + "\","
@@ -177,11 +242,11 @@ public static class SpatialPlacementAPI
 
         byte[] bodyRaw = Encoding.UTF8.GetBytes(bodyJson);
 
-        // --- CRITICAL FIXES ---
         UnityWebRequest req = new UnityWebRequest(ENDPOINT);
-        req.method = UnityWebRequest.kHttpVerbPOST;       // MUST explicitly set POST
-        req.uploadHandler = new UploadHandlerRaw(bodyRaw); // MUST be assigned to enable POST
-        req.downloadHandler = new DownloadHandlerBuffer(); // Capture response
+        req.method = UnityWebRequest.kHttpVerbPOST;
+        req.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        req.downloadHandler = new DownloadHandlerBuffer();
+        req.chunkedTransfer = false; // CRITICAL for AWS CloudFront
 
         req.SetRequestHeader("Content-Type", "application/json");
         req.SetRequestHeader("Accept", "application/json");
@@ -190,7 +255,6 @@ public static class SpatialPlacementAPI
         while (!async.isDone)
             await Task.Yield();
 
-        // If request reaches server, req.result should not be "MethodNotAllowed"
         if (req.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError("POST Error: " + req.error);
@@ -202,18 +266,18 @@ public static class SpatialPlacementAPI
     }
 }
 
+// -----------------------------------------------------
+// Data Classes (SpatialEntity)
+// -----------------------------------------------------
 
 
-// -----------------------------------------------------
-// Data Classes (Serializable for Unity JsonUtility)
-// -----------------------------------------------------
 
 [Serializable]
 public class SpatialEntity
 {
-    public string context;      // maps @context
-    public string id;           // maps @id
-    public string type;         // maps @type
+    public string context;
+    public string id;
+    public string type;
 
     public string creator;
     public string creator_first_name;
@@ -237,9 +301,9 @@ public class SpatialEntity
 [Serializable]
 public class SpatialPlacement
 {
-    public string context;  // maps @context
-    public string id;       // maps @id
-    public string type;     // maps @type
+    public string context;
+    public string id;
+    public string type;
 
     public string target;
     public string placement_date;
@@ -261,15 +325,16 @@ public class SpatialPlacement
     public string translation_units;
 }
 
+// -----------------------------------------------------
+// API SpatialPlacementResponse (with meters conversion)
+// -----------------------------------------------------
+
 [Serializable]
 public class ApiSpatialPlacementResponse
 {
-    // Because JsonUtility does not allow @ in variable names,
-    // we map them manually via helper fields and post-processing.
-
-    public string context;   // maps "@context"
-    public string id;        // maps "@id"
-    public string type;      // maps "@type"
+    public string context;
+    public string id;
+    public string type;
 
     public string source;
     public string target;
@@ -286,19 +351,44 @@ public class ApiSpatialPlacementResponse
     public string rotation_order;
     public string rotation_units;
 
-    public float x_translation;
-    public float y_translation;
-    public float z_translation;
+    public float x_translation; // mm
+    public float y_translation; // mm
+    public float z_translation; // mm
     public string translation_units;
 
-    // Convert raw JSON before feeding into JsonUtility
+    private const float MM_TO_M = 1f / 1000f;
+
+    // Convert mm → meters
+    public Vector3 TranslationMeters =>
+        new Vector3(x_translation * MM_TO_M,
+                    y_translation * MM_TO_M,
+                    z_translation * MM_TO_M);
+
+    public Quaternion RotationQuaternion
+    {
+        get
+        {
+            float rx = x_rotation;
+            float ry = y_rotation;
+            float rz = z_rotation;
+
+            // Quaternion qx = Quaternion.AngleAxis(rx, Vector3.right);
+            // Quaternion qy = Quaternion.AngleAxis(ry, Vector3.up);
+            // Quaternion qz = Quaternion.AngleAxis(rz, Vector3.forward);
+
+            // // CCF "XYZ" intrinsic rotation → q = qz * qy * qx
+            // return qx * qy * qz;
+
+            return Quaternion.Euler(rx, ry, rz);
+        }
+    }
+
+    // Load JSON and fix @keys
     public static ApiSpatialPlacementResponse FromJson(string json)
     {
-        // Replace problematic @ keys with valid C# identifiers
         json = json.Replace("\"@context\"", "\"context\"")
                    .Replace("\"@id\"", "\"id\"")
                    .Replace("\"@type\"", "\"type\"");
-
         return JsonUtility.FromJson<ApiSpatialPlacementResponse>(json);
     }
 }
