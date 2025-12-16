@@ -1,6 +1,9 @@
 using UnityEditor;
 using UnityEngine;
 using System;
+using UnityEngine.Networking;
+using System.Text;
+using System.Threading.Tasks;
 
 // -----------------------------------------------------
 // Editor Window
@@ -64,6 +67,8 @@ public class RUIFromJson : EditorWindow
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Status:", status);
+
+
     }
 
     // -----------------------------------------------------
@@ -115,17 +120,89 @@ public class RUIFromJson : EditorWindow
         Debug.Log("✔ JSON Parsed Successfully!");
         Debug.Log(JsonUtility.ToJson(data, true));
 
-        Vector3 positionOriginal = new Vector3(data.placement.x_translation, data.placement.y_translation, data.placement.z_translation) * conversationFactor;
-        Debug.Log($"Original Position from JSON: {positionOriginal}");
+        // Debug.Log($"Original Position from JSON: {positionOriginal}");
 
-        cube.position = positionOriginal;
+        // cube.position = positionOriginal;
         cube.localScale = new Vector3(data.x_dimension, data.y_dimension, data.z_dimension) * conversationFactor;
         Debug.Log($"Cube New Position: {cube.position}");
 
-        
-        Debug.Log($"Organ New Position: {organOriginal.position}");
+
+        // Debug.Log($"Organ New Position: {organOriginal.position}");
+
+        CallPlacement();
+    }
+
+    async void CallPlacement()
+    {
+        string response = await SpatialPlacementAPI.PostRuiLocation("heart","https://purl.humanatlas.io/graph/hra-ccf-body#VHBothSexes");
+        Debug.Log("API response:\n" + response);
+
+        ApiSpatialPlacementResponse placement =
+            ApiSpatialPlacementResponse.FromJson(response);
+
+        Debug.Log("Context: " + placement.context);
+        Debug.Log("ID: " + placement.id);
+        Debug.Log("Type: " + placement.type);
+
+        Debug.Log("Translation (mm): " +
+            placement.x_translation + ", " +
+            placement.y_translation + ", " +
+            placement.z_translation);
+
     }
 }
+
+public static class SpatialPlacementAPI
+{
+    private const string ENDPOINT = "https://apps.humanatlas.io/api/v1/get-spatial-placement";
+
+    public static async Task<string> PostRuiLocation(string jsonPathInResources,
+        string targetIri = "https://purl.humanatlas.io/graph/hra-ccf-body#VHBothSexes")
+    {
+        TextAsset file = Resources.Load<TextAsset>(jsonPathInResources);
+        if (file == null)
+        {
+            Debug.LogError("Cannot find Resources/" + jsonPathInResources);
+            return null;
+        }
+
+        string ruiJson = file.text;
+
+        // Build correct JSON wrapper
+        string bodyJson =
+            "{"
+            + "\"target_iri\":\"" + targetIri + "\","
+            + "\"rui_location\":" + ruiJson
+            + "}";
+
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(bodyJson);
+
+        // --- CRITICAL FIXES ---
+        UnityWebRequest req = new UnityWebRequest(ENDPOINT);
+        req.method = UnityWebRequest.kHttpVerbPOST;       // MUST explicitly set POST
+        req.uploadHandler = new UploadHandlerRaw(bodyRaw); // MUST be assigned to enable POST
+        req.downloadHandler = new DownloadHandlerBuffer(); // Capture response
+
+        req.SetRequestHeader("Content-Type", "application/json");
+        req.SetRequestHeader("Accept", "application/json");
+
+        var async = req.SendWebRequest();
+        while (!async.isDone)
+            await Task.Yield();
+
+        // If request reaches server, req.result should not be "MethodNotAllowed"
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError("POST Error: " + req.error);
+            Debug.LogError("Response: " + req.downloadHandler.text);
+            return null;
+        }
+
+        return req.downloadHandler.text;
+    }
+}
+
+
 
 // -----------------------------------------------------
 // Data Classes (Serializable for Unity JsonUtility)
@@ -182,4 +259,46 @@ public class SpatialPlacement
     public float y_translation;
     public float z_translation;
     public string translation_units;
+}
+
+[Serializable]
+public class ApiSpatialPlacementResponse
+{
+    // Because JsonUtility does not allow @ in variable names,
+    // we map them manually via helper fields and post-processing.
+
+    public string context;   // maps "@context"
+    public string id;        // maps "@id"
+    public string type;      // maps "@type"
+
+    public string source;
+    public string target;
+    public string placement_date;
+
+    public float x_scaling;
+    public float y_scaling;
+    public float z_scaling;
+    public string scaling_units;
+
+    public float x_rotation;
+    public float y_rotation;
+    public float z_rotation;
+    public string rotation_order;
+    public string rotation_units;
+
+    public float x_translation;
+    public float y_translation;
+    public float z_translation;
+    public string translation_units;
+
+    // Convert raw JSON before feeding into JsonUtility
+    public static ApiSpatialPlacementResponse FromJson(string json)
+    {
+        // Replace problematic @ keys with valid C# identifiers
+        json = json.Replace("\"@context\"", "\"context\"")
+                   .Replace("\"@id\"", "\"id\"")
+                   .Replace("\"@type\"", "\"type\"");
+
+        return JsonUtility.FromJson<ApiSpatialPlacementResponse>(json);
+    }
 }
