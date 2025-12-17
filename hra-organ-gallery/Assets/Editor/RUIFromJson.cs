@@ -154,16 +154,16 @@ public class RUIFromJson : EditorWindow
             Debug.Log($"Cube scaled to: {cube.localScale}");
         }
 
-        CallPlacement(data);
+        CallPlacement(data, jsonFile.name.Split('.')[0]);
     }
 
     // -----------------------------------------------------
     // API call + place tissue block
     // -----------------------------------------------------
 
-    async void CallPlacement(SpatialEntity data)
+    async void CallPlacement(SpatialEntity data, string jsonPathInResources)
     {
-        string response = await SpatialPlacementAPI.PostRuiLocation("heart");
+        string response = await SpatialPlacementAPI.PostRuiLocation(jsonPathInResources);
         if (response == null)
         {
             Debug.LogError("API did not return a valid response.");
@@ -191,26 +191,11 @@ public class RUIFromJson : EditorWindow
                 placement.RotationQuaternion,
                 block.transform.localScale
                 );
-
-        //apply transformMatrix from scene asset
+        
         Matrix4x4 adjusted = Utils.ReflectZ() * matrix;
-        // block.transform.localScale = adjusted.lossyScale * 2f;
-        // Matrix4x4 reflected = ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
 
         block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
         block.transform.localScale = adjusted.lossyScale;
-        // createdBlocks.Add(block.transform);
-        // block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i], nodeArray.nodes[0].reference_organ); //add ref organ name also
-        // block.transform.parent = organ;
-
-
-        // if (cube != null)
-        // {
-        //     cube.localPosition = placement.TranslationMeters;
-        //     cube.localRotation = placement.RotationQuaternion;
-
-        //     Debug.Log("✔ Applied API placement to cube");
-        // }
     }
 }
 
