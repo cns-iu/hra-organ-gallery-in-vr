@@ -376,20 +376,21 @@ namespace Assets.Scripts.Shared
                 Node current = nodeArray.nodes[i];
                 if (!string.IsNullOrEmpty(current.tooltip)) continue; //guard clause to not create a tissue block for the reference organ
 
-                //make new tissue block
+                Matrix4x4 reflected = ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
                 GameObject block = GameObject.Instantiate(
                     tissueBlockPrefab,
-                    Vector3.zero,
-                    Quaternion.identity
-                    );
+                    reflected.GetPosition(),
+                    reflected.rotation
+           );
+
+                block.transform.localScale = reflected.lossyScale * 2f;
 
                 //apply transformMatrix from scene asset
-                Matrix4x4 adjusted = ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
-
-                // Matrix4x4 reflected = ReflectZ() * MatrixExtensions.BuildMatrix(current.transformMatrix);
+                Matrix4x4 adjusted = ReflectZ() * MatrixExtensions.BuildMatrix(sceneAsset.nodes.ToList().Where(
+                        n => n.entityId == current.entityId
+                    ).First().transformMatrix);
 
                 block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
-                block.transform.localScale = adjusted.lossyScale * 2f;
                 createdBlocks.Add(block.transform);
                 block.AddComponent<TissueBlockData>().Init(nodeArray.nodes[i], nodeArray.nodes[0].reference_organ); //add ref organ name also
                 block.transform.parent = organ;
