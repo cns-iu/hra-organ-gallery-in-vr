@@ -147,15 +147,33 @@ public class RUIFromJson : EditorWindow
         Debug.Log("✔ JSON Parsed Successfully!");
         Debug.Log(JsonUtility.ToJson(data, true));
 
-        // Set cube scale from RUI dimensions (mm → meters)
+        // Scale cube from dimensions
         if (cube != null)
         {
-            cube.localScale = new Vector3(data.x_dimension, data.y_dimension, data.z_dimension) * conversionFactor;
+            cube.localScale = new Vector3(
+                data.x_dimension,
+                data.y_dimension,
+                data.z_dimension
+            ) * conversionFactor;
+
             Debug.Log($"Cube scaled to: {cube.localScale}");
         }
 
+        // Apply spatial placement from JSON
+        Matrix4x4 placementMatrix = ApplySpatialPlacement(data.placement);
+
+        // Set cube transform
+        cube.SetPositionAndRotation(
+            placementMatrix.GetPosition(),
+            placementMatrix.rotation
+        );
+
+        cube.localScale = placementMatrix.lossyScale;
+
+        // Continue with API placement if needed
         CallPlacement(data, jsonFile.name.Split('.')[0]);
     }
+
 
     // -----------------------------------------------------
     // API call + place tissue block
@@ -191,11 +209,73 @@ public class RUIFromJson : EditorWindow
                 placement.RotationQuaternion,
                 block.transform.localScale
                 );
-        
+
         Matrix4x4 adjusted = Utils.ReflectZ() * matrix;
 
         block.transform.SetPositionAndRotation(adjusted.GetPosition(), adjusted.rotation);
         block.transform.localScale = adjusted.lossyScale;
+    }
+
+    private static Matrix4x4 ApplySpatialPlacement(SpatialPlacement p)
+    {
+        // 1. Compute translation with unit scaling
+        float factor = GetScaleFactor(p.translation_units);
+        Vector3 T = new Vector3(
+            p.x_translation * factor,
+            p.y_translation * factor,
+            p.z_translation * factor
+        );
+
+        // 2. Rotation (convert degrees → radians → Unity degrees)
+        Vector3 Rradians = new Vector3(
+            Mathf.Deg2Rad * p.x_rotation,
+            Mathf.Deg2Rad * p.y_rotation,
+            Mathf.Deg2Rad * p.z_rotation
+        );
+
+        // Unity expects degrees, so convert back
+        Vector3 Rdeg = Rradians * Mathf.Rad2Deg;
+
+        Quaternion Q = Quaternion.Euler(Rdeg);
+
+        // 3. Scaling
+        Vector3 S = new Vector3(
+            p.x_scaling,
+            p.y_scaling,
+            p.z_scaling
+        );
+
+        // Build matrix
+        Matrix4x4 M = Matrix4x4.TRS(T, Q, S);
+
+        return M;
+    }
+
+    private static float GetScaleFactor(string units)
+    {
+        if (units == null) return 1f;
+
+        switch (units.ToLower())
+        {
+            case "mm":
+            case "millimeter":
+            case "millimeters":
+                return 0.001f;
+
+            case "cm":
+            case "centimeter":
+            case "centimeters":
+                return 0.01f;
+
+            case "m":
+            case "meter":
+            case "meters":
+                return 1f;
+
+            default:
+                Debug.LogWarning("Unknown translation units: " + units);
+                return 1f;
+        }
     }
 }
 
@@ -249,6 +329,9 @@ public static class SpatialPlacementAPI
 
         return req.downloadHandler.text;
     }
+
+
+
 }
 
 // -----------------------------------------------------
