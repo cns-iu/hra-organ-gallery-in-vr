@@ -12,7 +12,6 @@ namespace HRAOrganGallery
         [Header("Scene Settings")]
         [SerializeField] private SONodeArrayFromAPI sceneAsset;
         [SerializeField] private string pathToSceneAsset = "Assets/ScriptableObjects/Scene/sceneAsset.asset";
-        [SerializeField] private SONodeArrayFromAPI hiResOrganAsset;
         [SerializeField] private NodeArray _highResOrganNodeArray;
 
         [Header("Organ Settings")]
@@ -61,8 +60,6 @@ namespace HRAOrganGallery
 
             // hi-res organ asset
             EditorGUILayout.BeginHorizontal();
-
-            hiResOrganAsset = (SONodeArrayFromAPI)EditorGUILayout.ObjectField("Hi-Res Organ Asset", hiResOrganAsset, typeof(SONodeArrayFromAPI), false);
 
 
             // tissue block prefab
@@ -182,14 +179,10 @@ namespace HRAOrganGallery
 
 
             NodeArray useNodes = new NodeArray();
-            //clear TissueBlocks
-            // tissueBlocksList.Clear();
 
             //copy nodes from asset to NodeArray
-            useNodes.nodes = hiResOrganAsset.nodes;
-
             //keep only the desired extraction sites
-            useNodes.nodes = useNodes.nodes.Where(node =>
+            useNodes.nodes = sceneAsset.nodes.Where(node =>
                 extractionSiteIrisToShow.Contains(node.entityId)).ToArray();
 
             useNodes.nodes.ToList().ForEach(n =>
@@ -225,21 +218,7 @@ namespace HRAOrganGallery
             Debug.Log($"Found node for {node.scenegraphNode}.");
 
             return node;
-            //place organ by transform matrix from Node
-
         }
-
-        // private void PlaceOrgan(GameObject organ, Node node) //-1, 1, -1 -> for scale
-        // {
-        //     Matrix4x4 reflected = Utils.ReflectZ() * MatrixExtensions.BuildMatrix(node.transformMatrix);
-        //     organ.transform.position = reflected.GetPosition();
-        //     organ.transform.rotation = new Quaternion(0f, 0f, 0f, 1f); //hard-coded to avoid bug when running natively on Quest 2
-        //     organ.transform.localScale = new Vector3(
-        //         reflected.lossyScale.x,
-        //         reflected.lossyScale.y,
-        //         -reflected.lossyScale.z
-        //     );
-        // }
 
         private void AddMaterialToTissueBlocks()
         {
@@ -251,51 +230,6 @@ namespace HRAOrganGallery
                 }
 
             });
-        }
-
-        private void MatchOrganCallerTransform()
-        {
-            organOriginal.position = targetTransform.position;               // simulates _platform
-            organOriginal.rotation = Quaternion.identity;                    // same as OrganCaller
-            organOriginal.localScale = new Vector3(-1f, 1f, -1f);            // same mirror
-        }
-
-
-        private void CreateExtractionSites(SONodeArrayFromAPI hiResAsset)
-        {
-            List<Node> matchingNodes = new List<Node>();
-
-            matchingNodes = hiResAsset.nodes.Where(node =>
-                extractionSiteIrisToShow.Contains(node.entityId)).ToList();
-
-
-            if (matchingNodes.Count > 0)
-            {
-                matchingNodes.ForEach(node =>
-                {
-                    tissueBlocksList =
-                    Utils.CreateTissueBlocks(
-                        new NodeArray { nodes = new Node[] { node } },
-                        sceneAsset,
-                        organOriginal,
-                        tissueBlockPrefab
-                        );
-                    // Matrix4x4 nodeMatrix = MatrixExtensions.BuildMatrix(node.transformMatrix);
-                    // Vector3 position = Utils.ReflectZ().MultiplyPoint3x4(nodeMatrix.GetPosition());
-                    // GameObject tissueBlock = PrefabUtility.InstantiatePrefab(tissueBlockPrefab) as GameObject;
-                    // tissueBlock.transform.position = position;
-                    // tissueBlock.transform.SetParent(targetTransform);
-                    // tissueBlocksList.Add(tissueBlock.transform);
-
-                    Debug.Log($"Created tissue block with entity ID: {node.entityId}.");
-                });
-
-            }
-            else
-            {
-
-            }
-
         }
 
         private void CreateAssetLoadButton<T>(string label, ref T field, string assetPath) where T : UnityEngine.Object
