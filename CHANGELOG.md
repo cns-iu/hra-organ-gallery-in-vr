@@ -4,12 +4,13 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## v2.0 - TBA
+## v2.0 - 2025-12-19
 
-### To be added in v2.0
+### Added in v2.0
 
-* Adding initial cell type populations for heart (2D and 3D)
-* Implementing new work table metaphor with numerical scale
+* Added initial cell type populations for female heart (2D and 3D) on level 10<sup>-1</sup>
+* Added elevator transition for 10<sup>-1</sup> level
+* Added scene with Bader-Xing liver data on 10<sup>-4</sup> level
 
 ## v1.6 - 2025-12-10
 
