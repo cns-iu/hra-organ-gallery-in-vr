@@ -158,8 +158,7 @@ Transform:
   m_LocalPosition: {x: -328.7751, y: -236.3165, z: 22.297485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 355071777}
+  m_Children: []
   m_Father: {fileID: 1619076969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &298964279
@@ -176,12 +175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
---- !u!4 &355071777 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-    type: 3}
-  m_PrefabInstance: {fileID: 1418603832}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &459100050
 GameObject:
   m_ObjectHideFlags: 0
@@ -214,6 +207,12 @@ Transform:
   - {fileID: 1322845466}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &725158054 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
+    type: 3}
+  m_PrefabInstance: {fileID: 1403239870}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &802108819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -351,7 +350,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: c07545ce65837f04db1519fa8ceb9384, type: 2}
+      objectReference: {fileID: 2100000, guid: 21cd2a53582724e079b835c72afa00e6, type: 2}
     - target: {fileID: 8896215426731115279, guid: 455c620af17232c4eaed289b1a6974fb,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -360,7 +359,23 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -2326072838958679035, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802108825}
+    - targetCorrespondingSourceObject: {fileID: -2326072838958679035, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802108823}
+    - targetCorrespondingSourceObject: {fileID: -2326072838958679035, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802108822}
+    - targetCorrespondingSourceObject: {fileID: -2326072838958679035, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802108826}
   m_SourcePrefab: {fileID: 9199261849990390558, guid: 455c620af17232c4eaed289b1a6974fb,
     type: 3}
 --- !u!4 &802108820 stripped
@@ -369,6 +384,236 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 802108819}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &802108821 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2326072838958679035, guid: 455c620af17232c4eaed289b1a6974fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 802108819}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &802108822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802108821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 1
+  m_TwoHandedRotationMode: 1
+  m_AllowOneHandedScaling: 1
+  m_AllowTwoHandedScaling: 1
+  m_OneHandedScaleSpeed: 0.5
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25
+--- !u!65 &802108823
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802108821}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &802108825
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802108821}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &802108826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802108821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_DistanceCalculationMode: 0
+  m_SelectMode: 1
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_OnFirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnLastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectCanceled:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnActivate:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnDeactivate:
+    m_PersistentCalls:
+      m_Calls: []
+  m_AttachTransform: {fileID: 0}
+  m_SecondaryAttachTransform: {fileID: 0}
+  m_UseDynamicAttach: 1
+  m_MatchAttachPosition: 1
+  m_MatchAttachRotation: 1
+  m_SnapToColliderVolume: 1
+  m_ReinitializeDynamicAttachEverySingleGrab: 1
+  m_AttachEaseInTime: 0.15
+  m_MovementType: 2
+  m_VelocityDamping: 1
+  m_VelocityScale: 1
+  m_AngularVelocityDamping: 1
+  m_AngularVelocityScale: 1
+  m_TrackPosition: 1
+  m_SmoothPosition: 1
+  m_SmoothPositionAmount: 5
+  m_TightenPosition: 0.5
+  m_TrackRotation: 1
+  m_SmoothRotation: 1
+  m_SmoothRotationAmount: 5
+  m_TightenRotation: 0.5
+  m_TrackScale: 1
+  m_SmoothScale: 0
+  m_SmoothScaleAmount: 8
+  m_TightenScale: 0.1
+  m_ThrowOnDetach: 1
+  m_ThrowSmoothingDuration: 0.25
+  m_ThrowSmoothingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_ThrowVelocityScale: 1.5
+  m_ThrowAngularVelocityScale: 1
+  m_ForceGravityOnDetach: 0
+  m_RetainTransformParent: 0
+  m_AttachPointCompatibilityMode: 0
+  m_StartingSingleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 0}
+  m_AddDefaultGrabTransformers: 1
 --- !u!1 &979131362
 GameObject:
   m_ObjectHideFlags: 0
@@ -487,7 +732,7 @@ Transform:
   - {fileID: 1330286403}
   - {fileID: 1882521390}
   - {fileID: 1594489297}
-  m_Father: {fileID: 1619076969}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1270750048
 GameObject:
@@ -587,7 +832,7 @@ PrefabInstance:
     - target: {fileID: 7787876618322678590, guid: 81162449f9e793443b15f646d825b78f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.58
+      value: -14.33
       objectReference: {fileID: 0}
     - target: {fileID: 7787876618322678590, guid: 81162449f9e793443b15f646d825b78f,
         type: 3}
@@ -597,7 +842,7 @@ PrefabInstance:
     - target: {fileID: 7787876618322678590, guid: 81162449f9e793443b15f646d825b78f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.16
+      value: -11.02
       objectReference: {fileID: 0}
     - target: {fileID: 7787876618322678590, guid: 81162449f9e793443b15f646d825b78f,
         type: 3}
@@ -645,950 +890,129 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1330286402}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1418603832
+--- !u!1001 &1403239870
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 298964278}
+    m_TransformParent: {fileID: 1619076969}
     m_Modifications:
-    - target: {fileID: 224643455416382910, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 224643455416382910, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: _colliders.Array.data[0]
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 224643455416382910, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 224643455416382910, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: _colliders.Array.data[1]
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_System
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandMoveAction.m_Action.m_Id
-      value: 9c4aaebc-2219-4b54-8263-3196c7c60682
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_Action.m_Id
-      value: 5089f0df-04fd-408a-876b-ed99729ec5ef
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_System
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_Action.m_Id
-      value: 4a885024-1365-48a4-974b-4415d148388f
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandTurnAction.m_Action.m_Id
-      value: 80a627a5-4205-4f5d-b65a-8dec0047e92d
-      objectReference: {fileID: 0}
-    - target: {fileID: 2085042979994724173, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UseForceGrab
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2085042979994724173, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2085042979994724173, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2085042979994724173, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2085042979994724173, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
-      propertyPath: m_InteractionLayers.m_Bits
-      value: 4294967295
+      propertyPath: m_BlockUIOnInteractableSelection
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2147508094105641100, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2147508094105641100, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_Name
       value: pre_XR Origin
       objectReference: {fileID: 0}
-    - target: {fileID: 2810236253440649608, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2810236253440649608, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: _colliders.Array.data[0]
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2810236253440649608, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2810236253440649608, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: _colliders.Array.data[1]
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2836891466958874383, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UseForceGrab
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2836891466958874383, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 2836891466958874383, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2836891466958874383, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InteractionLayers.m_Bits
-      value: 4294967295
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 328.7751
+      value: -9.704
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 236.3165
+      value: -0.273
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.297485
+      value: -6.85
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalRotation.y
       value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 90
       objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 3317629756968725239, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5039932979032068911, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 5039932979032068911, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 5039932979032068911, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AllowHoveredActivate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ModelPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AnimateModel
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Id
-      value: fba3b67b-8af1-4873-afda-e012bb949ecb
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Id
-      value: e3bf7e42-063c-4725-8aa9-958e9a4f9d46
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Id
-      value: 69f4177a-e51d-4bd3-8be9-4dcaa5f67316
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_Id
-      value: 58183496-df27-4cc2-9cf9-99698e7ae551
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_Id
-      value: f927e390-9ab5-4d8b-8ddf-07c672dbe6a4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIScrollAction.m_Action.m_Id
-      value: 28295ab8-1cbe-48a0-b5b4-be4cca67f37f
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_IsTrackedAction.m_Action.m_Id
-      value: a43343c5-4f5a-473d-b3f7-cc3262fcbf53
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleDeltaAction.m_Action.m_Id
-      value: 91552583-c76c-4387-a97d-79146d76e3d8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleToggleAction.m_Action.m_Id
-      value: a53797c9-2819-4352-8f70-f32f86e6afb4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Id
-      value: 235d77d2-38a6-4b04-86df-30e4386a4838
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Id
-      value: b4f62ee5-8f39-4f90-89a7-0b4380b70815
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_Id
-      value: 03e712ca-0d03-44ce-a157-aa4dcdd55eef
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Id
-      value: e3c2964f-1c39-42a5-82d0-2c8b9be430cd
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Id
-      value: 4809a304-611e-4fce-a80a-6e1e0ecb2f93
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Name
-      value: Select Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_Id
-      value: 3d72dee9-4a31-4205-a216-f8115512f9aa
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Type
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Name
-      value: UI Press Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Name
-      value: Activate Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_Id
-      value: 5d6b95bb-6a6e-47d5-be6c-b03d5b7776af
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_Id
-      value: b6f9d965-c43a-46e7-832e-bd28fa602365
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_ExpectedControlType
-      value: Vector3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_ExpectedControlType
-      value: Quaternion
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_ExpectedControlType
-      value: Integer
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ModelPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AnimateModel
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Id
-      value: eee108e5-4968-45be-bbf7-07e0d0464348
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Id
-      value: adc68469-196e-472b-ac80-053ef8081ad0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Id
-      value: 9d44e996-d916-4b7f-851b-141682afcfe6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_Id
-      value: 8020729e-19a1-49ee-ae08-4e822765aee3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_Id
-      value: 9c8d0fb7-f788-4583-8ffe-4ace3d948300
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIScrollAction.m_Action.m_Id
-      value: 9b674743-468f-46db-b5c4-170b74dbd9f0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_IsTrackedAction.m_Action.m_Id
-      value: d16aeb77-cf63-4188-a7af-178ce3681d9a
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleDeltaAction.m_Action.m_Id
-      value: 3d1a4e1f-17e4-4d82-9038-0b945320d326
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleToggleAction.m_Action.m_Id
-      value: 2a385e09-34ff-4038-82d8-22e6e631af7d
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Id
-      value: af6a056d-0566-492b-ae1d-96cf52b2bf17
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Id
-      value: aeba61cd-a018-48ad-bd36-211031048e14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_Id
-      value: 6765b686-1bd5-4f75-91c1-3961e69de998
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Id
-      value: 01e604a3-b513-4d30-99ed-1c8ad4fdf511
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Id
-      value: 4d88d198-29eb-4d30-bc04-779148205558
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Name
-      value: Select Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_Id
-      value: a683929a-8353-4530-bbdb-d326a957d272
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Type
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Name
-      value: UI Press Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Name
-      value: Activate Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_Id
-      value: 334e0f08-d331-4f94-82a3-4e527b8e3eae
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_Id
-      value: cce44d69-a903-4419-b9ec-0aeba6a96513
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_ExpectedControlType
-      value: Vector3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_ExpectedControlType
-      value: Quaternion
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_ExpectedControlType
-      value: Integer
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 6848937775949465519, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_BendingEnabledInteractionLayers.m_Bits
       value: 51
       objectReference: {fileID: 0}
-    - target: {fileID: 8058100963052054923, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: _providers.Array.data[0]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8058100963052054923, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: _providers.Array.data[1]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8283921163024605075, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActionAssets.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8707779354395941758, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 8707779354395941758, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9160309808552747102, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
+    - target: {fileID: 9160309808552747102, guid: 7d5e21585814e8f44a14a2f2ff790424,
         type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 9160309808552747102, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AllowHoveredActivate
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1444590015219747663, guid: a2bdfe7f5a0db3c47aa4d058978384a7, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a2bdfe7f5a0db3c47aa4d058978384a7, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 7d5e21585814e8f44a14a2f2ff790424, type: 3}
 --- !u!1001 &1450020306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1625,7 +1049,7 @@ PrefabInstance:
     - target: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.734
+      value: -7.016
       objectReference: {fileID: 0}
     - target: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
         type: 3}
@@ -1635,7 +1059,7 @@ PrefabInstance:
     - target: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.271
+      value: -5.1310005
       objectReference: {fileID: 0}
     - target: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
         type: 3}
@@ -1678,6 +1102,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
         type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1966496525}
+    - targetCorrespondingSourceObject: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
+        type: 3}
+      insertIndex: -1
       addedObject: {fileID: 802108820}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 9199261849990390558, guid: 32dd7002e989b6243858c0abb905270c,
@@ -1687,910 +1115,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -1396816585435766501, guid: 32dd7002e989b6243858c0abb905270c,
     type: 3}
   m_PrefabInstance: {fileID: 1450020306}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1473195712
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1619076969}
-    m_Modifications:
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_System
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandMoveAction.m_Action.m_Id
-      value: 9c4aaebc-2219-4b54-8263-3196c7c60682
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_Action.m_Id
-      value: 5089f0df-04fd-408a-876b-ed99729ec5ef
-      objectReference: {fileID: 0}
-    - target: {fileID: 821372111454374329, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandMoveAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_System
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_Action.m_Id
-      value: 4a885024-1365-48a4-974b-4415d148388f
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LeftHandTurnAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1433239482133575190, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RightHandTurnAction.m_Action.m_Id
-      value: 80a627a5-4205-4f5d-b65a-8dec0047e92d
-      objectReference: {fileID: 0}
-    - target: {fileID: 2085042979994724173, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UseForceGrab
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2085042979994724173, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InteractionLayers.m_Bits
-      value: 4294967295
-      objectReference: {fileID: 0}
-    - target: {fileID: 2147508094105641100, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_Name
-      value: pre_XR Origin
-      objectReference: {fileID: 0}
-    - target: {fileID: 2147508094105641100, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2836891466958874383, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UseForceGrab
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2836891466958874383, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InteractionLayers.m_Bits
-      value: 4294967295
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5039932979032068911, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AllowHoveredActivate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ModelPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AnimateModel
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Id
-      value: fba3b67b-8af1-4873-afda-e012bb949ecb
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Id
-      value: e3bf7e42-063c-4725-8aa9-958e9a4f9d46
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Id
-      value: 69f4177a-e51d-4bd3-8be9-4dcaa5f67316
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_Id
-      value: 58183496-df27-4cc2-9cf9-99698e7ae551
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_Id
-      value: f927e390-9ab5-4d8b-8ddf-07c672dbe6a4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIScrollAction.m_Action.m_Id
-      value: 28295ab8-1cbe-48a0-b5b4-be4cca67f37f
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_IsTrackedAction.m_Action.m_Id
-      value: a43343c5-4f5a-473d-b3f7-cc3262fcbf53
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleDeltaAction.m_Action.m_Id
-      value: 91552583-c76c-4387-a97d-79146d76e3d8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleToggleAction.m_Action.m_Id
-      value: a53797c9-2819-4352-8f70-f32f86e6afb4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Id
-      value: 235d77d2-38a6-4b04-86df-30e4386a4838
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Id
-      value: b4f62ee5-8f39-4f90-89a7-0b4380b70815
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_Id
-      value: 03e712ca-0d03-44ce-a157-aa4dcdd55eef
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Id
-      value: e3c2964f-1c39-42a5-82d0-2c8b9be430cd
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Id
-      value: 4809a304-611e-4fce-a80a-6e1e0ecb2f93
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Name
-      value: Select Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_Id
-      value: 3d72dee9-4a31-4205-a216-f8115512f9aa
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Type
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Name
-      value: UI Press Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Name
-      value: Activate Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_Id
-      value: 5d6b95bb-6a6e-47d5-be6c-b03d5b7776af
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_Id
-      value: b6f9d965-c43a-46e7-832e-bd28fa602365
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_ExpectedControlType
-      value: Vector3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_ExpectedControlType
-      value: Quaternion
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_ExpectedControlType
-      value: Integer
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5636429952453402469, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ModelPrefab
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AnimateModel
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Id
-      value: eee108e5-4968-45be-bbf7-07e0d0464348
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Id
-      value: adc68469-196e-472b-ac80-053ef8081ad0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Id
-      value: 9d44e996-d916-4b7f-851b-141682afcfe6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_Id
-      value: 8020729e-19a1-49ee-ae08-4e822765aee3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_Id
-      value: 9c8d0fb7-f788-4583-8ffe-4ace3d948300
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIScrollAction.m_Action.m_Id
-      value: 9b674743-468f-46db-b5c4-170b74dbd9f0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_IsTrackedAction.m_Action.m_Id
-      value: d16aeb77-cf63-4188-a7af-178ce3681d9a
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateAction.m_Action.m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleDeltaAction.m_Action.m_Id
-      value: 3d1a4e1f-17e4-4d82-9038-0b945320d326
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ScaleToggleAction.m_Action.m_Id
-      value: 2a385e09-34ff-4038-82d8-22e6e631af7d
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Id
-      value: af6a056d-0566-492b-ae1d-96cf52b2bf17
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Id
-      value: aeba61cd-a018-48ad-bd36-211031048e14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_Id
-      value: 6765b686-1bd5-4f75-91c1-3961e69de998
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Id
-      value: 01e604a3-b513-4d30-99ed-1c8ad4fdf511
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Id
-      value: 4d88d198-29eb-4d30-bc04-779148205558
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_Name
-      value: Select Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_Id
-      value: a683929a-8353-4530-bbdb-d326a957d272
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_HapticDeviceAction.m_Action.m_Type
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_Name
-      value: UI Press Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_Name
-      value: Activate Value
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_Id
-      value: 334e0f08-d331-4f94-82a3-4e527b8e3eae
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Reference
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_Id
-      value: cce44d69-a903-4419-b9ec-0aeba6a96513
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_PositionAction.m_Action.m_ExpectedControlType
-      value: Vector3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotationAction.m_Action.m_ExpectedControlType
-      value: Quaternion
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_UseReference
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_SelectActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_RotateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_UIPressActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActivateActionValue.m_Action.m_ExpectedControlType
-      value: Axis
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TrackingStateAction.m_Action.m_ExpectedControlType
-      value: Integer
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_TranslateAnchorAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6772606242268511522, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_DirectionalAnchorRotationAction.m_Action.m_ExpectedControlType
-      value: Vector2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6848937775949465519, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8058100963052054923, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: _providers.Array.data[0]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8058100963052054923, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: _providers.Array.data[1]
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8283921163024605075, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ActionAssets.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key0.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.key1.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key0.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.key1.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_ValidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842077048250164654, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_InvalidColorGradient.m_ColorSpace
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9160309808552747102, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-        type: 3}
-      propertyPath: m_AllowHoveredActivate
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a2bdfe7f5a0db3c47aa4d058978384a7, type: 3}
---- !u!4 &1473195713 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3317629756968725239, guid: a2bdfe7f5a0db3c47aa4d058978384a7,
-    type: 3}
-  m_PrefabInstance: {fileID: 1473195712}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1594489296
 PrefabInstance:
@@ -2613,7 +1137,7 @@ PrefabInstance:
     - target: {fileID: 7865906066983335889, guid: c2f3b44175cda5a4ca7321169b7a113f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.46
+      value: -3.29
       objectReference: {fileID: 0}
     - target: {fileID: 7865906066983335889, guid: c2f3b44175cda5a4ca7321169b7a113f,
         type: 3}
@@ -2623,7 +1147,7 @@ PrefabInstance:
     - target: {fileID: 7865906066983335889, guid: c2f3b44175cda5a4ca7321169b7a113f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.77
+      value: -6.6300006
       objectReference: {fileID: 0}
     - target: {fileID: 7865906066983335889, guid: c2f3b44175cda5a4ca7321169b7a113f,
         type: 3}
@@ -2705,8 +1229,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 298964278}
-  - {fileID: 1473195713}
-  - {fileID: 1248725706}
+  - {fileID: 725158054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1729513704
@@ -2840,7 +1363,7 @@ PrefabInstance:
     - target: {fileID: 1809720101664699119, guid: e0bf83490ca1918409f8541caaba53b8,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.635
+      value: -6.1
       objectReference: {fileID: 0}
     - target: {fileID: 1809720101664699119, guid: e0bf83490ca1918409f8541caaba53b8,
         type: 3}
@@ -2850,7 +1373,7 @@ PrefabInstance:
     - target: {fileID: 1809720101664699119, guid: e0bf83490ca1918409f8541caaba53b8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.514
+      value: -3.899
       objectReference: {fileID: 0}
     - target: {fileID: 1809720101664699119, guid: e0bf83490ca1918409f8541caaba53b8,
         type: 3}
@@ -2903,6 +1426,342 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1882521389}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1966496524
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1450020307}
+    m_Modifications:
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.0054992647
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.0054992647
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.0054992647
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.265
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.4539999
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.061
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.97516775
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.09727174
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.19637498
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.031983726
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 11.67
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -22.627
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 1.415
+      objectReference: {fileID: 0}
+    - target: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      propertyPath: m_Name
+      value: Anatomy Heart specimen
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966496536}
+    - targetCorrespondingSourceObject: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966496534}
+    - targetCorrespondingSourceObject: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966496533}
+    - targetCorrespondingSourceObject: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1966496537}
+  m_SourcePrefab: {fileID: 9199261849990390558, guid: 76acace3bb92f454d989a870611ec0a7,
+    type: 3}
+--- !u!4 &1966496525 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2276338502856698061, guid: 76acace3bb92f454d989a870611ec0a7,
+    type: 3}
+  m_PrefabInstance: {fileID: 1966496524}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1966496526 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8638541603520356979, guid: 76acace3bb92f454d989a870611ec0a7,
+    type: 3}
+  m_PrefabInstance: {fileID: 1966496524}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1966496533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966496526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a1302d0d134fa8a2a5b3bf4aec3c20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PermittedDisplacementAxes: -1
+  m_ConstrainedAxisDisplacementMode: 1
+  m_TwoHandedRotationMode: 1
+  m_AllowOneHandedScaling: 1
+  m_AllowTwoHandedScaling: 1
+  m_OneHandedScaleSpeed: 0.5
+  m_ThresholdMoveRatioForScale: 0.05
+  m_ClampScaling: 1
+  m_MinimumScaleRatio: 0.25
+  m_MaximumScaleRatio: 2
+  m_ScaleMultiplier: 0.25
+--- !u!65 &1966496534
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966496526}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 41.682644, y: 27.702562, z: 20.666445}
+  m_Center: {x: -0.47668827, y: 1.0242084, z: -2.0301986}
+--- !u!54 &1966496536
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966496526}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!114 &1966496537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966496526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_DistanceCalculationMode: 0
+  m_SelectMode: 1
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_OnFirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnLastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectCanceled:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnActivate:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnDeactivate:
+    m_PersistentCalls:
+      m_Calls: []
+  m_AttachTransform: {fileID: 0}
+  m_SecondaryAttachTransform: {fileID: 0}
+  m_UseDynamicAttach: 1
+  m_MatchAttachPosition: 1
+  m_MatchAttachRotation: 1
+  m_SnapToColliderVolume: 1
+  m_ReinitializeDynamicAttachEverySingleGrab: 1
+  m_AttachEaseInTime: 0.15
+  m_MovementType: 2
+  m_VelocityDamping: 1
+  m_VelocityScale: 1
+  m_AngularVelocityDamping: 1
+  m_AngularVelocityScale: 1
+  m_TrackPosition: 1
+  m_SmoothPosition: 1
+  m_SmoothPositionAmount: 5
+  m_TightenPosition: 0.5
+  m_TrackRotation: 1
+  m_SmoothRotation: 1
+  m_SmoothRotationAmount: 5
+  m_TightenRotation: 0.5
+  m_TrackScale: 1
+  m_SmoothScale: 0
+  m_SmoothScaleAmount: 8
+  m_TightenScale: 0.1
+  m_ThrowOnDetach: 1
+  m_ThrowSmoothingDuration: 0.25
+  m_ThrowSmoothingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_ThrowVelocityScale: 1.5
+  m_ThrowAngularVelocityScale: 1
+  m_ForceGravityOnDetach: 0
+  m_RetainTransformParent: 0
+  m_AttachPointCompatibilityMode: 0
+  m_StartingSingleGrabTransformers: []
+  m_StartingMultipleGrabTransformers:
+  - {fileID: 0}
+  m_AddDefaultGrabTransformers: 1
 --- !u!1 &1992062439
 GameObject:
   m_ObjectHideFlags: 0
@@ -3027,4 +1886,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 459100051}
   - {fileID: 1619076969}
+  - {fileID: 1248725706}
   - {fileID: 1849883492}
