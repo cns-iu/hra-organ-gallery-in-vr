@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: b7f080d9bfdf04c23abca2715d2b18e3, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 7c2106ed60951be408ecdc867e666744, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2232,85 +2232,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 943851336}
   m_CullTransparentMesh: 1
---- !u!1001 &957574764
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1248725706}
-    m_Modifications:
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.8781037
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.7392791
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.2307763
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7115722
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.47694004
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.42857486
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.28725755
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5505476195828956688, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 8340eca3c71894e4c853e98bbaa1a52a, type: 2}
-    - target: {fileID: 6809956356329054158, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-        type: 3}
-      propertyPath: m_Name
-      value: pre_SpeederReaderPanel
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 27cc06f3c3e13ee4abb80241314eb9eb, type: 3}
---- !u!4 &957574765 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1809720101664699119, guid: 27cc06f3c3e13ee4abb80241314eb9eb,
-    type: 3}
-  m_PrefabInstance: {fileID: 957574764}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1000101205
 GameObject:
   m_ObjectHideFlags: 0
@@ -2788,11 +2709,11 @@ Transform:
   - {fileID: 1890333416}
   - {fileID: 766159257}
   - {fileID: 119765644}
-  - {fileID: 957574765}
   - {fileID: 1394838674}
   - {fileID: 1648040677}
   - {fileID: 364723412}
   - {fileID: 1613021217}
+  - {fileID: 1479148114}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1270750048
@@ -3108,11 +3029,14 @@ MonoBehaviour:
   _parent: {fileID: 8894240}
   _maxDesiredWidth: 1
   _scalingFactor: 1
-  _adjustedParentPosition: {fileID: 1367352956}
-  _colorScheme: {fileID: 11400000, guid: be10d3702eaa8a841920583d2bbc0d07, type: 2}
+  adjustedParentPosition: {fileID: 0}
+  _colorSchemeCellByRank: {fileID: 0}
+  _colorSchemeCellByType: {fileID: 0}
   _fullCellList: {fileID: 11400000, guid: 7bceff7cbbaa94864b60925f8498cf5d, type: 2}
   _preDot: {fileID: 5825057434399830388, guid: 602efb16e9649374b963b478d3f84ff9, type: 3}
+  scalePosition: 1
   _maxVectorOriginal: {x: 0, y: 0, z: 0}
+  opacity: 1
 --- !u!1001 &1451611568
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3211,6 +3135,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3317629756968725239, guid: 36658ecd75f656e428250756b716be1e,
     type: 3}
   m_PrefabInstance: {fileID: 1451611568}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1479148113
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1248725706}
+    m_Modifications:
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.291
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.813
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.205
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.68232745
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.503341
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.42664275
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.31472692
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 72.831
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 64.033
+      objectReference: {fileID: 0}
+    - target: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6809956356329054158, guid: d7216b41c9fa4354283ed8672986f66a,
+        type: 3}
+      propertyPath: m_Name
+      value: pre_SpeederReaderPanel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d7216b41c9fa4354283ed8672986f66a, type: 3}
+--- !u!4 &1479148114 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1809720101664699119, guid: d7216b41c9fa4354283ed8672986f66a,
+    type: 3}
+  m_PrefabInstance: {fileID: 1479148113}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1479499728
 GameObject:
@@ -3356,11 +3354,14 @@ MonoBehaviour:
   _parent: {fileID: 89084594}
   _maxDesiredWidth: 1
   _scalingFactor: 1
-  _adjustedParentPosition: {fileID: 1929293248}
-  _colorScheme: {fileID: 11400000, guid: a9466dc86f929420a89c825679cac77f, type: 2}
+  adjustedParentPosition: {fileID: 0}
+  _colorSchemeCellByRank: {fileID: 0}
+  _colorSchemeCellByType: {fileID: 0}
   _fullCellList: {fileID: 11400000, guid: 5d0e9130a9e2040339ab0b9f7167d03d, type: 2}
   _preDot: {fileID: 5825057434399830388, guid: 602efb16e9649374b963b478d3f84ff9, type: 3}
+  scalePosition: 1
   _maxVectorOriginal: {x: 0, y: 0, z: 0}
+  opacity: 1
 --- !u!1001 &1613021216
 PrefabInstance:
   m_ObjectHideFlags: 0
