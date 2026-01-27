@@ -21,8 +21,10 @@ public class ASVisibilityToggleController : MonoBehaviour
         showToggle.onValueChanged.AddListener(OnShowChanged);
         hideToggle.onValueChanged.AddListener(OnHideChanged);
         highlightToggle.onValueChanged.AddListener(OnHighlightChanged);
+    }
 
-        // Default state
+    private void Start()
+    {
         ForceShow();
     }
 
@@ -33,9 +35,7 @@ public class ASVisibilityToggleController : MonoBehaviour
         highlightToggle.onValueChanged.RemoveListener(OnHighlightChanged);
     }
 
-    /* =======================
-       PUBLIC API
-       ======================= */
+    /* ===== Public API ===== */
 
     public void ForceShow()
     {
@@ -68,9 +68,7 @@ public class ASVisibilityToggleController : MonoBehaviour
         RefreshVisuals();
     }
 
-    /* =======================
-       INTERNAL LOGIC
-       ======================= */
+    /* ===== Internal Logic ===== */
 
     private void OnShowChanged(bool isOn)
     {
@@ -96,9 +94,7 @@ public class ASVisibilityToggleController : MonoBehaviour
     private void OnHighlightChanged(bool isOn)
     {
         if (isOn && !showToggle.isOn)
-        {
             highlightToggle.isOn = false;
-        }
 
         RefreshVisuals();
     }

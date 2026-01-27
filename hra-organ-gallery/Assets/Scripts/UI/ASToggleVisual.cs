@@ -18,11 +18,19 @@ public class ASToggleVisual : MonoBehaviour,
     private Toggle toggle;
     private bool isHovered;
     private Sprite currentSprite;
+    private bool initialized;
 
     private void Awake()
     {
         toggle = GetComponent<Toggle>();
+
+        // Fallback safety: auto-assign image if missing
+        if (targetImage == null)
+            targetImage = GetComponentInChildren<Image>(true);
+
         toggle.onValueChanged.AddListener(OnToggleValueChanged);
+        initialized = true;
+
         UpdateVisual();
     }
 
@@ -38,7 +46,7 @@ public class ASToggleVisual : MonoBehaviour,
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (!toggle.interactable)
+        if (!initialized || !toggle.interactable)
             return;
 
         isHovered = true;
@@ -53,6 +61,9 @@ public class ASToggleVisual : MonoBehaviour,
 
     public void UpdateVisual()
     {
+        if (!initialized || targetImage == null)
+            return;
+
         if (!toggle.interactable)
         {
             SetSprite(normalSprite);
@@ -70,7 +81,7 @@ public class ASToggleVisual : MonoBehaviour,
 
     private void SetSprite(Sprite sprite)
     {
-        if (currentSprite == sprite)
+        if (sprite == null || currentSprite == sprite)
             return;
 
         currentSprite = sprite;
