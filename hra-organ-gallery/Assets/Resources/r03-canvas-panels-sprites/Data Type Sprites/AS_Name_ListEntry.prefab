@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7033380843417232028}
   - component: {fileID: 4449170495715734568}
   - component: {fileID: 77991612788735504}
+  - component: {fileID: 2871481029753832620}
   m_Layer: 5
   m_Name: HIDE_ICON_VARIANT
   m_TagString: Untagged
@@ -130,13 +131,29 @@ MonoBehaviour:
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7033380843417232028}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 8785977232444674819}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &2871481029753832620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973316083506149706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a48fc17d78c682648b4ec64abe1b4e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetImage: {fileID: 7033380843417232028}
+  normalSprite: {fileID: 21300000, guid: 73db2104cfd53ec418b1d92daa4cbd90, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 6738ab132841ff448aaf70ee00345a74, type: 3}
+  selectedSprite: {fileID: 21300000, guid: 530d825d4bbd21549995f0586a9442ed, type: 3}
 --- !u!1 &4363440180819831106
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,6 +167,7 @@ GameObject:
   - component: {fileID: 613990247756331555}
   - component: {fileID: 9035634558744762353}
   - component: {fileID: 5781200443812961477}
+  - component: {fileID: 4588033800397352531}
   m_Layer: 5
   m_Name: HIGHLIGHT_ICON_VARIANT
   m_TagString: Untagged
@@ -265,15 +283,31 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 613990247756331555}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &4588033800397352531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4363440180819831106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a48fc17d78c682648b4ec64abe1b4e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetImage: {fileID: 613990247756331555}
+  normalSprite: {fileID: 21300000, guid: 5bc346b269fc4ee4db7dffc58155351b, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 07f5357a39cb68e4cae13ab006f7827c, type: 3}
+  selectedSprite: {fileID: 21300000, guid: fae438eef0942b2408312a77bfb0ec70, type: 3}
 --- !u!1 &4762117926972573407
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,6 +457,7 @@ GameObject:
   - component: {fileID: 3585795681660362589}
   - component: {fileID: 9221600772983421408}
   - component: {fileID: 2556076786687537729}
+  - component: {fileID: 4741262183130698213}
   m_Layer: 5
   m_Name: SHOW_ICON_VARIANT
   m_TagString: Untagged
@@ -540,13 +575,29 @@ MonoBehaviour:
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 3585795681660362589}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 8785977232444674819}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &4741262183130698213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6923494687460347936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a48fc17d78c682648b4ec64abe1b4e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetImage: {fileID: 3585795681660362589}
+  normalSprite: {fileID: 21300000, guid: 809061e74c0271348b480c6327a20b4e, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 2b31e3f4bbe68cb418955cc1f3a48938, type: 3}
+  selectedSprite: {fileID: 21300000, guid: c48368bbd5aad994a9d15f783854ac66, type: 3}
 --- !u!1 &8469297661893616670
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,6 +610,7 @@ GameObject:
   - component: {fileID: 4761749261904902705}
   - component: {fileID: 508876020361197367}
   - component: {fileID: 8785977232444674819}
+  - component: {fileID: 3993443992755254258}
   m_Layer: 5
   m_Name: ICONS_HUB
   m_TagString: Untagged
@@ -639,3 +691,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AllowSwitchOff: 0
+--- !u!114 &3993443992755254258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8469297661893616670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3159cb2e52191ca4d9a4a9cfd4aa759f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  showToggle: {fileID: 2556076786687537729}
+  hideToggle: {fileID: 77991612788735504}
+  highlightToggle: {fileID: 5781200443812961477}
