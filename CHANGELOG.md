@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.1 - 2025-TBD-TBD
+
+### Added in v2.1
+
+* Added new scene with light sheet and confocal datasets from the large intestine (Alex Yu Hin Wong)
+
 ## v2.0 - 2025-12-19
 
 ### Added in v2.0
