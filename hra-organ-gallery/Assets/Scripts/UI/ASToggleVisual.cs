@@ -55,6 +55,7 @@ public class ASToggleVisual : MonoBehaviour,
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        // Debug.Log("exited focus");
         isHovered = false;
         UpdateVisual();
     }
@@ -64,20 +65,21 @@ public class ASToggleVisual : MonoBehaviour,
         if (!initialized || targetImage == null)
             return;
 
+        if (isHovered)
+        {
+            Debug.Log("hovered override");
+            return;
+        }    
+
         if (!toggle.interactable)
         {
             SetSprite(normalSprite);
             return;
         }
 
-        if (isHovered)
-        {
-            SetSprite(hoverSprite);
-            return;
-        }
-
         SetSprite(toggle.isOn ? selectedSprite : normalSprite);
     }
+
 
     private void SetSprite(Sprite sprite)
     {
