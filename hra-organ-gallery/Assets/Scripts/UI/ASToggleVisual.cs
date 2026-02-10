@@ -30,7 +30,7 @@ public class ASToggleVisual : MonoBehaviour,
 
         toggle.onValueChanged.AddListener(OnToggleValueChanged);
         initialized = true;
-
+        Debug.Log("Added listener");
         UpdateVisual();
     }
 
@@ -55,7 +55,6 @@ public class ASToggleVisual : MonoBehaviour,
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        Debug.Log("exited focus");
         isHovered = false;
         UpdateVisual();
     }
@@ -67,7 +66,6 @@ public class ASToggleVisual : MonoBehaviour,
 
         if (isHovered)
         {
-            Debug.Log("hovered override");  
             return;
         }    
 

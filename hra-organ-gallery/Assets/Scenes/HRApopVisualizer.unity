@@ -5847,6 +5847,8 @@ GameObject:
   - component: {fileID: 840501632}
   - component: {fileID: 840501633}
   - component: {fileID: 840501634}
+  - component: {fileID: 840501636}
+  - component: {fileID: 840501635}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -5920,6 +5922,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 0
+--- !u!114 &840501635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840501631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8ef0f983a6f1434ca2296f77d3eb610, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  summariesAsset: {fileID: 11400000, guid: 89f10e4989c87494d80af43abfe6361a, type: 2}
+--- !u!114 &840501636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840501631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c425ed4e6c10671499493e931e151727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cellSummaryBridge: {fileID: 840501635}
+  asNameListEntryPrefab: {fileID: 4762117926972573407, guid: c6573a33a6e81c14faea6c78cd48c4c8,
+    type: 3}
 --- !u!1001 &842561813
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7866,7 +7896,6 @@ GameObject:
   - component: {fileID: 1242568452}
   - component: {fileID: 1242568451}
   - component: {fileID: 1242568453}
-  - component: {fileID: 1242568454}
   m_Layer: 5
   m_Name: DataTypeScrollArea
   m_TagString: Untagged
@@ -7963,20 +7992,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1242568454
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1242568448}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!1 &1248725705
 GameObject:
   m_ObjectHideFlags: 0
@@ -9215,6 +9230,7 @@ GameObject:
   - component: {fileID: 1480765693}
   - component: {fileID: 1480765692}
   - component: {fileID: 1480765696}
+  - component: {fileID: 1480765697}
   m_Layer: 5
   m_Name: Layout Canvas
   m_TagString: Untagged
@@ -9341,6 +9357,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
+--- !u!114 &1480765697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480765691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de353b00ab7e824e8878488aabc0993, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  annotationToolsUIController: {fileID: 1940876208}
 --- !u!1 &1498986957
 GameObject:
   m_ObjectHideFlags: 0

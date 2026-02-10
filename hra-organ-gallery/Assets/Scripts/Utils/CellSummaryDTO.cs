@@ -6,12 +6,14 @@ public readonly struct CellSummaryDTO
 {
     public readonly string Organ;
     public readonly string Sex;
+    public readonly string AsLabel;
     public readonly string Tool;
 
-    public CellSummaryDTO(string organ, string sex, string tool)
+    public CellSummaryDTO(string organ, string sex, string asLabel, string tool)
     {
         Organ = organ;
         Sex   = sex;
+        AsLabel = asLabel;
         Tool  = tool;
     }
 }

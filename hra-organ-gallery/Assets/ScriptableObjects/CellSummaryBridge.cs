@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Runtime adapter between SOHraApiAsCellSummaries and UI-safe Data Transfer Objects.
-/// This is the ONLY place that knows the internal data layout.
+/// This is the ONLY place that knows the internal data layout. It is necessary for this file to remain in Scriptable Objects folder.
 /// </summary>
 public class CellSummaryBridge : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public class CellSummaryBridge : MonoBehaviour
             yield return new CellSummaryDTO(
                 entry.organ,   
                 entry.sex,     
+                entry.asLabel,
                 entry.tool     
             );
         }

@@ -28,7 +28,7 @@ public class HeaderLabelHandler : MonoBehaviour
         if (string.IsNullOrEmpty(value))
             return value;
 
-        Debug.Log(char.ToUpper(value[0]) + value.Substring(1).ToLower());
+        // Debug.Log(char.ToUpper(value[0]) + value.Substring(1).ToLower());
         return char.ToUpper(value[0]) + value.Substring(1).ToLower();
     }
 }
