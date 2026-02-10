@@ -16,13 +16,13 @@ public class CellTypeLegendSetter : MonoBehaviour
     {
         string organ = PlayerPrefs.GetString("organ", "heart");
 
-        if (!PlayerPrefs.HasKey("organ"))
-            Debug.LogWarning("Organ not set in PlayerPrefs, defaulting to heart");
+        // if (!PlayerPrefs.HasKey("organ"))
+        //     Debug.LogWarning("Organ not set in PlayerPrefs, defaulting to heart");
         
         string sex = PlayerPrefs.GetString("sex", "female");
 
-        if (!PlayerPrefs.HasKey("sex"))
-            Debug.LogWarning("Sex not set in PlayerPrefs, defaulting to female");
+        // if (!PlayerPrefs.HasKey("sex"))
+        //     Debug.LogWarning("Sex not set in PlayerPrefs, defaulting to female");
 
         LoadAndPopulateLegend(organ, sex);
     }
