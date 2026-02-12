@@ -18,27 +18,21 @@ public class HeartConnection : MonoBehaviour
 
     void Awake()
     {
-        // ----- Line Renderer -----
-        lineRenderer = gameObject.AddComponent<LineRenderer>();
-        lineRenderer.positionCount = 2;
-        lineRenderer.useWorldSpace = true;
-        lineRenderer.startWidth = 0.02f;
-        lineRenderer.endWidth = 0.02f;
-        lineRenderer.startColor = Color.blue;
-        lineRenderer.endColor = Color.blue;
+    // ----- Line Renderer -----
+    lineRenderer = GetComponent<LineRenderer>();
+    lineRenderer.positionCount = 2;
+    lineRenderer.startWidth = .02f;
+    lineRenderer.endWidth = .02f;
 
-        // ----- Label -----
-        GameObject labelObj = new GameObject("Label");
-        labelObj.transform.SetParent(transform);
+    // ----- Label -----
+    GameObject labelObj = new GameObject("Label");
+    labelObj.transform.SetParent(transform);
 
-        labelMesh = labelObj.AddComponent<TextMesh>();
-        labelMesh.text = labelText;
-        labelMesh.fontSize = 64;
-        labelMesh.characterSize = labelSize;
-        labelMesh.anchor = TextAnchor.MiddleCenter;
-
-        if (lineMaterial != null)
-        lineRenderer.material = lineMaterial;
+    labelMesh = labelObj.AddComponent<TextMesh>();
+    labelMesh.text = labelText;
+    labelMesh.fontSize = 64;
+    labelMesh.characterSize = labelSize;
+    labelMesh.anchor = TextAnchor.MiddleCenter;
     }
 
     void LateUpdate()
