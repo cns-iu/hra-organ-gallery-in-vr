@@ -1,13 +1,30 @@
+using System;
 using UnityEngine;
 
 public class UIEventRelay : MonoBehaviour
 {
+    public static UIEventRelay Instance { get; private set; }
+    public static event Action<HRApopSceneConfig> OnSceneConfigChanged;
     [SerializeField] private AnnotationToolsUIController annotationToolsUIController;
+
+    private void Awake() {
+
+        // If there is an instance, and it's not me, delete myself.
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else
+        {
+            Instance = this;
+        }
+    }
 
     private void OnEnable()
     {
         if (annotationToolsUIController != null)
-        {
+        {                                                          
             annotationToolsUIController.OnActiveToolToggled += OnActiveToolToggled;
         }
 
@@ -58,6 +75,7 @@ public class UIEventRelay : MonoBehaviour
 
     private void OnHide(string label, bool on)
     {
+        OnSceneConfigChanged?.Invoke(new HRApopSceneConfig { name = label });
         Debug.Log($"OnHideChanged: {label} hide {(on ? "on" : "off")}");
     }
 
@@ -65,4 +83,13 @@ public class UIEventRelay : MonoBehaviour
     {
         Debug.Log($"OnHighlightChanged: {label} highlight {(on ? "on" : "off")}");
     }
+}
+
+[Serializable]
+public class HRApopSceneConfig
+{
+    //AS to highlight
+    //AS to show
+    public string name;
+
 }
