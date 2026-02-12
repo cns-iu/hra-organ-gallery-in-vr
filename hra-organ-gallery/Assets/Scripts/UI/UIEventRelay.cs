@@ -1,13 +1,16 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Windows.Speech;
 
 public class UIEventRelay : MonoBehaviour
 {
     public static UIEventRelay Instance { get; private set; }
-    public static event Action<HRApopSceneConfig> OnSceneConfigChanged;
+    public static event Action<Dictionary<string, bool>> OnUserUIInput;
     [SerializeField] private AnnotationToolsUIController annotationToolsUIController;
 
-    private void Awake() {
+    private void Awake()
+    {
 
         // If there is an instance, and it's not me, delete myself.
 
@@ -24,7 +27,7 @@ public class UIEventRelay : MonoBehaviour
     private void OnEnable()
     {
         if (annotationToolsUIController != null)
-        {                                                          
+        {
             annotationToolsUIController.OnActiveToolToggled += OnActiveToolToggled;
         }
 
@@ -68,28 +71,21 @@ public class UIEventRelay : MonoBehaviour
         Debug.Log($"OnActiveToolToggled: {evt.Tool} {(evt.IsOn ? "on" : "off")}");
     }
 
-    private void OnShow(string label, bool on)
+    private void OnShow(string label, bool isOn)
     {
-        Debug.Log($"OnShowChanged: {label} show {(on ? "on" : "off")}");
+        Debug.Log($"OnShowChanged: {label} show {(isOn ? "on" : "off")}");
     }
 
-    private void OnHide(string label, bool on)
+    private void OnHide(string label, bool isOn)
     {
-        OnSceneConfigChanged?.Invoke(new HRApopSceneConfig { name = label });
-        Debug.Log($"OnHideChanged: {label} hide {(on ? "on" : "off")}");
+        OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
+        Debug.Log($"OnHideChanged: {label} hide {(isOn ? "on" : "off")}");
     }
 
-    private void OnHighlight(string label, bool on)
+    private void OnHighlight(string label, bool isOn)
     {
-        Debug.Log($"OnHighlightChanged: {label} highlight {(on ? "on" : "off")}");
+        OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
+        Debug.Log($"OnHighlightChanged: {label} highlight {(isOn ? "on" : "off")}");
     }
 }
 
-[Serializable]
-public class HRApopSceneConfig
-{
-    //AS to highlight
-    //AS to show
-    public string name;
-
-}

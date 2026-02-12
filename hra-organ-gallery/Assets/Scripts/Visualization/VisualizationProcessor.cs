@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,12 +12,25 @@ namespace HRAOrganGallery
     {
         void OnEnable()
         {
-            UIEventRelay.OnSceneConfigChanged += HandleSceneConfigChanged;
+            UIEventRelay.OnUserUIInput += HandleSceneConfigChanged;
         }
 
-        private void HandleSceneConfigChanged(HRApopSceneConfig config)
+        private void HandleSceneConfigChanged(Dictionary<string, bool> userInputProvided)
         {
-            Debug.Log($"Received scene config: {config.name}");
+            Debug.Log($"Received scene config: {string.Join(", ", userInputProvided)}");
+            
+            //mmake config
+
+            //broadcast config
         }
     }
+}
+
+[Serializable]
+public class HRApopSceneConfig
+{
+    //AS to highlight
+    //AS to show
+    public string name;
+
 }
