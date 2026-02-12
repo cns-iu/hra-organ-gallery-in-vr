@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Windows.Speech;
 
 public class UIEventRelay : MonoBehaviour
 {
@@ -11,17 +10,13 @@ public class UIEventRelay : MonoBehaviour
 
     private void Awake()
     {
-
-        // If there is an instance, and it's not me, delete myself.
-
         if (Instance != null && Instance != this)
         {
             Destroy(this);
+            return;
         }
-        else
-        {
-            Instance = this;
-        }
+
+        Instance = this;
     }
 
     private void OnEnable()
@@ -68,24 +63,22 @@ public class UIEventRelay : MonoBehaviour
 
     private void OnActiveToolToggled(AnnotationToggleEvent evt)
     {
-        Debug.Log($"OnActiveToolToggled: {evt.Tool} {(evt.IsOn ? "on" : "off")}");
+        Debug.Log($"ActiveTool: {evt.Tool} {(evt.IsOn ? "on" : "off")}");
     }
 
     private void OnShow(string label, bool isOn)
     {
-        Debug.Log($"OnShowChanged: {label} show {(isOn ? "on" : "off")}");
+        Debug.Log($"Show: {label} {(isOn ? "on" : "off")}");
     }
 
-    private void OnHide(string label, bool isOn)
-    {
-        OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
-        Debug.Log($"OnHideChanged: {label} hide {(isOn ? "on" : "off")}");
-    }
+    private void OnHide(string label, bool isOn) => PublishInput(label, isOn, "Hide");
 
-    private void OnHighlight(string label, bool isOn)
+    private void OnHighlight(string label, bool isOn) => PublishInput(label, isOn, "Highlight");
+
+    private void PublishInput(string label, bool isOn, string kind)
     {
         OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
-        Debug.Log($"OnHighlightChanged: {label} highlight {(isOn ? "on" : "off")}");
+        Debug.Log($"{kind}: {label} {(isOn ? "on" : "off")}");
     }
 }
 

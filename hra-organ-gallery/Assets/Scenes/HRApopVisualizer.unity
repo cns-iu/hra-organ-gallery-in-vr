@@ -1580,6 +1580,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 228034854}
   m_CullTransparentMesh: 1
+--- !u!1 &292343963 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2724102215345660800, guid: 455c620af17232c4eaed289b1a6974fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 1626491468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &292343967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292343963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f732616f3970bc47b7012158094c4e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Key: Left Ventricle
+  TargetRenderer: {fileID: 0}
 --- !u!1 &298964277
 GameObject:
   m_ObjectHideFlags: 0
@@ -10173,7 +10193,15 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1734565122657357998, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1955874050}
+    - targetCorrespondingSourceObject: {fileID: -2724102215345660800, guid: 455c620af17232c4eaed289b1a6974fb,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 292343967}
   m_SourcePrefab: {fileID: 9199261849990390558, guid: 455c620af17232c4eaed289b1a6974fb,
     type: 3}
 --- !u!4 &1626491469 stripped
@@ -11563,6 +11591,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8813178367329070618, guid: c6573a33a6e81c14faea6c78cd48c4c8,
+        type: 3}
+      propertyPath: m_text
+      value: Left Ventricle
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4449170495715734568, guid: c6573a33a6e81c14faea6c78cd48c4c8, type: 3}
     m_RemovedGameObjects: []
@@ -11779,6 +11812,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce7af33c8509c444bb4e0c47048eee1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneMeshTemplates:
+  - Key: Left Ventricle
+    renderer: {fileID: 0}
+    visible: 0
+    enableOutline: 0
+    outlineTarget: {fileID: 0}
 --- !u!1001 &1948256210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11869,6 +11908,25 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1948256210}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1955874046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1734565122657357998, guid: 455c620af17232c4eaed289b1a6974fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 1626491468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1955874050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955874046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6decf42269b247240ae16f69c2563344, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  processor: {fileID: 0}
 --- !u!1 &1986185892
 GameObject:
   m_ObjectHideFlags: 0
