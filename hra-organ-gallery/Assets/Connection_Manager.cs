@@ -1,11 +1,10 @@
 using UnityEngine;
 
-public class HeartConnection : MonoBehaviour
+public class HeartConnections : MonoBehaviour
 {
     [Header("Heart Anchors")]
     [SerializeField] private Transform livingAnchor;
     [SerializeField] private Transform carcassAnchor;
-    [SerializeField] private Material lineMaterial;
 
 
     [Header("Label")]
@@ -23,7 +22,7 @@ public class HeartConnection : MonoBehaviour
     lineRenderer.positionCount = 2;
     lineRenderer.startWidth = .02f;
     lineRenderer.endWidth = .02f;
-
+                                   
     // ----- Label -----
     GameObject labelObj = new GameObject("Label");
     labelObj.transform.SetParent(transform);
@@ -31,6 +30,7 @@ public class HeartConnection : MonoBehaviour
     labelMesh = labelObj.AddComponent<TextMesh>();
     labelMesh.text = labelText;
     labelMesh.fontSize = 64;
+    labelMesh.color = new Color32(0x20, 0x1E, 0x3D, 0xFF);
     labelMesh.characterSize = labelSize;
     labelMesh.anchor = TextAnchor.MiddleCenter;
     }
