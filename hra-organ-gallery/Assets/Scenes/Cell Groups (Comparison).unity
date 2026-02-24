@@ -1513,7 +1513,7 @@ MonoBehaviour:
     type: 3}
   _verticalLayout: {fileID: 866257524}
   _legend: {fileID: 741572330}
-  _frequency: {fileID: 11400000, guid: 42f48eed36330294db717497d825cf6e, type: 2}
+  _frequency: {fileID: 11400000, guid: b6dbdb5b9f462ff4f99817c204560898, type: 2}
   _mapping:
     pairs: []
 --- !u!114 &741572330
@@ -1531,7 +1531,7 @@ MonoBehaviour:
   mapping:
     pairs: []
   _visualizer: {fileID: 741572331}
-  _cellTypeFrequency: {fileID: 11400000, guid: 42f48eed36330294db717497d825cf6e, type: 2}
+  _cellTypeFrequency: {fileID: 11400000, guid: b6dbdb5b9f462ff4f99817c204560898, type: 2}
   _colorValues: {fileID: 11400000, guid: be10d3702eaa8a841920583d2bbc0d07, type: 2}
 --- !u!114 &741572331
 MonoBehaviour:
@@ -1545,7 +1545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe603bc05006eb4439ecee705e2cfc1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cellTypeFrequency: {fileID: 11400000, guid: 42f48eed36330294db717497d825cf6e, type: 2}
+  cellTypeFrequency: {fileID: 11400000, guid: b6dbdb5b9f462ff4f99817c204560898, type: 2}
   _parent: {fileID: 8894240}
   _maxDesiredWidth: 100
   _scalingFactor: 1
@@ -1553,8 +1553,8 @@ MonoBehaviour:
   _colorSchemeCellByRank: {fileID: 11400000, guid: be10d3702eaa8a841920583d2bbc0d07,
     type: 2}
   _colorSchemeCellByType: {fileID: 0}
-  _fullCellList: {fileID: 11400000, guid: 88f2db4edebd6df4c9f1a6ea78cddd98, type: 2}
-  _preDot: {fileID: 5825057434399830388, guid: b2e1d07bf75c94a4c9950d850e516b70, type: 3}
+  _fullCellList: {fileID: 11400000, guid: 60f6908e6c32bb8409e73fe51f1611df, type: 2}
+  _preDot: {fileID: 1763571771044503377, guid: 0f904dc9154419842aaa5d552da62de4, type: 3}
   scalePosition: 1
   _maxVectorOriginal: {x: 0, y: 0, z: 0}
   opacity: 1
@@ -2783,7 +2783,7 @@ MonoBehaviour:
     type: 2}
   _colorSchemeCellByType: {fileID: 0}
   _fullCellList: {fileID: 11400000, guid: afa3d1c72ff0d01468b6e01f7948e9bd, type: 2}
-  _preDot: {fileID: 5825057434399830388, guid: 602efb16e9649374b963b478d3f84ff9, type: 3}
+  _preDot: {fileID: 1763571771044503377, guid: 5a37b1692e52e9944857e67e2efc6a84, type: 3}
   scalePosition: 1
   _maxVectorOriginal: {x: 0, y: 0, z: 0}
   opacity: 1
@@ -2795,6 +2795,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1619076969}
     m_Modifications:
+    - target: {fileID: 844832682665220684, guid: 36658ecd75f656e428250756b716be1e,
+        type: 3}
+      propertyPath: m_Antialiasing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2034465895955625149, guid: 36658ecd75f656e428250756b716be1e,
         type: 3}
       propertyPath: m_ClearFlags
@@ -2873,6 +2878,11 @@ PrefabInstance:
     - target: {fileID: 3317629756968725239, guid: 36658ecd75f656e428250756b716be1e,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4954497573912559216, guid: 36658ecd75f656e428250756b716be1e,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
