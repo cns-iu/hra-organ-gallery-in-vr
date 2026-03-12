@@ -5,9 +5,9 @@ using HRAOrganGallery;
 
 public static class CreateCellTypeColorMapFromText
 {
-    private const string OutputPath = "Assets/ScriptableObjects/Multiscale ColorSchemes/multiscale_CellTypeColors.asset";
+    private const string OutputPath =
+        "Assets/ScriptableObjects/Multiscale ColorSchemes/multiscale_CellTypeColors.asset";
 
-    // Paste your TXT content here
     private const string RawText =
 @"CellType,HexColor
 epithelial cell,#70A5A8
@@ -25,7 +25,7 @@ other,#898AB4";
 
         var lines = RawText.Split('\n');
 
-        for (int i = 1; i < lines.Length; i++) // skip header
+        for (int i = 1; i < lines.Length; i++)
         {
             var line = lines[i].Trim();
             if (string.IsNullOrWhiteSpace(line))
@@ -48,7 +48,6 @@ other,#898AB4";
             }
         }
 
-        // Ensure folder exists
         var directory = Path.GetDirectoryName(OutputPath);
         if (!Directory.Exists(directory))
         {
