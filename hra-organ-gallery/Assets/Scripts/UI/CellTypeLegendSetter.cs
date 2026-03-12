@@ -10,7 +10,7 @@ public class CellTypeLegendSetter : MonoBehaviour
     [SerializeField] private GameObject cellTypeListItemPrefab;
 
     [Header("Resources")]
-    [SerializeField] private string resourcesBasePath = "ColorSchemes/HRApop";
+    [SerializeField] private string resourcesBasePath = "ColorSchemesProcessed/HRApop/";
 
     private void Awake()
     {
@@ -19,7 +19,7 @@ public class CellTypeLegendSetter : MonoBehaviour
         // if (!PlayerPrefs.HasKey("organ"))
         //     Debug.LogWarning("Organ not set in PlayerPrefs, defaulting to heart");
         
-        string sex = PlayerPrefs.GetString("sex", "female");
+        string sex = PlayerPrefs.GetString("sex", "female").ToLower();
 
         // if (!PlayerPrefs.HasKey("sex"))
         //     Debug.LogWarning("Sex not set in PlayerPrefs, defaulting to female");
@@ -30,15 +30,15 @@ public class CellTypeLegendSetter : MonoBehaviour
     private void LoadAndPopulateLegend(string organ, string sex)
     {
         //Using Azimuth for now, because color schemes are the consistent across all annotation tools for each organ + sex combination
-        string assetName = $"{organ}_{sex}_azimuth"; 
-        string fullPath = $"{resourcesBasePath}/{assetName}";
+        string assetName = $"{organ}_{sex}"; 
+        string fullPath = $"{resourcesBasePath}{assetName}";
 
         SOCellTypeColorMap colorMap =
             Resources.Load<SOCellTypeColorMap>(fullPath);
 
         if (colorMap == null)
         {
-            Debug.LogError($"SOCellTypeColorMap not found at Resources/{fullPath}");
+            Debug.LogError($"{assetName} not found at {fullPath}");
             return;
         }
 

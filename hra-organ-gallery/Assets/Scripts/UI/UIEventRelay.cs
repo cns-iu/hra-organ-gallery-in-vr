@@ -1,8 +1,23 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class UIEventRelay : MonoBehaviour
 {
+    public static UIEventRelay Instance { get; private set; }
+    public static event Action<Dictionary<string, bool>> OnUserUIInput;
     [SerializeField] private AnnotationToolsUIController annotationToolsUIController;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+
+        Instance = this;
+    }
 
     private void OnEnable()
     {
@@ -48,21 +63,22 @@ public class UIEventRelay : MonoBehaviour
 
     private void OnActiveToolToggled(AnnotationToggleEvent evt)
     {
-        Debug.Log($"OnActiveToolToggled: {evt.Tool} {(evt.IsOn ? "on" : "off")}");
+        Debug.Log($"ActiveTool: {evt.Tool} {(evt.IsOn ? "on" : "off")}");
     }
 
-    private void OnShow(string label, bool on)
+    private void OnShow(string label, bool isOn)
     {
-        Debug.Log($"OnShowChanged: {label} show {(on ? "on" : "off")}");
+        Debug.Log($"Show: {label} {(isOn ? "on" : "off")}");
     }
 
-    private void OnHide(string label, bool on)
-    {
-        Debug.Log($"OnHideChanged: {label} hide {(on ? "on" : "off")}");
-    }
+    private void OnHide(string label, bool isOn) => PublishInput(label, isOn, "Hide");
 
-    private void OnHighlight(string label, bool on)
+    private void OnHighlight(string label, bool isOn) => PublishInput(label, isOn, "Highlight");
+
+    private void PublishInput(string label, bool isOn, string kind)
     {
-        Debug.Log($"OnHighlightChanged: {label} highlight {(on ? "on" : "off")}");
+        OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
+        Debug.Log($"{kind}: {label} {(isOn ? "on" : "off")}");
     }
 }
+
