@@ -5,39 +5,31 @@ public class HeartConnection : MonoBehaviour
     [Header("Heart Anchors")]
     [SerializeField] private Transform livingAnchor;
     [SerializeField] private Transform carcassAnchor;
-
+    [SerializeField] private Canvas labelCanvas;   // ← Replaced TMP with Canvas
 
     [Header("Label")]
-    [SerializeField] private string labelText = "Cardiac Chamber";
-    [SerializeField] private float labelOffset = 0.02f;
-    [SerializeField] private float labelSize = 0.1f;
+    [SerializeField] private float labelOffset = 0.1f;
 
     private LineRenderer lineRenderer;
-    private TextMesh labelMesh;
 
     void Awake()
     {
-    // ----- Line Renderer -----
-    lineRenderer = GetComponent<LineRenderer>();
-    lineRenderer.positionCount = 2;
-    lineRenderer.startWidth = .02f;
-    lineRenderer.endWidth = .02f;
+        // ----- Line Renderer -----
+        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.positionCount = 2;
+        lineRenderer.startWidth = .02f;
+        lineRenderer.endWidth = .02f;
 
-    // ----- Label -----
-    GameObject labelObj = new GameObject("Label");
-    labelObj.transform.SetParent(transform);
-
-    labelMesh = labelObj.AddComponent<TextMesh>();
-    labelMesh.text = labelText;
-    labelMesh.fontSize = 64;
-    labelMesh.color = new Color32(0x20, 0x1E, 0x3D, 0xFF);
-    labelMesh.characterSize = labelSize;
-    labelMesh.anchor = TextAnchor.MiddleCenter;
     }
 
     void LateUpdate()
     {
-        if (!livingAnchor || !carcassAnchor)
+        if (!livingAnchor || !carcassAnchor || !labelCanvas)
+            return;
+
+        labelCanvas.gameObject.SetActive(lineRenderer.enabled);
+
+        if (!lineRenderer.enabled)
             return;
 
         Vector3 a = livingAnchor.position;
@@ -58,14 +50,14 @@ public class HeartConnection : MonoBehaviour
         // Perpendicular direction that hugs the line and faces camera
         Vector3 lineUp = Vector3.Cross(lineDir, cameraForward).normalized;
 
-        labelMesh.transform.position = midpoint + lineUp * labelOffset;
+        labelCanvas.transform.position = midpoint + lineUp * labelOffset;
 
         // Face the camera
         if (Camera.main != null)
         {
-            labelMesh.transform.rotation =
+            labelCanvas.transform.rotation =
                 Quaternion.LookRotation(
-                    labelMesh.transform.position - Camera.main.transform.position
+                    labelCanvas.transform.position - Camera.main.transform.position
                 );
         }
     }
