@@ -34,11 +34,19 @@ namespace HRAOrganGallery
             Instance = this;
         }
 
+        private void OnSelected(SelectEnterEventArgs args)
+        {
+            incision0.SetActive(true);
+            yIncisionDirection.SetActive(true);
+        }
+
+
         private void Start()
         {
             // Listen for selections
             incision1.selectEntered.AddListener(OnBothSelected);
             incision2.selectEntered.AddListener(OnBothSelected);
+            initialIncision.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelected);
             // Make organs not yet grabable.
             initialIncision.GetComponent<XRGrabInteractable>().trackPosition = false;
             initialIncision.GetComponent<XRGrabInteractable>().trackRotation = false;
@@ -116,6 +124,7 @@ namespace HRAOrganGallery
         // Removal of sternum. Inspect heart with pericardium
         private void SetupTask3()
         {
+            initialIncision.GetComponent<XRBaseInteractable>().selectEntered.RemoveAllListeners();
             modelsSelectDirection.SetActive(true);
             parallelIncisionDirection.SetActive(false);
             viewModelsButton.SetActive(true);
