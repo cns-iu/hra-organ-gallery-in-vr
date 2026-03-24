@@ -4,11 +4,19 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## v2.1 - 2025-TBD-TBD
+## v2.2 - 2026-03-23
+
+### Added in v2.2
+
+* Updated test scene for HRApop in VR
+* Fixed minor bug with color schemes in R03 test scene
+
+## v2.1 - 2026-2-28
 
 ### Added in v2.1
 
 * Added new scene with light sheet and confocal datasets from the large intestine (Alex Yu Hin Wong)
+* Added test scene for pathology training in VR
 
 ## v2.0 - 2025-12-19
 
