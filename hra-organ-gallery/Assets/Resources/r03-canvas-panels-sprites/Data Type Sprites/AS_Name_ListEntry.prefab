@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5903497602927740047}
   - component: {fileID: 2719325744327176463}
   - component: {fileID: 7033380843417232028}
-  - component: {fileID: 4449170495715734568}
   - component: {fileID: 77991612788735504}
   - component: {fileID: 2871481029753832620}
   m_Layer: 5
@@ -78,18 +77,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4449170495715734568
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3973316083506149706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1e39cd516325ea428d461a5a36783c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &77991612788735504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,9 +138,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetImage: {fileID: 7033380843417232028}
-  normalSprite: {fileID: 21300000, guid: 73db2104cfd53ec418b1d92daa4cbd90, type: 3}
-  hoverSprite: {fileID: 21300000, guid: 6738ab132841ff448aaf70ee00345a74, type: 3}
-  selectedSprite: {fileID: 21300000, guid: 530d825d4bbd21549995f0586a9442ed, type: 3}
+  normalSprite: {fileID: 21300000, guid: ae6edd6b2030d2242a00a8e45ec070d3, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 778ac71858b509a4fa7505f206e27e9d, type: 3}
+  selectedSprite: {fileID: 21300000, guid: ba96a22df2d066a459e9ef01b9531c7c, type: 3}
 --- !u!1 &4363440180819831106
 GameObject:
   m_ObjectHideFlags: 0
@@ -165,7 +152,6 @@ GameObject:
   - component: {fileID: 5068872011032174309}
   - component: {fileID: 2400740992586661095}
   - component: {fileID: 613990247756331555}
-  - component: {fileID: 9035634558744762353}
   - component: {fileID: 5781200443812961477}
   - component: {fileID: 4588033800397352531}
   m_Layer: 5
@@ -232,18 +218,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &9035634558744762353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4363440180819831106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a43de321ac5c6844297753eb920a1804, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &5781200443812961477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,9 +279,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetImage: {fileID: 613990247756331555}
-  normalSprite: {fileID: 21300000, guid: 5bc346b269fc4ee4db7dffc58155351b, type: 3}
-  hoverSprite: {fileID: 21300000, guid: 07f5357a39cb68e4cae13ab006f7827c, type: 3}
-  selectedSprite: {fileID: 21300000, guid: fae438eef0942b2408312a77bfb0ec70, type: 3}
+  normalSprite: {fileID: 21300000, guid: d7315d6165ad12a4389d1ed3a0dbe23f, type: 3}
+  hoverSprite: {fileID: 21300000, guid: a9613f9727d5cee48a232a5134b2349f, type: 3}
+  selectedSprite: {fileID: 21300000, guid: 777a705a5de00ee4f99f76866fe5dc31, type: 3}
 --- !u!1 &4762117926972573407
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,7 +318,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0.3912, y: 0.1225}
+  m_SizeDelta: {x: 0.4, y: 0.12}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3280830826150686609
 CanvasRenderer:
@@ -420,7 +394,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 3
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
@@ -455,7 +429,6 @@ GameObject:
   - component: {fileID: 4732801897810921920}
   - component: {fileID: 7962861425423874151}
   - component: {fileID: 3585795681660362589}
-  - component: {fileID: 9221600772983421408}
   - component: {fileID: 2556076786687537729}
   - component: {fileID: 4741262183130698213}
   m_Layer: 5
@@ -522,18 +495,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &9221600772983421408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6923494687460347936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1530ebd030f86d74db5d831a5e253b3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &2556076786687537729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -596,8 +557,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetImage: {fileID: 3585795681660362589}
   normalSprite: {fileID: 21300000, guid: 809061e74c0271348b480c6327a20b4e, type: 3}
-  hoverSprite: {fileID: 21300000, guid: 2b31e3f4bbe68cb418955cc1f3a48938, type: 3}
-  selectedSprite: {fileID: 21300000, guid: c48368bbd5aad994a9d15f783854ac66, type: 3}
+  hoverSprite: {fileID: 21300000, guid: a68e86db38217a64687ef2fbada14441, type: 3}
+  selectedSprite: {fileID: 21300000, guid: 7c46978e9b277f74db084d9564499e05, type: 3}
 --- !u!1 &8469297661893616670
 GameObject:
   m_ObjectHideFlags: 0

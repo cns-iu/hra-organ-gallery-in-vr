@@ -30,7 +30,7 @@ public class ASToggleVisual : MonoBehaviour,
 
         toggle.onValueChanged.AddListener(OnToggleValueChanged);
         initialized = true;
-
+        Debug.Log("Added listener");
         UpdateVisual();
     }
 
@@ -64,20 +64,20 @@ public class ASToggleVisual : MonoBehaviour,
         if (!initialized || targetImage == null)
             return;
 
+        if (isHovered)
+        {
+            return;
+        }    
+
         if (!toggle.interactable)
         {
             SetSprite(normalSprite);
             return;
         }
 
-        if (isHovered)
-        {
-            SetSprite(hoverSprite);
-            return;
-        }
-
         SetSprite(toggle.isOn ? selectedSprite : normalSprite);
     }
+
 
     private void SetSprite(Sprite sprite)
     {
