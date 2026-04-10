@@ -10,6 +10,7 @@
 
 * Updated Bader-Xing and Zhu scenes for recordings for paper
 * Restored Small Organs scene
+* Updated Small organs scene with transaprent material for tissue block in RUI in context component
 
 ## v2.2 - 2026-03-23
 
