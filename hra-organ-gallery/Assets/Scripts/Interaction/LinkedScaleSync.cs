@@ -102,4 +102,19 @@ public class LinkedScaleSync : MonoBehaviour
     {
         return Vector3.SqrMagnitude(a - b) < tolerance * tolerance;
     }
+
+    public void RefreshCache()
+    {
+        if (linkedObjects == null || linkedObjects.Length == 0)
+            return;
+
+        if (lastScales == null || lastScales.Length != linkedObjects.Length)
+            lastScales = new Vector3[linkedObjects.Length];
+
+        for (int i = 0; i < linkedObjects.Length; i++)
+        {
+            if (linkedObjects[i] != null)
+                lastScales[i] = linkedObjects[i].localScale;
+        }
+    }
 }
