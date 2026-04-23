@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Transformers;
 using System.Collections;
+using System;
 
 namespace HRAOrganGallery
 {
@@ -12,13 +13,21 @@ namespace HRAOrganGallery
     {
         [Header("Task Objects: Accessories")]
         [SerializeField] private GameObject heartLength;
+        //[SerializeField] private GameObject superiorLVLength;
+        [SerializeField] private GameObject secondLVLength;
+        [SerializeField] private GameObject secondRVLength;
+        [SerializeField] private GameObject secondIVLength;
         [SerializeField] private GameObject heartWeight;
         [SerializeField] private GameObject incision0;
         [SerializeField] private GameObject heartIncisions;
         [SerializeField] private GameObject greatVessels;
+        [SerializeField] private GameObject pericardialSack;
         [SerializeField] private XRSocketInteractor pericardiumSocket;
         [SerializeField] private XRSocketInteractor weightSocket;
         [SerializeField] private XRSocketInteractor tableSocket;
+        [SerializeField] private XRSocketInteractor lvSecondSocket;
+        [SerializeField] private XRSocketInteractor rvSecondSocket;
+        [SerializeField] private XRSocketInteractor ivSecondSocket;
         [SerializeField] private Animator weightAnimator;
         [SerializeField] private AnimationClip weightClip;
 
@@ -64,7 +73,16 @@ namespace HRAOrganGallery
         [SerializeField] private GameObject dragHeartDirection;
         [SerializeField] private GameObject revealHeartIncisionsDirection;
         [SerializeField] private GameObject inciseHeartDirection;
-
+        [SerializeField] private GameObject measure2ndDirection;
+        [SerializeField] private GameObject measure2ndRVDirection;
+        [SerializeField] private GameObject measure2ndIVDirection;
+        //[SerializeField] private GameObject measureSuperiorDirection;
+        [SerializeField] private GameObject recordLVDirection;
+        [SerializeField] private GameObject recordRVDirection;
+        [SerializeField] private GameObject recordIVDirection;
+        [Header("Booleans")]
+        private bool rvMeasured;
+        private bool ivMeasured;
         private GameObject[] organs;
         private bool instrumentSelected;
 
@@ -76,6 +94,8 @@ namespace HRAOrganGallery
         private void Awake()
         {
             Instance = this;
+            ivMeasured = false;
+            rvMeasured = false;
         }
 
         //Logic for selecting organs
@@ -92,22 +112,15 @@ namespace HRAOrganGallery
             TryCompleteTask(4);
         }
 
+        private void OnPericardialSackSelected(SelectEnterEventArgs args)
+        {
+            TryCompleteTask(2);
+        }
+
         /*private void OnBreastPlateSelected(SelectEnterEventArgs args)
         {
-            TryCompleteTask(2);
-        }*/
-
-        private void OnBreastPlateSelected(SelectEnterEventArgs args)
-        {
             StartCoroutine(CompleteTask2AfterDelay());
-        }
-
-        private IEnumerator CompleteTask2AfterDelay()
-        {
-            yield return new WaitForSeconds(1f); // 1 second delay
-            TryCompleteTask(2);
-        }
-
+        }*/
         private void OnSelectedInstrument(SelectEnterEventArgs args)
         {
             if (currentTaskIndex == 3)
@@ -120,17 +133,44 @@ namespace HRAOrganGallery
 
         private void Record(SelectEnterEventArgs args)
         {
-            if (currentTaskIndex == 4)
+            switch (currentTaskIndex)
             {
-                heartLength.SetActive(true);
-                recordLengthDirection.SetActive(false);
-                TryCompleteTask(4);
-            }
-            if (currentTaskIndex == 6)
-            {
-                heartWeight.SetActive(true);
-                recordWeightDirection.SetActive(false);
-                TryCompleteTask(6);
+                case 4:
+                    heartLength.SetActive(true);
+                    recordLengthDirection.SetActive(false);
+                    TryCompleteTask(4);
+                    break;
+
+                case 6:
+                    heartWeight.SetActive(true);
+                    recordWeightDirection.SetActive(false);
+                    TryCompleteTask(6);
+                    break;
+
+                case 9:
+                    secondLVLength.SetActive(true);
+                    recordLVDirection.SetActive(false);
+                    TryCompleteTask(9);
+                    return;
+
+                case 10:
+                if (rvMeasured) {
+                    secondRVLength.SetActive(true);
+                    recordRVDirection.SetActive(false);
+                    TryCompleteTask(10);
+                }
+                    return;
+
+                case 11:
+                if(ivMeasured) {
+                    secondIVLength.SetActive(true);
+                    recordIVDirection.SetActive(false);
+                    TryCompleteTask(11);
+                }
+                    return;
+
+                default:
+                    break;
             }
         }
 
@@ -155,13 +195,17 @@ namespace HRAOrganGallery
             //sacCollider.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSackSelected);
             incision2.selectEntered.AddListener(OnBothSelected);
             initialIncision.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedInitialIncision);
-            breastPlate.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnBreastPlateSelected);
+            pericardialSack.GetComponent<XRSimpleInteractable>().selectEntered.AddListener(OnPericardialSackSelected);
             greatVessels.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedHeartInsideChest);
             pericardiumSocket.selectEntered.AddListener(OnPericardiumSocketSelected);
             weightSocket.selectEntered.AddListener(OnWeightSocketSelected);
             weightSocket.selectExited.AddListener(OnWeightSocketExited);
             tableSocket.selectEntered.AddListener(OnTableSocketSelected);
-            
+            //superiorSocket.selectEntered.AddListener(OnSelectedSuperiorSocket);
+            lvSecondSocket.selectEntered.AddListener(OnSelectedLVSocket);
+            notebook.GetComponent<XRBaseInteractable>().selectEntered.AddListener(Record);
+            rvSecondSocket.selectEntered.AddListener(OnSelectedRVSocket);
+            ivSecondSocket.selectEntered.AddListener(OnSelectedIVSocket);
             //scalpel.GetComponent<XRBaseInteractable>().selectEntered.AddListener(scalpelPickedUp);
             //externalHeart.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedHeartAfterRuler);
 
@@ -230,6 +274,15 @@ namespace HRAOrganGallery
                     break; 
                 case 9:
                     SetUpTask9();
+                    break; 
+                case 10:
+                    SetUpTask10();
+                    break;
+                case 11:
+                    SetUpTask11();
+                    break;          
+                case 12:
+                    SetUpTask12();
                     break; 
                 default:
                     Debug.Log("All tasks complete.");
@@ -339,14 +392,31 @@ namespace HRAOrganGallery
         private void SetUpTask9()
         {
             Debug.Log("Starting Task 9");
+            lvSecondSocket.enabled = true;
             externalHeart.SetActive(false);
             superiorCS.SetActive(true);
             secondCS.SetActive(true);
             heartNoCS.SetActive(true);
+            inciseHeartDirection.SetActive(false);
+            measure2ndDirection.SetActive(true);
         }
-
         private void SetUpTask10()
         {
+            Debug.Log("Starting Task 10");
+            lvSecondSocket.enabled = false;
+            rvSecondSocket.enabled = true;
+            measure2ndRVDirection.SetActive(true);
+        }    
+        private void SetUpTask11()
+        {
+            Debug.Log("Starting Task 11");
+            rvSecondSocket.enabled = false;
+            ivSecondSocket.enabled = true;
+            measure2ndIVDirection.SetActive(true);
+        } 
+        private void SetUpTask12()
+        {
+            Debug.Log("Starting Task 12");
             backButton.SetActive(false);
             //initialIncision.GetComponent<XRBaseInteractable>().selectEntered.RemoveAllListeners();
             modelsSelectDirection.SetActive(true);
@@ -381,7 +451,7 @@ namespace HRAOrganGallery
             if (currentTaskIndex != 1)
                 return;
 
-            if (incision1.isSelected && incision2.isSelected)
+            if (incision1.isSelected || incision2.isSelected)
             {
                 Debug.Log("Both incisions selected!");
                 TryCompleteTask(1);
@@ -407,6 +477,50 @@ namespace HRAOrganGallery
                 TryCompleteTask(3);
             }
         }
+
+        private void OnSelectedLVSocket(SelectEnterEventArgs args)
+        {
+            if (args.interactableObject.transform.gameObject == ruler)
+            {
+                Debug.Log("LV socket measured.");
+                measure2ndDirection.SetActive(false);
+                recordLVDirection.SetActive(true);
+            }
+        }
+
+        private void OnSelectedRVSocket(SelectEnterEventArgs args)
+        {
+            if (args.interactableObject.transform.gameObject == ruler)
+            {
+                Debug.Log("RV socket measured.");
+                measure2ndRVDirection.SetActive(false);
+                recordRVDirection.SetActive(true);
+                rvMeasured = true;
+            }
+        }
+
+        private void OnSelectedIVSocket(SelectEnterEventArgs args)
+        {
+            if (args.interactableObject.transform.gameObject == ruler)
+            {
+                Debug.Log("IV socket measured.");
+                measure2ndIVDirection.SetActive(false);
+                recordIVDirection.SetActive(true);
+                ivMeasured = true;
+            }
+        }
+
+
+
+        /* private void OnSelectedSuperiorSocket(SelectEnterEventArgs args)
+        {
+            if (args.interactableObject.transform.gameObject == ruler)
+            {
+                Debug.Log("Superior CS measured.");
+                measureSuperiorDirection.SetActive(false);
+                recordLVDirection.SetActive(true);
+            }
+        } */
 
         private void OnWeightSocketSelected(SelectEnterEventArgs args)
         {
