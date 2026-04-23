@@ -4,6 +4,14 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.2.1 - 2026-04-09
+
+### Added in v2.2.1
+
+* Updated Bader-Xing and Zhu scenes for recordings for paper
+* Restored Small Organs scene
+* Updated Small organs scene with transaprent material for tissue block in RUI in context component
+
 ## v2.2 - 2026-03-23
 
 ### Added in v2.2
