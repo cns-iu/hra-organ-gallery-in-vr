@@ -54,7 +54,7 @@ namespace HRAOrganGallery
 
         private void HandleSceneConfigChanged(Dictionary<string, bool> userInputProvided)
         {
-            Debug.Log($"VisualizationProcessor: Received user input ({userInputProvided?.Count ?? 0} items)");
+            Debug.Log(string.Join(", ", userInputProvided.Select(kv => $"{kv.Key}:{kv.Value}")));
             var cfg = BuildConfig(userInputProvided);
             _sceneConfig.Value = cfg;
         }

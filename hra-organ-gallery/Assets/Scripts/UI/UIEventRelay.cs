@@ -68,7 +68,7 @@ public class UIEventRelay : MonoBehaviour
 
     private void OnShow(string label, bool isOn)
     {
-        Debug.Log($"Show: {label} {(isOn ? "on" : "off")}");
+        // Debug.Log($"Show: {label} {(isOn ? "on" : "off")}");
     }
 
     private void OnHide(string label, bool isOn) => PublishInput(label, isOn, "Hide");
@@ -78,7 +78,7 @@ public class UIEventRelay : MonoBehaviour
     private void PublishInput(string label, bool isOn, string kind)
     {
         OnUserUIInput?.Invoke(new Dictionary<string, bool> { { label, isOn } });
-        Debug.Log($"{kind}: {label} {(isOn ? "on" : "off")}");
+        // Debug.Log($"{kind}: {label} {(isOn ? "on" : "off")}");
     }
 }
 
