@@ -53,7 +53,8 @@ namespace HRAOrganGallery
         [SerializeField] private GameObject heartNoCS;
         [Header("Buttons")]
         [SerializeField] private GameObject viewModelsButton;
-        [SerializeField] private GameObject backButton;
+        //[SerializeField] private GameObject backButton;
+        [SerializeField] private ResetOrgans resetOrganPositionsButton;
 
         [Header("Interactables")]
         [SerializeField] private XRBaseInteractable incision1;
@@ -86,13 +87,23 @@ namespace HRAOrganGallery
         [SerializeField] private GameObject clickUpperChamberDirection;
         [SerializeField] private GameObject inciseUpperChamberDirection;
         [SerializeField] private GameObject viewNotebookDirection;
+        [SerializeField] private GameObject screenshotHint;
         [Header("Booleans")]
         private bool rvMeasured;
         private bool ivMeasured;
         private bool lvMeasured;
+        private bool exploreMode;
         private GameObject[] organs;
         private bool instrumentSelected;
 
+        // Positions ruler and notebook
+        private Vector3 rulerStartPos;
+        private Quaternion rulerStartRot;
+        private Vector3 rulerStartScale;
+
+        private Vector3 notebookStartPos;
+        private Quaternion notebookStartRot;
+        private Vector3 notebookStartScale;
         
         public static TaskManager Instance;
 
@@ -103,16 +114,19 @@ namespace HRAOrganGallery
             Instance = this;
             ivMeasured = false;
             rvMeasured = false;
+            exploreMode = false;
         }
 
         //Logic for selecting organs
         private void OnSelectedInitialIncision(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
             TryCompleteTask(-1);
         }
 
         private void OnSelectedUpperHeart(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
             incisionUpperChamber.SetActive(true);
             clickUpperChamberDirection.SetActive(false);
             inciseUpperChamberDirection.SetActive(true);
@@ -120,8 +134,9 @@ namespace HRAOrganGallery
 
         private void OnSelectedIncisionUpperHeart(SelectEnterEventArgs args)
         {
+           if (exploreMode) return;
            inciseUpperChamberDirection.SetActive(false);
-           viewNotebookDirection.SetActive(true);
+
            incisionUpperChamber.SetActive(false);
            heartNoCS.SetActive(false);
            internalHeart.SetActive(true);
@@ -130,15 +145,18 @@ namespace HRAOrganGallery
 
         private void OnSelectedIncision0(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
             TryCompleteTask(0);
         }
         private void OnSelectedHeartInsideChest(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
             TryCompleteTask(4);
         }
 
         private void OnPericardialSackSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
             TryCompleteTask(2);
         }
 
@@ -177,8 +195,8 @@ namespace HRAOrganGallery
                     secondLVLength.SetActive(true);
                     recordLVDirection.SetActive(false);
                     TryCompleteTask(9);
-                    return;
                 }
+                    return; 
                 case 10:
                 if (rvMeasured) {
                     secondRVLength.SetActive(true);
@@ -221,9 +239,33 @@ namespace HRAOrganGallery
                 breastPlate,
                 reflectedPericardium,
                 chestHeartRemoved,
-                externalHeart,
-                initialIncision
+                //externalHeart,
+                initialIncision,
+                internalHeart,
+                secondCS,
+                superiorCS,
+                heartNoCS
             };
+
+            // Save initial ruler transform
+            rulerStartPos = ruler.transform.position;
+            rulerStartRot = ruler.transform.rotation;
+            rulerStartScale = ruler.transform.localScale;
+
+            // Save initial notebook transform
+            notebookStartPos = notebook.transform.position;
+            notebookStartRot = notebook.transform.rotation;
+            notebookStartScale = notebook.transform.localScale;
+
+            
+            foreach (var organ in organs)
+            {
+                //if (organ != externalHeart) { // Need to be able to move externalHeart
+                    organ.GetComponent<XRGrabInteractable>().trackPosition = exploreMode;
+                    organ.GetComponent<XRGrabInteractable>().trackRotation = exploreMode;
+                //}
+                organ.GetComponent<XRGeneralGrabTransformer>().enabled = exploreMode;
+            }
             
             // Listen for selections
             incision1.selectEntered.AddListener(OnBothSelected);
@@ -245,16 +287,36 @@ namespace HRAOrganGallery
             //scalpel.GetComponent<XRBaseInteractable>().selectEntered.AddListener(scalpelPickedUp);
             //externalHeart.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedHeartAfterRuler);
 
-            // Make organs not yet grabable or scalable.
-            /*foreach (var organ in organs)
-            {
-                organ.GetComponent<XRGrabInteractable>().trackPosition = false;
-                organ.GetComponent<XRGrabInteractable>().trackRotation = false;
-                organ.GetComponent<XRGeneralGrabTransformer>().enabled = false;
-            }*/
+            
 
             //Text can't be moveable
             StartTask(currentTaskIndex);
+        }
+
+        public void ToggleExploreMode()
+        {
+            exploreMode = !exploreMode;
+
+            foreach (var organ in organs)
+            {
+                if (organ != externalHeart) { // Need to be able to move externalHeart
+                    organ.GetComponent<XRGrabInteractable>().trackPosition = exploreMode;
+                    organ.GetComponent<XRGrabInteractable>().trackRotation = exploreMode;
+                }
+                organ.GetComponent<XRGeneralGrabTransformer>().enabled = exploreMode;
+            }
+
+            if (exploreMode)
+            {
+                // Enter explore mode
+                ResetDirections(); // hide instructions
+            }
+            else
+            {
+                // Exit explore mode
+                resetOrganPositionsButton.ResetOrganPositions(); 
+                StartTask(currentTaskIndex); // restore current step UI
+            }
         }
 
         public void TryCompleteTask(int index)
@@ -268,6 +330,9 @@ namespace HRAOrganGallery
 
         private void StartTask(int index)
         {
+            if (exploreMode) return;
+
+            ResetDirections();
             switch (index)
             {
                 case -1:
@@ -373,7 +438,7 @@ namespace HRAOrganGallery
             reflectedPericardium.SetActive(true);
             breastPlate.SetActive(false);
             rulerDirection.SetActive(true);
-            backButton.SetActive(true);
+            //backButton.SetActive(true);
         }
 
         //Record their width
@@ -390,9 +455,9 @@ namespace HRAOrganGallery
         private void SetUpTask5()
         {
             //Reset ruler
-            ruler.transform.localPosition = new Vector3(-4.63000011f,0.177000001f,-7.94199991f);
+            /*ruler.transform.localPosition = new Vector3(-4.63000011f,0.177000001f,-7.94199991f);
             ruler.transform.localRotation = Quaternion.Euler(270f, 1.35394907f, 0f);
-            ruler.transform.localScale = Vector3.one * 0.006473984f;
+            ruler.transform.localScale = Vector3.one * 0.006473984f;*/
 
             Debug.Log("Starting Task 5");
             recordLengthDirection.SetActive(false);
@@ -466,12 +531,13 @@ namespace HRAOrganGallery
         private void SetUpTask13()
         {
             Debug.Log("Starting Task 13");
-            
+            viewNotebookDirection.SetActive(true);
+            screenshotHint.SetActive(true);
         }
         private void SetUpTask14()
         {
             Debug.Log("Starting Task 12");
-            backButton.SetActive(false);
+            //backButton.SetActive(false);
             //initialIncision.GetComponent<XRBaseInteractable>().selectEntered.RemoveAllListeners();
             modelsSelectDirection.SetActive(true);
             viewModelsButton.SetActive(true);
@@ -487,6 +553,8 @@ namespace HRAOrganGallery
 
         private void OnHeartSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (currentTaskIndex != 8)
                 return;
 
@@ -500,12 +568,70 @@ namespace HRAOrganGallery
             tableSocket.GetComponentInChildren<XRSocketInteractor>().enabled = false;
         }
 
+        //Skip button
+        public void SkipTask()
+        {
+            if (exploreMode) return;
+
+            Debug.Log($"Skipping task {currentTaskIndex}");
+
+            switch (currentTaskIndex)
+            {
+                case 3:
+                    instrumentSelected = true;
+                    break;
+
+                case 4:
+                    heartLength.SetActive(true);
+                    break;
+
+                case 9:
+                    secondLVLength.SetActive(true);
+                    break;
+
+                case 6:
+                    heartWeight.SetActive(true);
+                    break;
+
+                case 10:
+                    secondRVLength.SetActive(true);
+                    break;
+
+                case 11:
+                    secondIVLength.SetActive(true);
+                    heartNoCS.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedUpperHeart);
+                    break;
+
+                case 12:
+                    incisionUpperChamber.SetActive(false);
+                    internalHeart.SetActive(true);
+                    heartNoCS.SetActive(false);
+                    break;
+                case 13:
+                    Transform cam = xrCamera;
+                    Vector3 pos = cam.position + cam.forward * 0.5f;
+                    pos.y = cam.position.y - 0.1f;
+                    notebook.transform.position = pos;
+                    Quaternion offset = Quaternion.Euler(90f, 180f, 0f);
+                    notebook.transform.rotation = cam.rotation * offset;
+                    break;
+            }
+
+            currentTaskIndex++;
+            StartTask(currentTaskIndex);
+        }
+
+       //Reset all steps button
+
+        //Examine organs
         private void OnBothSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (currentTaskIndex != 1)
                 return;
 
-            if (incision1.isSelected && incision2.isSelected)
+            if (incision1.isSelected && incision2.isSelected) 
             {
                 Debug.Log("Both incisions selected!");
                 TryCompleteTask(1);
@@ -514,6 +640,8 @@ namespace HRAOrganGallery
 
         private void OnTableSocketSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+            
             if (args.interactableObject.transform.gameObject == externalHeart)
             {
                 Debug.Log("Heart entered the table socket.");
@@ -525,6 +653,8 @@ namespace HRAOrganGallery
 
         private void OnPericardiumSocketSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (args.interactableObject.transform.gameObject == ruler)
             {
                 Debug.Log("Ruler entered the pericardium socket.");
@@ -534,6 +664,8 @@ namespace HRAOrganGallery
 
         private void OnSelectedLVSocket(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (args.interactableObject.transform.gameObject == ruler)
             {
                 Debug.Log("LV socket measured.");
@@ -545,6 +677,8 @@ namespace HRAOrganGallery
 
         private void OnSelectedRVSocket(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (args.interactableObject.transform.gameObject == ruler)
             {
                 Debug.Log("RV socket measured.");
@@ -555,7 +689,9 @@ namespace HRAOrganGallery
         }
 
         private void OnSelectedIVSocket(SelectEnterEventArgs args)
-        {
+        {   
+            if (exploreMode) return;
+
             if (args.interactableObject.transform.gameObject == ruler)
             {
                 Debug.Log("IV socket measured.");
@@ -587,6 +723,8 @@ namespace HRAOrganGallery
 
         private void OnWeightSocketSelected(SelectEnterEventArgs args)
         {
+            if (exploreMode) return;
+
             if (args.interactableObject.transform.gameObject == externalHeart)
             {
                 Debug.Log("Heart entered the weight socket.");
@@ -598,29 +736,44 @@ namespace HRAOrganGallery
 
         private void OnWeightSocketExited(SelectExitEventArgs args)
         {
+            if (exploreMode) return;
+
             Debug.Log("Heart removed from the weight socket.");
             weightAnimator.SetTrigger("Remove");
         }
 
+        /*public void RestartCurrentTask()
+        {
+            //ResetAllObjects();
+            StartTask(currentTaskIndex);
+        }*/
+
         public void RestartCurrentTask()
         {
-            ResetAllObjects();
+            if (exploreMode) return;
+
+            resetOrganPositionsButton.ResetOrganPositions();
+            ResetObjectPositions();
+            //ResetDirections();
+
             StartTask(currentTaskIndex);
         }
 
-        private void ResetAllObjects()
+        private void ResetObjectPositions()
         {
-            instrumentSelected = false;
+            // Reset ruler
+            ruler.transform.position = rulerStartPos;
+            ruler.transform.rotation = rulerStartRot;
+            ruler.transform.localScale = rulerStartScale;
 
-            // Turn organs and directions off
-            /*incision0.SetActive(false);
-            greatVessels.SetActive(false);
-            skinReflected.SetActive(false);
-            breastPlate.SetActive(false);
-            reflectedPericardium.SetActive(false);
-            chestHeartRemoved.SetActive(false);
-            externalHeart.SetActive(false);*/
-            viewModelsButton.SetActive(false);
+            // Reset notebook
+            notebook.transform.position = notebookStartPos;
+            notebook.transform.rotation = notebookStartRot;
+            notebook.transform.localScale = notebookStartScale;
+        }
+
+        private void ResetDirections()
+        {
             preYIncisionDirection.SetActive(false);
             yIncisionDirection.SetActive(false);
             cavityDirection.SetActive(false);
@@ -633,14 +786,18 @@ namespace HRAOrganGallery
             recordLengthDirection.SetActive(false);
             weighHeartDirection.SetActive(false);
             recordWeightDirection.SetActive(false);
-
-            // Reset transforms if needed
-            ruler.transform.localPosition = new Vector3(-4.63000011f, 0.177000001f, -7.94199991f);
-            ruler.transform.localRotation = Quaternion.Euler(270f, 1.35394907f, 0f);
-            ruler.transform.localScale = Vector3.one * 0.006473984f;
-
-            weightAnimator.Rebind();
-            weightAnimator.Update(0f);
+            dragHeartDirection.SetActive(false);
+            revealHeartIncisionsDirection.SetActive(false);
+            inciseHeartDirection.SetActive(false);
+            measure2ndDirection.SetActive(false);
+            measure2ndRVDirection.SetActive(false);
+            measure2ndIVDirection.SetActive(false);
+            recordLVDirection.SetActive(false);
+            recordRVDirection.SetActive(false);
+            recordIVDirection.SetActive(false);
+            clickUpperChamberDirection.SetActive(false);
+            inciseUpperChamberDirection.SetActive(false);
+            viewNotebookDirection.SetActive(false);
         }
     }
 }
