@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.3 - 2026-05-01
+
+### Added in v2.3
+
+* Added new scenes for Lee (CIFAR), glom (FTU), and multiscale comparison
+
 ## v2.2.1 - 2026-04-09
 
 ### Added in v2.2.1
