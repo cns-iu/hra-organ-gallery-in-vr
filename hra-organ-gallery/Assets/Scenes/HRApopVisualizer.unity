@@ -1599,6 +1599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Key: Left Ventricle
+  configKey: 
   TargetRenderer: {fileID: 0}
 --- !u!1 &298964277
 GameObject:
@@ -5682,7 +5683,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cell Typist
+  m_text: CellTypist
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fa063b67b43b1479ab193f01e479296e, type: 2}
   m_sharedMaterial: {fileID: -5510150474732308517, guid: fa063b67b43b1479ab193f01e479296e,
@@ -11594,7 +11595,7 @@ PrefabInstance:
     - target: {fileID: 8813178367329070618, guid: c6573a33a6e81c14faea6c78cd48c4c8,
         type: 3}
       propertyPath: m_text
-      value: Left Ventricle
+      value: Anatomical Structure
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4449170495715734568, guid: c6573a33a6e81c14faea6c78cd48c4c8, type: 3}
@@ -11815,7 +11816,7 @@ MonoBehaviour:
   sceneMeshTemplates:
   - Key: Left Ventricle
     renderer: {fileID: 0}
-    visible: 0
+    visible: 1
     enableOutline: 0
     outlineTarget: {fileID: 0}
 --- !u!1001 &1948256210
@@ -11926,7 +11927,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6decf42269b247240ae16f69c2563344, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  processor: {fileID: 0}
 --- !u!1 &1986185892
 GameObject:
   m_ObjectHideFlags: 0

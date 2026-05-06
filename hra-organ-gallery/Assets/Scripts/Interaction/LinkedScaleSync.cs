@@ -3,29 +3,37 @@ using UnityEngine;
 public class LinkedScaleSync : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Transform objectA;
-    [SerializeField] private Transform objectB;
+    [SerializeField] private Transform[] linkedObjects;
 
     [Header("Settings")]
     [SerializeField] private bool useUniformScaleOnly = true;
     [SerializeField] private float tolerance = 0.0001f;
 
-    private Vector3 lastScaleA;
-    private Vector3 lastScaleB;
-
+    private Vector3[] lastScales;
     private bool isUpdating = false;
 
     private void Start()
     {
-        if (objectA == null || objectB == null)
+        if (linkedObjects == null || linkedObjects.Length < 2)
         {
-            Debug.LogError("LinkedScaleSync: Assign both object references.");
+            Debug.LogError("LinkedScaleSync: Assign at least two transforms.");
             enabled = false;
             return;
         }
 
-        lastScaleA = objectA.localScale;
-        lastScaleB = objectB.localScale;
+        lastScales = new Vector3[linkedObjects.Length];
+
+        for (int i = 0; i < linkedObjects.Length; i++)
+        {
+            if (linkedObjects[i] == null)
+            {
+                Debug.LogError($"LinkedScaleSync: Linked object at index {i} is null.");
+                enabled = false;
+                return;
+            }
+
+            lastScales[i] = linkedObjects[i].localScale;
+        }
     }
 
     private void LateUpdate()
@@ -33,49 +41,80 @@ public class LinkedScaleSync : MonoBehaviour
         if (isUpdating)
             return;
 
-        // Detect scale change on A
-        if (!Approx(objectA.localScale, lastScaleA))
+        int sourceIndex = -1;
+
+        for (int i = 0; i < linkedObjects.Length; i++)
         {
-            ApplyScaleRatio(objectA, objectB, ref lastScaleA, ref lastScaleB);
+            if (!Approximately(linkedObjects[i].localScale, lastScales[i]))
+            {
+                sourceIndex = i;
+                break;
+            }
         }
-        // Detect scale change on B
-        else if (!Approx(objectB.localScale, lastScaleB))
-        {
-            ApplyScaleRatio(objectB, objectA, ref lastScaleB, ref lastScaleA);
-        }
+
+        if (sourceIndex == -1)
+            return;
+
+        ApplyScaleToOthers(sourceIndex);
     }
 
-    private void ApplyScaleRatio(Transform source, Transform target, ref Vector3 lastSourceScale, ref Vector3 lastTargetScale)
+    private void ApplyScaleToOthers(int sourceIndex)
     {
         isUpdating = true;
 
-        Vector3 newSourceScale = source.localScale;
+        Transform source = linkedObjects[sourceIndex];
+        Vector3 currentSourceScale = source.localScale;
+        Vector3 previousSourceScale = lastScales[sourceIndex];
+
         Vector3 ratio;
 
         if (useUniformScaleOnly)
         {
-            float sourceFactor = newSourceScale.x / lastSourceScale.x;
-            ratio = Vector3.one * sourceFactor;
+            float factor = currentSourceScale.x / previousSourceScale.x;
+            ratio = Vector3.one * factor;
         }
         else
         {
             ratio = new Vector3(
-                newSourceScale.x / lastSourceScale.x,
-                newSourceScale.y / lastSourceScale.y,
-                newSourceScale.z / lastSourceScale.z
+                currentSourceScale.x / previousSourceScale.x,
+                currentSourceScale.y / previousSourceScale.y,
+                currentSourceScale.z / previousSourceScale.z
             );
         }
 
-        target.localScale = Vector3.Scale(target.localScale, ratio);
+        for (int i = 0; i < linkedObjects.Length; i++)
+        {
+            if (i == sourceIndex)
+                continue;
 
-        lastSourceScale = newSourceScale;
-        lastTargetScale = target.localScale;
+            linkedObjects[i].localScale = Vector3.Scale(linkedObjects[i].localScale, ratio);
+        }
+
+        for (int i = 0; i < linkedObjects.Length; i++)
+        {
+            lastScales[i] = linkedObjects[i].localScale;
+        }
 
         isUpdating = false;
     }
 
-    private bool Approx(Vector3 a, Vector3 b)
+    private bool Approximately(Vector3 a, Vector3 b)
     {
         return Vector3.SqrMagnitude(a - b) < tolerance * tolerance;
+    }
+
+    public void RefreshCache()
+    {
+        if (linkedObjects == null || linkedObjects.Length == 0)
+            return;
+
+        if (lastScales == null || lastScales.Length != linkedObjects.Length)
+            lastScales = new Vector3[linkedObjects.Length];
+
+        for (int i = 0; i < linkedObjects.Length; i++)
+        {
+            if (linkedObjects[i] != null)
+                lastScales[i] = linkedObjects[i].localScale;
+        }
     }
 }
