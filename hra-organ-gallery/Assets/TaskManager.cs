@@ -447,7 +447,6 @@ namespace HRAOrganGallery
             Debug.Log("Starting Task 4");
             measureDirection.SetActive(false);
             recordLengthDirection.SetActive(true);
-            notebook.GetComponent<XRBaseInteractable>().selectEntered.AddListener(Record); 
         }
 
 
@@ -756,6 +755,32 @@ namespace HRAOrganGallery
             ResetObjectPositions();
             //ResetDirections();
 
+            StartTask(currentTaskIndex);
+        }
+
+        public void ResetEverything()
+        {
+            if (exploreMode) return;
+            
+            resetOrganPositionsButton.ResetOrganPositions();
+            ResetObjectPositions();
+            ResetDirections();
+            //Reset organs
+            foreach (var organ in organs)
+            {
+                organ.SetActive(false);
+            }
+
+            initialIncision.SetActive(true);
+            incision0.SetActive(false);
+
+            currentTaskIndex = -1;
+            //Awake functions
+            ivMeasured = false;
+            rvMeasured = false;
+            exploreMode = false;
+            //Remove listeners
+            ruler.GetComponent<XRBaseInteractable>().selectEntered.AddListener(OnSelectedInstrument);
             StartTask(currentTaskIndex);
         }
 
