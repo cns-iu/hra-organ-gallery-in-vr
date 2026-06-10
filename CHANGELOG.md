@@ -9,7 +9,6 @@
 ### Added in v2.4
 
 * Added four new organs from HRA v2.5
-* Added pathology training scene
 * Minor bug fixes and clean-up
 
 ## v2.3 - 2026-05-01
