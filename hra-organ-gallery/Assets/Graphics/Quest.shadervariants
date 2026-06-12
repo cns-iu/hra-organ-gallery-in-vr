@@ -8,6 +8,21 @@ ShaderVariantCollection:
   m_PrefabAsset: {fileID: 0}
   m_Name: Quest
   m_Shaders:
+  - first: {fileID: 15104, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 15105, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 15106, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
   - first: {fileID: 10753, guid: 0000000000000000f000000000000000, type: 0}
     second:
       variants:
@@ -23,22 +38,7 @@ ShaderVariantCollection:
       variants:
       - keywords: 
         passType: 0
-  - first: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
-    second:
-      variants:
-      - keywords: SHADOWS_DEPTH
-        passType: 8
-  - first: {fileID: 6, guid: 0000000000000000f000000000000000, type: 0}
-    second:
-      variants:
-      - keywords: INSTANCING_ON SHADOWS_DEPTH
-        passType: 8
   - first: {fileID: 103, guid: 0000000000000000f000000000000000, type: 0}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 104, guid: 0000000000000000f000000000000000, type: 0}
     second:
       variants:
       - keywords: 
@@ -53,15 +53,6 @@ ShaderVariantCollection:
       variants:
       - keywords: 
         passType: 0
-  - first: {fileID: 211, guid: 0000000000000000f000000000000000, type: 0}
-    second:
-      variants:
-      - keywords: FOG_EXP
-        passType: 0
-      - keywords: FOG_EXP _ALPHABLEND_ON
-        passType: 0
-      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON
-        passType: 8
   - first: {fileID: 9000, guid: 0000000000000000f000000000000000, type: 0}
     second:
       variants:
@@ -134,136 +125,69 @@ ShaderVariantCollection:
         passType: 8
       - keywords: INSTANCING_ON
         passType: 8
-      - keywords: INSTANCING_ON _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
-        passType: 8
-      - keywords: _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
-        passType: 8
       - keywords: 
         passType: 13
-      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON LIGHTMAP_SHADOW_MIXING
-          _ADDITIONAL_LIGHTS_VERTEX _EMISSION _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON LIGHTMAP_SHADOW_MIXING
-          _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON LIGHTMAP_SHADOW_MIXING
-          _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _ALPHAPREMULTIPLY_ON _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP
+          _NORMALMAP _SURFACE_TYPE_TRANSPARENT
         passType: 13
       - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP
         passType: 13
       - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
-          _EMISSION
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _OCCLUSIONMAP
         passType: 13
       - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
-          _EMISSION _MAIN_LIGHT_SHADOWS
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _OCCLUSIONMAP
+          _SPECULAR_SETUP
         passType: 13
       - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
-          _MAIN_LIGHT_SHADOWS
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _SPECULAR_SETUP
         passType: 13
       - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
-          _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _ALPHAPREMULTIPLY_ON
-          _MAIN_LIGHT_SHADOWS _SURFACE_TYPE_TRANSPARENT
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _EMISSION
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _EMISSION
-          _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _SPECULAR_SETUP
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _ALPHAPREMULTIPLY_ON _MAIN_LIGHT_SHADOWS _SURFACE_TYPE_TRANSPARENT
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _EMISSION _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _MAIN_LIGHT_SHADOWS _SPECULAR_SETUP
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _ALPHAPREMULTIPLY_ON
-          _MAIN_LIGHT_SHADOWS _SURFACE_TYPE_TRANSPARENT
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _ALPHAPREMULTIPLY_ON
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _SPECULAR_SETUP
           _SURFACE_TYPE_TRANSPARENT
         passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _EMISSION
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _EMISSION _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _SURFACE_TYPE_TRANSPARENT
+        passType: 13
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _EMISSION _MAIN_LIGHT_SHADOWS _NORMALMAP _OCCLUSIONMAP _PARALLAXMAP
+        passType: 13
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _MAIN_LIGHT_SHADOWS
+        passType: 13
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _MAIN_LIGHT_SHADOWS _NORMALMAP
+        passType: 13
+      - keywords: DIRLIGHTMAP_COMBINED EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_ON _ADDITIONAL_LIGHTS_VERTEX
+          _MAIN_LIGHT_SHADOWS _NORMALMAP _PARALLAXMAP
+        passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _ALPHAPREMULTIPLY_ON
+          _MAIN_LIGHT_SHADOWS _SURFACE_TYPE_TRANSPARENT
         passType: 13
       - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _EMISSION
           _MAIN_LIGHT_SHADOWS
         passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _EMISSION
+          _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _OCCLUSIONMAP
+        passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _EMISSION
+          _MAIN_LIGHT_SHADOWS _METALLICSPECGLOSSMAP _NORMALMAP _SPECULAR_SETUP
+        passType: 13
       - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
+        passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
+          _METALLICSPECGLOSSMAP _NORMALMAP _RECEIVE_SHADOWS_OFF
+        passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
+          _NORMALMAP
+        passType: 13
+      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
+          _NORMALMAP _RECEIVE_SHADOWS_OFF
         passType: 13
       - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
           _SPECULAR_SETUP
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _SPECULAR_SETUP
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX _ADDITIONAL_LIGHTS_VERTEX _EMISSION _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-          _SPECULAR_SETUP
-        passType: 13
-      - keywords: _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
-        passType: 13
-  - first: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 4800000, guid: fe393ace9b354375a9cb14cdbbc28be4, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 4800000, guid: 57a6ee90d63926849add7351e0648a36, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 4800000, guid: a44ee89ecc4bd4f33a0b9aa98360f93c, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
-    second:
-      variants:
-      - keywords: FOG_EXP2
-        passType: 0
-      - keywords: FOG_EXP2 _SURFACE_TYPE_TRANSPARENT
-        passType: 0
-  - first: {fileID: 4800000, guid: dd89cf5b9246416f84610a006f916af7, type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 0
-  - first: {fileID: -6465566751694194690, guid: 70ae77a2a83c7a14e92b834148c0acca,
-      type: 3}
-    second:
-      variants:
-      - keywords: 
-        passType: 8
-      - keywords: INSTANCING_ON
-        passType: 8
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX
         passType: 13
   - first: {fileID: -6465566751694194690, guid: a08f3a1c845d57c4293a42c3202574a1,
       type: 3}
@@ -271,38 +195,24 @@ ShaderVariantCollection:
       variants:
       - keywords: 
         passType: 8
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-  - first: {fileID: -6465566751694194690, guid: c3a438e35f4d04213887e1607e9c3860,
-      type: 3}
-    second:
-      variants:
       - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
         passType: 13
-  - first: {fileID: -6465566751694194690, guid: bb6606ffd3868dd46a773758ff6901fc,
-      type: 3}
+  - first: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
     second:
       variants:
       - keywords: 
-        passType: 8
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
+        passType: 0
   - first: {fileID: -6465566751694194690, guid: 1f80aa453a2d24a43bd8fa3cf3f7b28c,
       type: 3}
     second:
       variants:
       - keywords: 
         passType: 8
+  - first: {fileID: -6465566751694194690, guid: a24b93100f57c514cb05c53ec61be5c0,
+      type: 3}
+    second:
+      variants:
       - keywords: 
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 LIGHTMAP_SHADOW_MIXING _ADDITIONAL_LIGHTS_VERTEX
-          _MAIN_LIGHT_SHADOWS
-        passType: 13
-      - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX
-        passType: 13
+        passType: 8
       - keywords: EVALUATE_SH_VERTEX FOG_EXP2 _ADDITIONAL_LIGHTS_VERTEX _MAIN_LIGHT_SHADOWS
         passType: 13
