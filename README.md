@@ -1,6 +1,6 @@
 # HRA Organ Gallery
 
-![Left: A user interacts with the organs and tissue blocks of the HRA on a standard 2D interface. Right: A user stands in front of the life-sized VH Female.](img/organ_gallery.png)
+![Left: A user interacts with the organs and tissue blocks of the HRA on a standard 2D interface. Right: A user stands in front of the life-sized Visible Human Male and Female.](img/organ_gallery.png)
 
 Source: [https://humanatlas.io/hra-organ-gallery](https://humanatlas.io/hra-organ-gallery)
 
@@ -12,7 +12,7 @@ TBA
 
 ## Organs
 
-To download the most up to date GLB files for the organs of the HRA, please visit the [HRA 3D Reference Object Library](https://humanatlas.io/3d-reference-library).
+To download the most up-to-date GLB files for the organs of the HRA, please visit the [HRA 3D Reference Object Library](https://humanatlas.io/3d-reference-library).
 
 ## Changelog
 
