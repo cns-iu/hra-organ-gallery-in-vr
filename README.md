@@ -8,7 +8,7 @@ Welcome to this repo! For more information on the Human Reference Atlas (HRA) Or
 
 ## Link to preprint
 
-TBA
+[https://www.biorxiv.org/content/10.64898/2026.07.07.737090](https://www.biorxiv.org/content/10.64898/2026.07.07.737090)
 
 ## Changelog
 
