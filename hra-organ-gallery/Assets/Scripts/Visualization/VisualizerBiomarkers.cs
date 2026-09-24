@@ -13,6 +13,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class VisualizerBiomarkers : VisualizerBase
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         public static VisualizerBiomarkers Instance;
 
         [Header("3D Objects")]

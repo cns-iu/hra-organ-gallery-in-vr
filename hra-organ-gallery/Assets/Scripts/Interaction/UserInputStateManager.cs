@@ -8,13 +8,19 @@ using Unity.VisualScripting;
 
 namespace HRAOrganGallery
 {
-    public enum UserInputState { Movement, TissueBlockExplode }
-
     /// <summary>
     /// A class to handle user input states, i.e., movement vs. tissue block explode interaction
     /// </summary>
     public class UserInputStateManager : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnStateChanged = null;
+        }
+
         public static UserInputStateManager Instance { get; private set; }
         public static event Action<UserInputState> OnStateChanged;
 

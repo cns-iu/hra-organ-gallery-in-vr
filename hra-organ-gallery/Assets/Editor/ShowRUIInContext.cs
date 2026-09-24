@@ -139,7 +139,7 @@ namespace HRAOrganGallery
 
             if (GUILayout.Button("Fetch organ and add extraction sites"))
             {
-                Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
+                SceneUtils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
 
                 Utils.AddMaterialToLeafNodes(organOriginal, ghostMaterial);
 
@@ -191,7 +191,7 @@ namespace HRAOrganGallery
             });
 
             //create new tissue blocks and capture them in a list
-            tissueBlocksList = Utils.CreateTissueBlocks(useNodes, sceneAsset, organ, tissueBlockPrefab);
+            tissueBlocksList = SceneUtils.CreateTissueBlocks(useNodes, sceneAsset, organ, tissueBlockPrefab);
         }
 
         private Node FindCorrectNode()

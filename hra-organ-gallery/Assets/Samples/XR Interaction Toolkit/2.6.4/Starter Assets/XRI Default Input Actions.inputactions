@@ -2708,6 +2708,54 @@
                     "isPartOfComposite": true
                 }
             ]
+        },
+        {
+            "name": "Custom",
+            "id": "ab211a1d-5349-4323-b919-d18a79e89011",
+            "actions": [
+                {
+                    "name": "IncreaseSphereSize",
+                    "type": "Button",
+                    "id": "4e591c62-12fb-4fa5-b4c9-d89e18264344",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ExplodeTissueBlocks",
+                    "type": "Button",
+                    "id": "2c1ffaad-226d-44b0-895b-3bf7ad6fca18",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "0f3d4d60-e0b2-4711-b637-42de493fde87",
+                    "path": "<XRController>{LeftHand}/{Primary2DAxis}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Generic XR Controller",
+                    "action": "IncreaseSphereSize",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e2ce9152-6a17-4ea4-8cd5-0a71c6c2ce07",
+                    "path": "<XRController>{LeftHand}/{Primary2DAxis}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Generic XR Controller",
+                    "action": "ExplodeTissueBlocks",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

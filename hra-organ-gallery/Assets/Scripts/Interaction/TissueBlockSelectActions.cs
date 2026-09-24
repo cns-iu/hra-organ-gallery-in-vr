@@ -7,6 +7,15 @@ namespace Assets.Scripts.Interaction
 {
     public class TissueBlockSelectActions : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnSelected = null;
+            OnHover = null;
+            SetToDefault = null;
+        }
+
         // Standard delegate declaration to further create events
         public delegate void RayAct(RaycastHit hit); // "Raycast Actions"
 

@@ -34,8 +34,9 @@ namespace HRAOrganGallery
         private void HandleHRApopStatusForPickedOrgan(bool exists)
         {
             ChangeColor(exists ? ReadyMaterial : DisabledMaterial);
-            
+
             interactable.enabled = exists;
+            Debug.Log("lol");
         }
 
         public void HandleXrInteraction()

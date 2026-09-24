@@ -8,7 +8,6 @@ using UnityEngine.InputSystem;
 using Unity.VisualScripting;
 using Assets.Scripts.Data;
 using Assets.Scripts.Shared;
-using Assets.Scripts.Interaction;
 using HRAOrganGallery;
 
 namespace Assets.Scripts.Scene

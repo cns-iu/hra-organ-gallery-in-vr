@@ -12,6 +12,14 @@ namespace Assets.Scripts.Data
     /// </summary>
     public class HRApopPNGLoader : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnPNGsLoaded = null;
+        }
+
         public static HRApopPNGLoader Instance;
 
         /// <summary>

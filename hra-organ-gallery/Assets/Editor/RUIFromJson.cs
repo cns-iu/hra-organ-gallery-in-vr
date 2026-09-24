@@ -64,7 +64,7 @@ public class RUIFromJson : EditorWindow
         if (GUILayout.Button("Load & Parse JSON", GUILayout.Height(30)))
         {
             LoadAndParseJSON();
-            Utils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
+            SceneUtils.PlaceOrgan(organOriginal.gameObject, FindCorrectNode());
         }
 
         GUI.enabled = true;

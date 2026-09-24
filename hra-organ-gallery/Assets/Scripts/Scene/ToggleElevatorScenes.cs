@@ -12,6 +12,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class ToggleElevatorScenes : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         public static ToggleElevatorScenes Instance;
 
         // private bool showElevatorTransitionScene = true;
