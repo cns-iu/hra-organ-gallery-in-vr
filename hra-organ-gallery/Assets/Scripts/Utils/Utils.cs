@@ -57,6 +57,11 @@ namespace Assets.Scripts.Shared
             return string.Empty;
         }
 
+        public static string IriToCurie(this string iri)
+        {
+            return iri.Split("/").Last().Replace("_", ":");
+        }
+
 
         /// <summary>
         /// A method to get all children of a transform recursively

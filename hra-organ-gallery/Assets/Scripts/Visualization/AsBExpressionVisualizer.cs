@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.Data;
+using Assets.Scripts.Shared;
 using UnityEngine;
 
 namespace HRAOrganGallery
@@ -44,7 +48,63 @@ namespace HRAOrganGallery
             foreach (var row in result.Rows)
             {
                 Debug.Log($"{row.asLabel} ({row.asId}): {row.meanExpression}");
+
             }
+
+            FindGameObjectByAs(result.Organ, result);
+        }
+
+        private void FindGameObjectByAs(OrganData organData, OrganGeneQueryResult result)
+        {
+            Transform organRoot = organData.transform;
+            foreach (var renderer in organRoot.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                // Skip tissue blocks: SceneUtils.CreateTissueBlocks parents them to the organ and adds TissueBlockData
+                if (renderer.GetComponentInParent<TissueBlockData>(true) != null) continue;
+
+                var fragments = ruiReferenceData.GetNodesForReferenceOrgan(organData.ReferenceOrgan)
+  .Select(n => n.jsonLdId.Split('#').Last());
+                Debug.Log($"RUI fragments:\n{string.Join("\n", fragments)}");
+
+                var names = organData.GetComponentsInChildren<MeshRenderer>(true).Select(r => r.name);
+                Debug.Log($"Renderer names:\n{string.Join("\n", names)}");
+
+                // match renderer.gameObject.name against the RUI node fragment and get AS ID (Uberon or FMA)
+                try
+                {
+                    RuiSceneNode node = ruiReferenceData.GetNodesForReferenceOrgan(organData.ReferenceOrgan).First(n => n.jsonLdId.Split("#").Last() == renderer.name);
+                    Debug.Log($"Found {node.jsonLdId} for {renderer.name} with AS ID {node.representation_of} for which {result.Gene} ");
+
+                    try
+                    {
+                        float expression = result.Rows.First(r => r.asId == node.representation_of.IriToCurie()).meanExpression;
+
+                        AdjustMaterialByMeanExpression(renderer, expression);
+                        Debug.Log($"Mean expr: {expression}");
+                    }
+                    catch (System.Exception)
+                    {
+                        Debug.Log($"did not find expr for {node.representation_of}");
+                        continue;
+                    }
+
+                    //has 
+                }
+                catch (System.Exception)
+                {
+                    Debug.Log($"No match found for {renderer.name}");
+                    continue;
+                }
+
+
+            }
+
+
+        }
+
+        private void AdjustMaterialByMeanExpression(MeshRenderer renderer, float meanExpression)
+        {
+            Debug.Log($"Now adjusting {renderer.name} to {meanExpression}");
         }
     }
 }
