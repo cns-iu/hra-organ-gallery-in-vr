@@ -36,7 +36,6 @@ namespace HRAOrganGallery
             ChangeColor(exists ? ReadyMaterial : DisabledMaterial);
 
             interactable.enabled = exists;
-            Debug.Log("lol");
         }
 
         public void HandleXrInteraction()
