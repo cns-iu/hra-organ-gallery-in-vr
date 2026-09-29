@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98b8b93479769467c853ec239bfd55d5, type: 3}
+  m_Name: OrganExplodeLayers
+  m_EditorClassIdentifier: 
+  _organs:
+  - OrganKey: kidney
+    Layers:
+    - Name: capsule
+      Keywords:
+      - kidney_capsule
+      - hilum_of_kidney
+    - Name: cortex
+      Keywords:
+      - cortex_of_kidney
+    - Name: medulla
+      Keywords:
+      - renal_medulla
+  - OrganKey: lung
+    Layers:
+    - Name: tissue
+      Keywords:
+      - lungs
+    - Name: cartilage
+      Keywords:
+      - cartilage
+    - Name: bronchi
+      Keywords:
+      - tracheobronchial_tree
+  - OrganKey: heart
+    Layers:
+    - Name: chambers
+      Keywords:
+      - cardiac_chamber
+    - Name: papillary muscles
+      Keywords:
+      - papillary_muscle
+    - Name: valves
+      Keywords:
+      - valve
+  - OrganKey: liver
+    Layers:
+    - Name: surface
+      Keywords:
+      - capsule
+      - bare_area
+      - diaphragmatic_surface
+      - impression
+      - porta_hepatis
+    - Name: ligaments
+      Keywords:
+      - ligament
+      - ligamentum_venosum
+    - Name: segments
+      Keywords:
+      - couinaud_liver_segment
+  - OrganKey: eye
+    Layers:
+    - Name: conjunctiva
+      Keywords:
+      - conjunctiva
+    - Name: sclera and cornea
+      Keywords:
+      - sclera
+      - cornea
+      - corneo_scleral_junction
+    - Name: choroid and retina
+      Keywords:
+      - choroid
+      - retina
+    - Name: anterior segment
+      Keywords:
+      - iris
+      - pupil
+      - ciliary
+      - trabecular_meshwork
+      - schlemms_canal
+      - aqueous_humor
+    - Name: lens and vitreous
+      Keywords:
+      - lens
+      - suspensory_ligament_of_lens
+      - vitreous_humor
+  - OrganKey: knee
+    Layers:
+    - Name: patella and meniscus
+      Keywords:
+      - patella
+      - meniscus
+    - Name: tibia and fibula
+      Keywords:
+      - tibia
+      - fibula
+    - Name: femur surfaces
+      Keywords:
+      - articular_cartilage
+      - intercondylar_fossa
+      - perichondular_surface
+      - enthesis
+      - trochlear_groove
+      - patellar_surface
+      - condyle
+    - Name: femur
+      Keywords:
+      - femur
+  - OrganKey: larynx
+    Layers:
+    - Name: outer cartilages
+      Keywords:
+      - thyroid_cartilage
+      - cricoid_cartilage
+      - epiglotic_cartilage
+      - epiglottic_cartilage
+    - Name: inner cartilages
+      Keywords:
+      - arytenoid
+      - corniculate
+  - OrganKey: mouth
+    Layers:
+    - Name: lips cheeks glands
+      Keywords:
+      - buccal_mucosa
+      - frenulum
+      - salivary_gland
+    - Name: teeth gums palate jaw
+      Keywords:
+      - tooth_row
+      - gingiva
+      - palate
+      - mandible
+    - Name: tongue and floor
+      Keywords:
+      - tongue
+      - mouth_floor
+  - OrganKey: urinary-bladder
+    Layers:
+    - Name: dome and neck
+      Keywords:
+      - dome
+      - neck
+    - Name: base and trigone
+      Keywords:
+      - fundus_of_urinary_bladder_base
+      - fundus_of_urinary_bladder_base1
+      - trigone
+      - ureteral_orifice
+  - OrganKey: ureter
+    Layers:
+    - Name: pelvis and ureter
+      Keywords:
+      - ureter
+      - renal_pelvis
+    - Name: calyces
+      Keywords:
+      - calyx
+  - OrganKey: prostate
+    Layers:
+    - Name: genital ducts
+      Keywords:
+      - male_genital_duct
+    - Name: outer zones
+      Keywords:
+      - anterior_fibromuscular_stroma
+      - peripheral_zone
+      - apex_of_prostate
+      - base_of_prostate
+    - Name: inner zones
+      Keywords:
+      - central_zone
+      - transition_zone
+    - Name: urethral structures
+      Keywords:
+      - prostate
+  - OrganKey: placenta-full-term
+    Layers:
+    - Name: amnion
+      Keywords:
+      - amnion
+    - Name: chorionic plate
+      Keywords:
+      - chorionic_plate
+    - Name: vessels and cord
+      Keywords:
+      - placenta_vessels
+      - umbilical
+    - Name: basal plate
+      Keywords:
+      - basal_plate
+  - OrganKey: lymph-node
+    Layers:
+    - Name: capsule and vessels
+      Keywords:
+      - capsule
+      - afferent
+      - efferent
+    - Name: follicles
+      Keywords:
+      - follicles
+    - Name: paracortex
+      Keywords:
+      - paracortex
+    - Name: medulla and blood vessels
+      Keywords:
+      - medulla
+      - blood_vasculature
+  - OrganKey: mammary-gland
+    Layers:
+    - Name: skin structures and fat
+      Keywords:
+      - fat
+      - areola
+      - areolar_tubercles
+      - nipple
+    - Name: suspensory ligaments
+      Keywords:
+      - suspensory_ligaments
+    - Name: lobes and ducts
+      Keywords:
+      - mammary_lobes
+      - lactiferous
+  - OrganKey: pelvis
+    Layers:
+    - Name: compact bone
+      Keywords:
+      - compact_bone
+      - sacrum
+      - coccyx
+    - Name: spongy bone
+      Keywords:
+      - spongy_bone
+  - OrganKey: main-bronchus
+    Layers:
+    - Name: cartilage
+      Keywords:
+      - cartilage
+    - Name: bronchi
+      Keywords:
+      - main_bronchus
+  - OrganKey: trachea
+    Layers:
+    - Name: cartilage
+      Keywords:
+      - tracheal_cartilage
+    - Name: trachea
+      Keywords:
+      - trachea
+      - carina
+  - OrganKey: uterus
+    Layers:
+    - Name: walls
+      Keywords:
+      - anterior_wall
+      - posterior_wall
+    - Name: body and fundus
+      Keywords:
+      - fundus
+      - body_of_uterus
+      - cornua
+      - lower_uterine_segment
+      - abdominal_ostium
+    - Name: cervix
+      Keywords:
+      - cervix
+      - cervical
+      - cervicovaginal_junction
