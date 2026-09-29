@@ -34,6 +34,17 @@ namespace HRAOrganGallery
             return rowsByAs.TryGetValue(asId.Trim(), out var result) ? (IReadOnlyList<AsBMeanExpressionRow>)result : Array.Empty<AsBMeanExpressionRow>();
         }
 
+        /// <summary>
+        /// Expands an AS CURIE from the CSV ("FMA:14487", "UBERON:0002015") into the IRI used by the HRA scene nodes' representation_of ("http://purl.org/sig/ont/fma/fma14487", "http://purl.obolibrary.org/obo/UBERON_0002015"). Other values are returned unchanged.
+        /// </summary>
+        public static string AsIdToIri(string asId)
+        {
+            if (string.IsNullOrEmpty(asId)) return asId;
+            if (asId.StartsWith("FMA:", StringComparison.OrdinalIgnoreCase)) return "http://purl.org/sig/ont/fma/fma" + asId.Substring(4);
+            if (asId.StartsWith("UBERON:", StringComparison.OrdinalIgnoreCase)) return "http://purl.obolibrary.org/obo/UBERON_" + asId.Substring(7);
+            return asId;
+        }
+
         private void BuildIndex()
         {
             if (rowsByGene != null) return;
