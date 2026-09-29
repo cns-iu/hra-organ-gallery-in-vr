@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class UIEventRelay : MonoBehaviour
 {
+    // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        Instance = null;
+        OnUserUIInput = null;
+    }
+
     public static UIEventRelay Instance { get; private set; }
     public static event Action<Dictionary<string, bool>> OnUserUIInput;
     [SerializeField] private AnnotationToolsUIController annotationToolsUIController;

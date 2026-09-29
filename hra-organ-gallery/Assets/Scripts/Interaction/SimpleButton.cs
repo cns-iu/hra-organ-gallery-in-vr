@@ -12,6 +12,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class SimpleButton : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnCollideWithPriorityLayer = null;
+        }
+
         public static event Action<bool> OnCollideWithPriorityLayer;
 
         [SerializeField] private XRBaseInteractable _interactable;

@@ -14,6 +14,13 @@ using UnityEngine;
 [DisallowMultipleComponent]
 
 public class Outline : MonoBehaviour {
+  // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+  private static void ResetStaticState()
+  {
+    registeredMeshes.Clear();
+  }
+
   private static HashSet<Mesh> registeredMeshes = new HashSet<Mesh>();
 
   public enum Mode {

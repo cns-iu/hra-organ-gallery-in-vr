@@ -12,6 +12,14 @@ namespace HRAOrganGallery
 {
     public class OrganCaller : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnOrganPicked = null;
+        }
+
         //singleton implementation
         public static OrganCaller Instance;
 
@@ -273,7 +281,7 @@ namespace HRAOrganGallery
             TissueBlocks.Clear();
 
             //create new tissue blocks and capture them in a list
-            TissueBlocks= Utils.CreateTissueBlocks(nodeArray, SceneSetup.Instance.sceneAsset, organ, pre_TissueBlock);
+            TissueBlocks= SceneUtils.CreateTissueBlocks(nodeArray, SceneSetup.Instance.sceneAsset, organ, pre_TissueBlock);
         }
     }
 }

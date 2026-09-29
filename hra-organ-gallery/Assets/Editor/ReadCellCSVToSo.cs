@@ -135,7 +135,7 @@ namespace HRAOrganGallery
             if (_createDatasetCellTypeFrequency)
             {
                 AssetDatabase
-                    .CreateAsset(Utils.GetCellTypeFrequency(list),
+                    .CreateAsset(CellTypeFrequencyUtils.GetCellTypeFrequency(list),
                     $"{savedAssetFolder}/{csvFile.name}{frequencyPostfix}.asset");
                 AssetDatabase.SaveAssets();
 

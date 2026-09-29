@@ -10,6 +10,13 @@ namespace HRAOrganGallery
 {
     public class TissueBlockRefOrganLoader : MonoBehaviour, IApiResponseHandler<RuiLocationOrganMapping>
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         public static TissueBlockRefOrganLoader Instance { get; private set; }
         [field: SerializeField] public RuiLocationOrganMapping T { get; set; }
 

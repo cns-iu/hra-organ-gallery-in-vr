@@ -2,13 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace HRAOrganGallery.Assets.Scripts
 {
     public class CSVLogger : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         public static CSVLogger Instance;
         private StringBuilder sb = new StringBuilder();
 

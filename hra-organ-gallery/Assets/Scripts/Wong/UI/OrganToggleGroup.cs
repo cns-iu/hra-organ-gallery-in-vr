@@ -1,5 +1,3 @@
-using Assets.Scripts.Data;
-using Assets.Scripts.Scene;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;

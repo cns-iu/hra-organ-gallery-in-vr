@@ -11,6 +11,14 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
 {
     public class SceneSetup : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnSceneBuilt = null;
+        }
+
 
         public static SceneSetup Instance;
         public static event Action OnSceneBuilt;
@@ -141,7 +149,7 @@ namespace HRAOrganGallery.Assets.Scripts.Scene
                     Debug.Log($"could not find data for {current}");
                 }
                 //place organ by transform matrix from Node
-                Utils.PlaceOrgan(current, node);
+                SceneUtils.PlaceOrgan(current, node);
                 current.GetComponent<OrganData>().DefaultPosition = current.transform.position;
             }
             return organs;

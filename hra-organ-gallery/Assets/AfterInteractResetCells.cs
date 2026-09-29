@@ -6,6 +6,13 @@ namespace HRAOrganGallery
 {
     public class AfterInteractResetCells : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnOrganResetClicked = null;
+        }
+
         public static event Action OnOrganResetClicked;
 
         [SerializeField] private Button resetButton;
