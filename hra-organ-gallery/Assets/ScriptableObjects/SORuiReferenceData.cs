@@ -22,6 +22,7 @@ namespace HRAOrganGallery
         public List<RuiSceneNode> simpleSceneNodes = new List<RuiSceneNode>();
 
         [NonSerialized] private Dictionary<string, RuiSceneNode> nodesById;
+        [NonSerialized] private Dictionary<string, HashSet<string>> asIrisByReferenceOrgan;
 
         /// <summary>
         /// Returns the reference organ IRI for an organ label (e.g., "kidney"), sex ("Female"/"Male"), and side ("Left"/"Right", or "" for organs without laterality). Returns null if there is no match.
@@ -52,9 +53,29 @@ namespace HRAOrganGallery
             return simpleSceneNodes.FindAll(n => n.reference_organ == referenceOrganIri);
         }
 
+        /// <summary>
+        /// Returns the representation_of IRIs (e.g., "http://purl.obolibrary.org/obo/UBERON_0002015") of all anatomical structures in the given reference organ IRI, including the organ itself. Returns an empty set if there are none. Do not modify the returned set; it is cached.
+        /// </summary>
+        public HashSet<string> GetAnatomicalStructureIris(string referenceOrganIri)
+        {
+            asIrisByReferenceOrgan ??= new Dictionary<string, HashSet<string>>();
+            if (string.IsNullOrEmpty(referenceOrganIri)) return new HashSet<string>();
+            if (!asIrisByReferenceOrgan.TryGetValue(referenceOrganIri, out var iris))
+            {
+                iris = new HashSet<string>();
+                foreach (var node in GetNodesForReferenceOrgan(referenceOrganIri))
+                {
+                    if (!string.IsNullOrEmpty(node.representation_of)) iris.Add(node.representation_of);
+                }
+                asIrisByReferenceOrgan[referenceOrganIri] = iris;
+            }
+            return iris;
+        }
+
         private void OnValidate()
         {
             nodesById = null;
+            asIrisByReferenceOrgan = null;
         }
     }
 
