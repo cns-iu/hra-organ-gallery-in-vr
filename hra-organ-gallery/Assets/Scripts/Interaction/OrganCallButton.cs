@@ -13,6 +13,13 @@ namespace HRAOrganGallery
     /// 
     public class OrganCallButton : KeyboardButtonBase
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnClick = null;
+        }
+
         public static event  Action<List<string>> OnClick;
         [field: SerializeField] public List<string> Feature { get; set; }
 

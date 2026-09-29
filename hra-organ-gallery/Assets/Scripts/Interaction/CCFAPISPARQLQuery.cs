@@ -14,6 +14,14 @@ namespace Assets.Scripts.Interaction
 {
     public class CCFAPISPARQLQuery : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnNewTissueBlockSelected = null;
+        }
+
         public static CCFAPISPARQLQuery Instance;
 
         public int NumberExpectedCellTypesInSelected

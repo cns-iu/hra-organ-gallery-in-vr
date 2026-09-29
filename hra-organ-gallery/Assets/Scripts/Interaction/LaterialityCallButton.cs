@@ -13,6 +13,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class LaterialityCallButton : KeyboardButtonBase
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnClick = null;
+        }
+
         public static event Action<Laterality> OnClick;
         [field: SerializeField] public BoxCollider Collider { get; set; }
         [field: SerializeField] public Laterality Feature { get; set; }

@@ -12,6 +12,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class AfterInteractResetOrgan : KeyboardButtonBase
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnOrganResetClicked = null;
+        }
+
         public static event Action OnOrganResetClicked;
 
 

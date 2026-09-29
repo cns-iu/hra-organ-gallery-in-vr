@@ -5,6 +5,14 @@ using UnityEngine.UI;
 
 public class ASVisibilityToggleController : MonoBehaviour
 {
+    // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        OnControllerEnabled = null;
+        OnControllerDisabled = null;
+    }
+
     [Header("Toggles")]
     [SerializeField] private Toggle showToggle;
     [SerializeField] private Toggle hideToggle;

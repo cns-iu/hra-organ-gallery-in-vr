@@ -11,6 +11,13 @@ namespace HRAOrganGallery
 {
     public class TaskManager : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         [Header("Task Objects: Accessories")]
         [SerializeField] private GameObject heartLength;
         //[SerializeField] private GameObject superiorLVLength;
