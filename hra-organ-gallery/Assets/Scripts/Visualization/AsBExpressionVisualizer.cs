@@ -32,12 +32,17 @@ namespace HRAOrganGallery
                 return;
             }
             OrganGeneQuery.Instance.OnResult += Show;
+            OrganGeneQuery.Instance.OnReset += RestoreOriginalMaterials;
         }
 
         void OnDisable()
         {
             // Instance may already be destroyed during scene teardown
-            if (OrganGeneQuery.Instance != null) OrganGeneQuery.Instance.OnResult -= Show;
+            if (OrganGeneQuery.Instance != null)
+            {
+                OrganGeneQuery.Instance.OnResult -= Show;
+                OrganGeneQuery.Instance.OnReset -= RestoreOriginalMaterials;
+            }
             RestoreOriginalMaterials();
         }
 
@@ -69,14 +74,6 @@ namespace HRAOrganGallery
 
             var renderers = GetRenderersByAsIri(result.Organ);
 
-            // Range of the gene's mean expression across the AS in this organ
-            float minMeanExpression = float.MaxValue, maxMeanExpression = float.MinValue;
-            foreach (var row in result.Rows)
-            {
-                minMeanExpression = Mathf.Min(minMeanExpression, row.meanExpression);
-                maxMeanExpression = Mathf.Max(maxMeanExpression, row.meanExpression);
-            }
-
             int coloredCount = 0;
             foreach (var row in result.Rows)
             {
@@ -86,7 +83,8 @@ namespace HRAOrganGallery
                     Debug.Log($"No mesh found for {row.asLabel} ({row.asId})");
                     continue;
                 }
-                foreach (var renderer in asRenderers) AdjustMaterialByMeanExpression(renderer, row.meanExpression, minMeanExpression, maxMeanExpression);
+                Color color = colorValues.Evaluate(result.Normalize(row.meanExpression));
+                foreach (var renderer in asRenderers) ApplyColor(renderer, color);
                 coloredCount++;
             }
 
@@ -131,11 +129,8 @@ namespace HRAOrganGallery
             return result;
         }
 
-        private void AdjustMaterialByMeanExpression(MeshRenderer renderer, float meanExpression, float minMeanExpression, float maxMeanExpression)
+        private void ApplyColor(MeshRenderer renderer, Color color)
         {
-            // 0 at the organ's min, 1 at its max; InverseLerp returns 0 if min == max (e.g., only one AS)
-            float normalized = Mathf.InverseLerp(minMeanExpression, maxMeanExpression, meanExpression);
-
             // Remember the original materials before the first swap so RestoreOriginalMaterials can undo it
             if (!originalMaterials.ContainsKey(renderer))
             {
@@ -145,7 +140,6 @@ namespace HRAOrganGallery
                 renderer.sharedMaterials = unlit;
             }
 
-            Color color = EvaluateColorScale(normalized);
             // Keep the organ's transparency (set by Utils.SetOrganOpacity); only has an effect if materialUnlit is Transparent
             Material original = originalMaterials[renderer].Length > 0 ? originalMaterials[renderer][0] : null;
             color.a = original != null && original.HasProperty("_Color") ? original.color.a : 1f;
@@ -158,19 +152,6 @@ namespace HRAOrganGallery
 
         // URP Unlit uses _BaseColor, Built-in/GLTFUtility shaders _Color
         private int ColorPropertyId => Shader.PropertyToID(materialUnlit.HasProperty("_BaseColor") ? "_BaseColor" : "_Color");
-
-        /// <summary>
-        /// Maps 0..1 onto the colors in colorValues: 0 is the first color, 1 the last, values in between blend the two neighboring colors
-        /// </summary>
-        private Color EvaluateColorScale(float normalized)
-        {
-            var colors = colorValues.values;
-            if (colors.Count == 1) return colors[0].color;
-
-            float scaled = normalized * (colors.Count - 1);
-            int i = Mathf.Min((int)scaled, colors.Count - 2);
-            return Color.Lerp(colors[i].color, colors[i + 1].color, scaled - i);
-        }
 
         /// <summary>
         /// Gives all renderers changed by this visualizer their original materials back
