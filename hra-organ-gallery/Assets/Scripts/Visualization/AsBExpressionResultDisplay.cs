@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace HRAOrganGallery
 {
@@ -15,6 +17,10 @@ namespace HRAOrganGallery
         [Tooltip("Optional: colors each label like AsBExpressionVisualizer colors its mesh")]
         [SerializeField] private SOColorValues colorValues;
         [SerializeField] private string defaultMessage = "Type in a Gene";
+        [SerializeField] private Transform displayDotsHolder;
+        private List<Image> displayDots = new List<Image>();
+        [SerializeField] private TMP_Text minText;
+        [SerializeField] private TMP_Text maxText;
 
         void OnEnable()
         {
@@ -42,22 +48,50 @@ namespace HRAOrganGallery
         private void Awake()
         {
             ClearDisplay();
+
+            displayDots = displayDotsHolder.Cast<Transform>()
+                .Select(t => t.GetComponent<Image>())
+                .Where(i => i != null)
+                .ToList();
+
+            ColorDisplayDots();
         }
 
-        private void ClearDisplay() => displayText.text = defaultMessage;
+        private void ClearDisplay()
+        {
+            displayText.text = defaultMessage;
+            SetRangeLabels("", "");
+        }
+
+        private void SetRangeLabels(string min, string max)
+        {
+            minText.text = min;
+            maxText.text = max;
+        }
+
+        private void ColorDisplayDots()
+        {
+            if (colorValues == null) return;
+            for (int i = 0; i < displayDots.Count && i < colorValues.values.Count; i++)
+                displayDots[i].color = colorValues.values[i].color;
+        }
 
         private void UpdateDisplay(OrganGeneQueryResult result)
         {
             if (result.Organ == null)
             {
                 displayText.text = $"Gene '{result.Gene}': pick an organ to see its AS B expressions";
+                SetRangeLabels("", "");
                 return;
             }
             if (result.Rows.Count == 0)
             {
                 displayText.text = $"No AS B expressions found for gene '{result.Gene}' in {result.Organ.Tooltip} ({result.TotalRowCount} across all organs)";
+                SetRangeLabels("", "");
                 return;
             }
+
+            SetRangeLabels($"{result.MinMeanExpression:0.###}", $"{result.MaxMeanExpression:0.###}");
 
             bool useColors = colorValues != null && colorValues.values.Count > 0;
             var text = new StringBuilder($"<b>{result.Gene}</b> in {result.Organ.Tooltip} ({result.Rows.Count} AS)\n");
