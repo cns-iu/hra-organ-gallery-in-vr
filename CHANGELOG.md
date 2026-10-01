@@ -4,6 +4,14 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.5 - 2026-10-12
+
+### Added in v2.5
+
+* Added ability to visualize mean gene expression across anatomical structures in selected organ
+* Added organ explosion functionality
+
+
 ## v2.4 - 2026-06-10
 
 ### Added in v2.4
