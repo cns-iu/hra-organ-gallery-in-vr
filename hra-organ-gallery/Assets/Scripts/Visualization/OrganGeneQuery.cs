@@ -2,6 +2,8 @@ using Assets.Scripts.Data;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace HRAOrganGallery
 {
@@ -13,6 +15,7 @@ namespace HRAOrganGallery
     public class OrganGeneQuery : MonoBehaviour
     {
         public static OrganGeneQuery Instance { get; private set; }
+        [SerializeField] private XRGrabInteractable resetGrabInteractable;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
@@ -28,6 +31,11 @@ namespace HRAOrganGallery
         /// Raised when a gene is submitted or an organ is picked while a gene is set
         /// </summary>
         public event Action<OrganGeneQueryResult> OnResult;
+
+        /// <summary>
+        /// Raised by ResetAll; consumers undo whatever they show for the last result
+        /// </summary>
+        public event Action OnReset;
 
         /// <summary>
         /// The last result, or null if no gene has been submitted yet
@@ -54,6 +62,7 @@ namespace HRAOrganGallery
 
         void OnEnable()
         {
+            resetGrabInteractable.selectEntered.AddListener(ResetAll);
             OrganCaller.OnOrganPicked += HandleOrganPicked;
             if (GeneQueryInput.Instance == null)
             {
@@ -65,6 +74,7 @@ namespace HRAOrganGallery
 
         void OnDisable()
         {
+            resetGrabInteractable.selectEntered.RemoveListener(ResetAll);
             OrganCaller.OnOrganPicked -= HandleOrganPicked;
             // Instance may already be destroyed during scene teardown
             if (GeneQueryInput.Instance != null) GeneQueryInput.Instance.OnGeneQuery -= HandleGeneQuery;
@@ -80,6 +90,16 @@ namespace HRAOrganGallery
         {
             currentOrgan = organ;
             if (currentGene != null) Query();
+        }
+
+        /// <summary>
+        /// Clears the gene and the last result and raises OnReset. Wire this to a reset button's OnClick. The picked organ is kept, so the next gene is shown in it right away.
+        /// </summary>
+        public void ResetAll(SelectEnterEventArgs args)
+        {
+            currentGene = null;
+            CurrentResult = null;
+            OnReset?.Invoke();
         }
 
         private void Query()
@@ -119,12 +139,30 @@ namespace HRAOrganGallery
         /// <summary>Number of rows for the gene across all organs (to tell "unknown gene" from "not in this organ")</summary>
         public int TotalRowCount { get; }
 
+        /// <summary>Range of meanExpression across Rows (both 0 if Rows is empty)</summary>
+        public float MinMeanExpression { get; }
+        public float MaxMeanExpression { get; }
+
         public OrganGeneQueryResult(string gene, OrganData organ, IReadOnlyList<AsBMeanExpressionRow> rows, int totalRowCount)
         {
             Gene = gene;
             Organ = organ;
             Rows = rows;
             TotalRowCount = totalRowCount;
+
+            if (rows.Count == 0) return;
+            MinMeanExpression = float.MaxValue;
+            MaxMeanExpression = float.MinValue;
+            foreach (var row in rows)
+            {
+                MinMeanExpression = Mathf.Min(MinMeanExpression, row.meanExpression);
+                MaxMeanExpression = Mathf.Max(MaxMeanExpression, row.meanExpression);
+            }
         }
+
+        /// <summary>
+        /// 0 at the organ's min, 1 at its max; 0 if min == max (e.g., only one AS)
+        /// </summary>
+        public float Normalize(float meanExpression) => Mathf.InverseLerp(MinMeanExpression, MaxMeanExpression, meanExpression);
     }
 }
