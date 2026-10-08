@@ -16,7 +16,7 @@ namespace HRAOrganGallery
 
         [Tooltip("Optional: colors each label like AsBExpressionVisualizer colors its mesh")]
         [SerializeField] private SOColorValues colorValues;
-        [SerializeField] private string defaultMessage = "Type in a Gene";
+        [SerializeField] private string defaultMessage = "Search Gene";
         [SerializeField] private Transform displayDotsHolder;
         private List<Image> displayDots = new List<Image>();
         [SerializeField] private TMP_Text minText;
