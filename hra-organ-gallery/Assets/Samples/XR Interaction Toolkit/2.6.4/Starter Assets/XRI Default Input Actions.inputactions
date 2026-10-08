@@ -2730,6 +2730,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ExplodeOrgan",
+                    "type": "Button",
+                    "id": "b88860ba-1e42-4a7c-b972-40b6a1cdef87",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CollapseOrgan",
+                    "type": "Button",
+                    "id": "1511313e-603f-4ed3-8795-33ba04370bbd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -2752,6 +2770,28 @@
                     "processors": "",
                     "groups": "Generic XR Controller",
                     "action": "ExplodeTissueBlocks",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7ef8c7b3-7371-4b9e-b231-3f3bea78d15c",
+                    "path": "<XRController>{RightHand}/{SecondaryButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ExplodeOrgan",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "428260ac-4052-453e-b436-e4e8b23d187b",
+                    "path": "<XRController>{RightHand}/{PrimaryButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CollapseOrgan",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

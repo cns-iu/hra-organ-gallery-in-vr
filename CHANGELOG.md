@@ -10,7 +10,8 @@
 
 * Added ability to visualize mean gene expression across anatomical structures in selected organ
 * Added organ explosion functionality
-
+* Added initial anatomical structure labels
+* Major code clean-up under the hood (using [Assembly Definition](https://docs.unity3d.com/6000.6/Documentation/Manual/cus-asmdef.html) files)
 
 ## v2.4 - 2026-06-10
 

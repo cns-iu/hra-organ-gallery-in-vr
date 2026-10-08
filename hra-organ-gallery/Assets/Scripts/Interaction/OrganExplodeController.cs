@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,42 +15,39 @@ namespace HRAOrganGallery
 
         [Header("Organs")]
         [Tooltip("Leave empty to find all OrganExploders in the scene on Start")]
-        [SerializeField] private OrganExploder[] _organExploders;
+        [SerializeField] private List<OrganExploder> _organExploders = new List<OrganExploder>();
 
         [Header("Input")]
-        [SerializeField] private InputAction _explodeButton = new InputAction("Explode", InputActionType.Button, "<XRController>{RightHand}/secondaryButton");
-        [SerializeField] private InputAction _collapseButton = new InputAction("Collapse", InputActionType.Button, "<XRController>{RightHand}/primaryButton");
+        [SerializeField] private InputActionReference _explodeButton;
+        [SerializeField] private InputActionReference _collapseButton;
 
         [Header("Rate")]
         [Tooltip("Explode value change per second while a button is held")]
         [SerializeField] private float _rate = .5f;
-
-        private void Start()
-        {
-            if (_organExploders == null || _organExploders.Length == 0)
-            {
-                _organExploders = FindObjectsOfType<OrganExploder>();
-            }
-        }
+        [SerializeField] private float input = 0f;
 
         private void OnEnable()
         {
-            _explodeButton.Enable();
-            _collapseButton.Enable();
+            _explodeButton.action.performed += ComputeInput;
+            _collapseButton.action.performed += ComputeInput;
         }
 
         private void OnDisable()
         {
-            _explodeButton.Disable();
-            _collapseButton.Disable();
+            _explodeButton.action.performed -= ComputeInput;
+            _collapseButton.action.performed -= ComputeInput;
         }
 
         private void Update()
         {
-            float input = (_explodeButton.IsPressed() ? 1f : 0f) - (_collapseButton.IsPressed() ? 1f : 0f);
+            ApplyDelta(input * _rate * Time.deltaTime);
+        }
+
+        private void ComputeInput(InputAction.CallbackContext ctx)
+        {
+            input = (ctx.action.name == "ExplodeOrgan" ? 1f : 0f) - (ctx.action.name == "CollapseOrgan" ? 1f : 0f);
             if (input == 0f) return;
 
-            ApplyDelta(input * _rate * Time.deltaTime);
         }
 
         private void ApplyDelta(float delta)
