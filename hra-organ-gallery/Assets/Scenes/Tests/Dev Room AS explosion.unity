@@ -1586,6 +1586,7 @@ GameObject:
   m_Component:
   - component: {fileID: 485959107}
   - component: {fileID: 485959106}
+  - component: {fileID: 485959108}
   m_Layer: 0
   m_Name: large intestine
   m_TagString: Untagged
@@ -1625,13 +1626,37 @@ Transform:
   m_GameObject: {fileID: 485959105}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 1, z: 0}
+  m_LocalPosition: {x: 1, y: 1, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1912457308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &485959108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485959105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.014
+  _padding: 0.002
 --- !u!1 &488144999
 GameObject:
   m_ObjectHideFlags: 0
@@ -3135,6 +3160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 882394659}
   - component: {fileID: 882394660}
+  - component: {fileID: 882394661}
   m_Layer: 0
   m_Name: mammary gland
   m_TagString: Untagged
@@ -3151,7 +3177,7 @@ Transform:
   m_GameObject: {fileID: 882394658}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 1, z: -3}
+  m_LocalPosition: {x: 2, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3181,6 +3207,30 @@ MonoBehaviour:
   _layers: []
   _centroid: {x: 0, y: 0, z: 0}
   _explodeStep: 0
+--- !u!114 &882394661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 882394658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.014
+  _padding: 0.002
 --- !u!1001 &893328713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4530,6 +4580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1667068605}
   - component: {fileID: 1667068604}
+  - component: {fileID: 1667068606}
   m_Layer: 0
   m_Name: Lung
   m_TagString: Untagged
@@ -4576,6 +4627,30 @@ Transform:
   - {fileID: 1277512264}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1667068606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667068603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.016
+  _padding: 0.007
 --- !u!1 &1687504440
 GameObject:
   m_ObjectHideFlags: 0
@@ -4937,8 +5012,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1779868478}
   - component: {fileID: 1779868477}
+  - component: {fileID: 1779868479}
   m_Layer: 0
-  m_Name: Heart
+  m_Name: heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4976,13 +5052,37 @@ Transform:
   m_GameObject: {fileID: 1779868476}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 1, z: 0}
+  m_LocalPosition: {x: -1, y: 1.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1473926951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1779868479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779868476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.016
+  _padding: 0.007
 --- !u!1 &1801990360
 GameObject:
   m_ObjectHideFlags: 0
@@ -4993,6 +5093,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1801990361}
   - component: {fileID: 1801990362}
+  - component: {fileID: 1801990363}
   m_Layer: 0
   m_Name: eye
   m_TagString: Untagged
@@ -5039,6 +5140,30 @@ MonoBehaviour:
   _layers: []
   _centroid: {x: 0, y: 0, z: 0}
   _explodeStep: 0
+--- !u!114 &1801990363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801990360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.016
+  _padding: 0.007
 --- !u!1 &1807327035
 GameObject:
   m_ObjectHideFlags: 0
@@ -5249,6 +5374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1839163958}
   - component: {fileID: 1839163959}
+  - component: {fileID: 1839163960}
   m_Layer: 0
   m_Name: brain
   m_TagString: Untagged
@@ -5295,6 +5421,30 @@ MonoBehaviour:
   _layers: []
   _centroid: {x: 0, y: 0, z: 0}
   _explodeStep: 0
+--- !u!114 &1839163960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839163957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.014
+  _padding: 0.002
 --- !u!1001 &1848087167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5374,6 +5524,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1875043777}
   - component: {fileID: 1875043776}
+  - component: {fileID: 1875043778}
   m_Layer: 0
   m_Name: Kidney
   m_TagString: Untagged
@@ -5413,13 +5564,37 @@ Transform:
   m_GameObject: {fileID: 1875043775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalPosition: {x: 1, y: 1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1488952564}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1875043778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875043775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.014
+  _padding: 0.002
 --- !u!4 &1901656541 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2601758574879625110, guid: ad38971c71a403147a340e8c7a55e5eb,
@@ -5813,6 +5988,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2076186391}
   - component: {fileID: 2076186392}
+  - component: {fileID: 2076186393}
   m_Layer: 0
   m_Name: lymph node
   m_TagString: Untagged
@@ -5859,6 +6035,30 @@ MonoBehaviour:
   _layers: []
   _centroid: {x: 0, y: 0, z: 0}
   _explodeStep: 0
+--- !u!114 &2076186393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076186390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81f82cd32a1c64090b96e9c8ab58aaf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _referenceData: {fileID: 11400000, guid: db127248ffbd24a65961d940beba4bc7, type: 2}
+  _explodeThreshold: 0.05
+  _offset: 0.01
+  _showAllLabels: 0
+  _font: {fileID: 11400000, guid: d1dd74a1b922c3e47a8d4826e1d6c6c6, type: 2}
+  _background: {fileID: 0}
+  _fillColor: {r: 0.9372549, g: 0.9490196, b: 0.9607843, a: 1}
+  _fontColor: {r: 0, g: 0, b: 0, a: 1}
+  _minWidth: 0.13
+  _height: 0.03
+  _fontSize: 0.016
+  _padding: 0.007
 --- !u!1 &2095756112
 GameObject:
   m_ObjectHideFlags: 0
