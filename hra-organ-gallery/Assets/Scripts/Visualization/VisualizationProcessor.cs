@@ -13,6 +13,13 @@ namespace HRAOrganGallery
     /// </summary>
     public class VisualizationProcessor : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         // --- Singleton ---
         public static VisualizationProcessor Instance { get; private set; }
 

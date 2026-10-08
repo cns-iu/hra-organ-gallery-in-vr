@@ -9,6 +9,13 @@ namespace HRAOrganGallery
 {
     public class VisualizationManager : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnHRApopExistsForPickedOrgan = null;
+        }
+
         public static event Action<bool> OnHRApopExistsForPickedOrgan;
 
         [SerializeField] private SOHraApiAsCellSummaries SOASCellSummaries;

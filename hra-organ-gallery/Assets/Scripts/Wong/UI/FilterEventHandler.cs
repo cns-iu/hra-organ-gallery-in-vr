@@ -9,6 +9,14 @@ namespace Assets.Scripts.UI
 {
     public class FilterEventHandler : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnFilterComplete = null;
+            OnFilterCompleteWithOrgans = null;
+        }
+
         public static event Action OnFilterComplete;
         public static event Action<List<string>> OnFilterCompleteWithOrgans;
 

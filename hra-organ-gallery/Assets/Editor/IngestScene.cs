@@ -20,6 +20,7 @@ namespace HRAOrganGallery
     {
         [Header("General")]
         private static string saveLocation = "Assets/ScriptableObjects/Scene";
+        private static int delay = 30000;
 
         [Header("HRA API/scene")]
         private static string endpointApiScene = "https://apps.humanatlas.io/api--staging/v1/scene";
@@ -123,15 +124,15 @@ namespace HRAOrganGallery
                     CallAPI(l, url, $"{fileNameRefOrgan}_{extension}_{kvp.Key.ToLower()}");
 
                     // Wait for seconds before the next API call
-                    await Task.Delay(30000);
+                    await Task.Delay(delay);
                 }
             }
         }
 
-            /// <summary>
-            /// Get dict of all sex and organ IRI conbinations
-            /// </summary>
-            /// <param name="asset"></param>
+        /// <summary>
+        /// Get dict of all sex and organ IRI conbinations
+        /// </summary>
+        /// <param name="asset"></param>
         private Dictionary<string, List<string>> GetListing(SONodeArrayFromAPI asset)
         {
             Dictionary<string, List<string>> result = new Dictionary<string, List<string>>();

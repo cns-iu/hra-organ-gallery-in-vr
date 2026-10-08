@@ -1,11 +1,9 @@
 using HRAOrganGallery;
-using HRAOrganGallery.Assets.Scripts.Scene;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Assets.Scripts.Shared;
-using HRAOrganGallery.Assets.Scripts;
 
 namespace Assets.Scripts.Data
 {

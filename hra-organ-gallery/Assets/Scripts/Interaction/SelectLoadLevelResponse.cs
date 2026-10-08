@@ -8,6 +8,13 @@ namespace HRAOrganGallery
 {
     public class SelectLoadLevelResponse : MonoBehaviour, ISelect
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            OnLoadSceneStart = null;
+        }
+
         public static event Action<bool> OnLoadSceneStart;
         [SerializeField] private SOLevelIndex _levelIndex;
 

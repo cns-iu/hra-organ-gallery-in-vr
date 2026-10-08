@@ -8,6 +8,13 @@ namespace HRAOrganGallery
 {
     public class ElevatorLevelManager : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
         public static ElevatorLevelManager Instance;
 
         public SOLevelList LevelList => _levelList;

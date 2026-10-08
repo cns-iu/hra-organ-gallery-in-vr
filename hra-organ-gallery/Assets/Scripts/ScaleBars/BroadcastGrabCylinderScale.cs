@@ -10,6 +10,14 @@ namespace HRAOrganGallery
 {
     public class BroadcastGrabCylinderScale : MonoBehaviour
     {
+        // Enter Play Mode Options (domain reload disabled): statics survive between play sessions, so clear them here.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            OnScaleChanged = null;
+        }
+
         public static BroadcastGrabCylinderScale Instance;
         public static Action<float> OnScaleChanged;
 
