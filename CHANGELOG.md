@@ -4,7 +4,7 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
-## v2.5 - 2026-10-12
+## v2.5 - 2026-10-08
 
 ### Added in v2.5
 
