@@ -4,6 +4,12 @@
 * Rendering issues cause lack of transparency between organs and tissue blocks 
 * Jagged edges along text labels and background can occur
 
+## v2.5.2 - 2026-12-03
+
+### Added in v2.5.2
+
+* Added updated tissue blocks in preparation of HRA v2.6
+
 ## v2.5.1 - 2026-12-01
 
 ### Added in v2.5.1
